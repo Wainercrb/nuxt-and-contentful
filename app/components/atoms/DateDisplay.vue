@@ -1,0 +1,33 @@
+<script setup lang="ts">
+type DateFormat = 'short' | 'long' | 'full'
+type DateLocale = 'es-ES' | 'en-US'
+
+interface Props {
+  date: string
+  locale?: DateLocale
+  format?: DateFormat
+}
+
+withDefaults(defineProps<Props>(), {
+  locale: 'es-ES',
+  format: 'long',
+})
+
+const formattedDate = computed(() => {
+  if (!date) return ''
+
+  const formatOptions: Record<DateFormat, Intl.DateTimeFormatOptions> = {
+    short: { year: 'numeric', month: '2-digit', day: '2-digit' },
+    long: { year: 'numeric', month: 'long', day: 'numeric' },
+    full: { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' },
+  }
+
+  return new Date(date).toLocaleDateString(locale, formatOptions[format])
+})
+</script>
+
+<template>
+  <time :datetime="date" class="text-gray-600 dark:text-gray-400">
+    {{ formattedDate }}
+  </time>
+</template>

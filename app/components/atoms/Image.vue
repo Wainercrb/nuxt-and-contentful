@@ -1,0 +1,30 @@
+<script setup lang="ts">
+type AspectRatio = 'video' | 'square' | 'auto'
+
+interface Props {
+  src: string
+  alt: string
+  aspectRatio?: AspectRatio
+}
+
+withDefaults(defineProps<Props>(), {
+  aspectRatio: 'auto',
+})
+
+const aspectClasses = computed(() => {
+  const aspects = {
+    video: 'aspect-video',
+    square: 'aspect-square',
+    auto: '',
+  }
+  return aspects[aspectRatio]
+})
+</script>
+
+<template>
+  <img
+    :src="src"
+    :alt="alt"
+    :class="['w-full h-full object-cover rounded-md', aspectClasses]"
+  />
+</template>

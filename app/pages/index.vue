@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { tools } from '~/config/tools'
+
 const { posts, error, initialize } = usePostsPaginated()
 
 await useAsyncData('home-featured-posts', async () => {
@@ -74,6 +76,26 @@ const hasContent = computed(() => featuredPosts.value.length > 0)
       </div>
     </section>
 
+    <!-- Tools Section -->
+    <section class="py-12 md:py-20 bg-white dark:bg-gray-950">
+      <div class="container mx-auto px-4">
+        <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+          Herramientas
+        </h2>
+        <p class="text-gray-600 dark:text-gray-300 mb-12">
+          Utilidades para facilitarte el desarrollo
+        </p>
+
+        <div class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          <ToolCard
+            v-for="tool in tools"
+            :key="tool.id"
+            :tool="tool"
+          />
+        </div>
+      </div>
+    </section>
+
     <!-- Navigation Section -->
     <section class="py-12 md:py-16 bg-gray-50 dark:bg-gray-900">
       <div class="container mx-auto px-4">
@@ -117,13 +139,13 @@ const hasContent = computed(() => featuredPosts.value.length > 0)
           <!-- Placeholder for future sections -->
           <div class="bg-white dark:bg-gray-800 rounded-lg shadow-md p-6 opacity-50 cursor-not-allowed">
             <div class="flex items-start gap-4">
-              <div class="text-3xl">🛠️</div>
+              <div class="text-3xl">🎓</div>
               <div>
                 <h4 class="text-lg font-bold text-gray-900 dark:text-white mb-2">
-                  Herramientas
+                  Documentación
                 </h4>
                 <p class="text-sm text-gray-600 dark:text-gray-300">
-                  Próximamente: recursos y herramientas útiles.
+                  Próximamente: guías y referencias detalladas.
                 </p>
               </div>
             </div>

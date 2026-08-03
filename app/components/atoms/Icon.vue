@@ -1,0 +1,29 @@
+<script setup lang="ts">
+type IconSize = 'sm' | 'md' | 'lg'
+
+interface Props {
+  name: string
+  size?: IconSize
+  color?: string
+}
+
+withDefaults(defineProps<Props>(), {
+  size: 'md',
+  color: 'currentColor',
+})
+
+const sizeClasses = computed(() => {
+  const sizes = {
+    sm: 'h-4 w-4',
+    md: 'h-6 w-6',
+    lg: 'h-8 w-8',
+  }
+  return sizes[size]
+})
+</script>
+
+<template>
+  <span :class="sizeClasses" :style="{ color }">
+    {{ name }}
+  </span>
+</template>

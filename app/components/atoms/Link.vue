@@ -1,0 +1,25 @@
+<script setup lang="ts">
+interface Props {
+  to: string
+  external?: boolean
+}
+
+withDefaults(defineProps<Props>(), {
+  external: false,
+})
+
+const component = computed(() => (external ? 'a' : 'NuxtLink'))
+const attrs = computed(() =>
+  external ? { href: to } : { to }
+)
+</script>
+
+<template>
+  <component
+    :is="component"
+    v-bind="attrs"
+    :class="['text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 transition-colors', { 'cursor-pointer': !external }]"
+  >
+    <slot />
+  </component>
+</template>
