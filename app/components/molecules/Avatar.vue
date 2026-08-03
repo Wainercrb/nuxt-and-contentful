@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
 type AvatarSize = 'sm' | 'md' | 'lg'
 
 interface Props {

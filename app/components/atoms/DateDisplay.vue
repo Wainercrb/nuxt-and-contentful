@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-
 type DateFormat = 'short' | 'long' | 'full'
 type DateLocale = 'es-ES' | 'en-US'
 

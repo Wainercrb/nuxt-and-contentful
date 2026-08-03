@@ -6,14 +6,14 @@ interface Props {
   external?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   external: false,
 })
 </script>
 
 <template>
-  <Link :to="to" :external="external" class="flex items-center gap-2 py-2">
-    <Icon v-if="icon" :name="icon" size="md" />
-    <span>{{ label }}</span>
+  <Link :to="props.to" :external="props.external" class="flex items-center gap-2 py-2">
+    <Icon v-if="props.icon" :name="props.icon" size="md" />
+    <span>{{ props.label }}</span>
   </Link>
 </template>

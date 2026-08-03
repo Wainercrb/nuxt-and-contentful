@@ -5,33 +5,33 @@ interface Props {
   tool: ToolConfig
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 </script>
 
 <template>
   <NuxtLink
-    :to="tool.path"
+    :to="props.tool.path"
     class="block bg-white dark:bg-gray-900 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 p-6 h-full hover:scale-105"
   >
     <!-- Icon -->
     <div class="text-5xl mb-4">
-      {{ tool.icon }}
+      {{ props.tool.icon }}
     </div>
 
     <!-- Name -->
     <Text tag="h3" variant="heading" class="mb-2">
-      {{ tool.name }}
+      {{ props.tool.name }}
     </Text>
 
     <!-- Description -->
     <Text tag="p" variant="body" class="mb-4 line-clamp-3 text-sm">
-      {{ tool.description }}
+      {{ props.tool.description }}
     </Text>
 
     <!-- Tags -->
     <TagList
-      v-if="tool.tags?.length"
-      :tags="tool.tags"
+      v-if="props.tool.tags?.length"
+      :tags="props.tool.tags"
       :max="2"
     />
 

@@ -9,15 +9,15 @@ interface Props {
   author?: Author
 }
 
-defineProps<Props>()
+const props = defineProps<Props>()
 </script>
 
 <template>
   <div class="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
-    <DateDisplay :date="date" format="short" />
-    <span v-if="author && date" class="hidden sm:inline">•</span>
-    <span v-if="author" class="hidden sm:inline">
-      {{ author.name }}
+    <DateDisplay :date="props.date" format="short" />
+    <span v-if="props.author && props.date" class="hidden sm:inline">•</span>
+    <span v-if="props.author" class="hidden sm:inline">
+      {{ props.author.name }}
     </span>
   </div>
 </template>

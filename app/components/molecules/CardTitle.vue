@@ -7,18 +7,18 @@ interface Props {
   level?: HeadingLevel
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   level: 'h2',
 })
 </script>
 
 <template>
   <div>
-    <Text :tag="level" variant="heading" class="mb-1">
-      {{ title }}
+    <Text :tag="props.level" variant="heading" class="mb-1">
+      {{ props.title }}
     </Text>
-    <Text v-if="subtitle" tag="p" variant="body" class="text-sm mb-2">
-      {{ subtitle }}
+    <Text v-if="props.subtitle" tag="p" variant="body" class="text-sm mb-2">
+      {{ props.subtitle }}
     </Text>
     <slot />
   </div>
