@@ -1,14 +1,16 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 interface Props {
   tags: string[]
   max?: number
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   max: 3,
 })
 
-const visibleTags = computed(() => tags.slice(0, max))
+const visibleTags = computed(() => props.tags.slice(0, props.max))
 </script>
 
 <template>

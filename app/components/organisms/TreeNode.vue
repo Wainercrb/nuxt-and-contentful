@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref, computed } from 'vue'
+
 interface TreeNodeType {
   idx?: string
   name: string
@@ -10,14 +12,14 @@ interface Props {
   level?: number
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   level: 0,
 })
 
 const isOpen = ref(false)
 
-const nodes = computed(() => node?.children || [])
-const isFile = computed(() => !node?.children || node.children.length === 0)
+const nodes = computed(() => props.node?.children || [])
+const isFile = computed(() => !props.node?.children || props.node.children.length === 0)
 
 const handleToggle = () => {
   isOpen.value = !isOpen.value

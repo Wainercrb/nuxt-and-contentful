@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type AspectRatio = 'video' | 'square'
 
 interface Props {
@@ -7,7 +9,7 @@ interface Props {
   aspectRatio?: AspectRatio
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   aspectRatio: 'video',
 })
 
@@ -16,10 +18,10 @@ const aspectClasses = computed(() => {
     video: 'aspect-video',
     square: 'aspect-square',
   }
-  return aspects[aspectRatio]
+  return aspects[props.aspectRatio]
 })
 
-const hasImage = computed(() => !!src)
+const hasImage = computed(() => !!props.src)
 </script>
 
 <template>

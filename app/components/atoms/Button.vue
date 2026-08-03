@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type ButtonVariant = 'primary' | 'secondary' | 'ghost'
 type ButtonSize = 'sm' | 'md' | 'lg'
 
@@ -11,7 +13,7 @@ interface Props {
   href?: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   variant: 'primary',
   size: 'md',
   disabled: false,
@@ -25,7 +27,7 @@ const variantClasses = computed(() => {
     secondary: 'bg-gray-200 hover:bg-gray-300 text-gray-900 dark:bg-gray-700 dark:hover:bg-gray-600 dark:text-white',
     ghost: 'bg-transparent hover:bg-gray-100 text-gray-900 dark:hover:bg-gray-800 dark:text-white',
   }
-  return `${base} ${variants[variant]}`
+  return `${base} ${variants[props.variant]}`
 })
 
 const sizeClasses = computed(() => {
@@ -34,11 +36,11 @@ const sizeClasses = computed(() => {
     md: 'px-4 py-2 text-base',
     lg: 'px-6 py-3 text-lg',
   }
-  return sizes[size]
+  return sizes[props.size]
 })
 
 const disabledClasses = computed(() =>
-  disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
+  props.disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'
 )
 </script>
 

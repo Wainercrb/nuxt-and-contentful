@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type DateFormat = 'short' | 'long' | 'full'
 type DateLocale = 'es-ES' | 'en-US'
 
@@ -8,13 +10,13 @@ interface Props {
   format?: DateFormat
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   locale: 'es-ES',
   format: 'long',
 })
 
 const formattedDate = computed(() => {
-  if (!date) return ''
+  if (!props.date) return ''
 
   const formatOptions: Record<DateFormat, Intl.DateTimeFormatOptions> = {
     short: { year: 'numeric', month: '2-digit', day: '2-digit' },
@@ -22,7 +24,7 @@ const formattedDate = computed(() => {
     full: { year: 'numeric', month: 'long', day: 'numeric', weekday: 'long' },
   }
 
-  return new Date(date).toLocaleDateString(locale, formatOptions[format])
+  return new Date(props.date).toLocaleDateString(props.locale, formatOptions[props.format])
 })
 </script>
 

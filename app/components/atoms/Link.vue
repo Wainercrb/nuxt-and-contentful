@@ -1,16 +1,18 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 interface Props {
   to: string
   external?: boolean
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   external: false,
 })
 
-const component = computed(() => (external ? 'a' : 'NuxtLink'))
+const component = computed(() => (props.external ? 'a' : 'NuxtLink'))
 const attrs = computed(() =>
-  external ? { href: to } : { to }
+  props.external ? { href: props.to } : { to: props.to }
 )
 </script>
 

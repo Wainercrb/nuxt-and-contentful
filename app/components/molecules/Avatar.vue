@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type AvatarSize = 'sm' | 'md' | 'lg'
 
 interface Props {
@@ -7,7 +9,7 @@ interface Props {
   size?: AvatarSize
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   size: 'md',
 })
 
@@ -17,11 +19,11 @@ const sizeClasses = computed(() => {
     md: 'h-8 w-8 text-sm',
     lg: 'h-10 w-10 text-base',
   }
-  return sizes[size]
+  return sizes[props.size]
 })
 
 const initials = computed(() =>
-  name
+  props.name
     .split(' ')
     .map((n) => n[0])
     .join('')

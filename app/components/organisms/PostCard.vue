@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type CardVariant = 'grid' | 'list' | 'featured'
 
 interface Props {
@@ -6,19 +8,19 @@ interface Props {
   variant?: CardVariant
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   variant: 'grid',
 })
 
-const isGridVariant = computed(() => variant === 'grid')
-const isListVariant = computed(() => variant === 'list')
-const isFeaturedVariant = computed(() => variant === 'featured')
-const hasHeroImage = computed(() => !!post.heroImage?.url)
+const isGridVariant = computed(() => props.variant === 'grid')
+const isListVariant = computed(() => props.variant === 'list')
+const isFeaturedVariant = computed(() => props.variant === 'featured')
+const hasHeroImage = computed(() => !!props.post.heroImage?.url)
 </script>
 
 <template>
   <NuxtLink
-    :to="`/posts/${post.slug}`"
+    :to="`/posts/${props.post.slug}`"
     :class="[
       'block rounded-lg transition-all duration-200',
       'bg-white dark:bg-gray-900 shadow-md hover:shadow-lg',
@@ -32,8 +34,8 @@ const hasHeroImage = computed(() => !!post.heroImage?.url)
     <!-- Image section -->
     <CardImage
       v-if="hasHeroImage"
-      :src="post.heroImage?.url"
-      :alt="post.title"
+      :src="props.post.heroImage?.url"
+      :alt="props.post.title"
       :aspect-ratio="isFeaturedVariant || isGridVariant ? 'video' : 'square'"
       :class="{
         'mb-4': isGridVariant,
@@ -45,20 +47,20 @@ const hasHeroImage = computed(() => !!post.heroImage?.url)
     <div :class="{ 'flex-1': isListVariant || isFeaturedVariant }">
       <!-- Title and metadata -->
       <CardTitle
-        :title="post.title"
+        :title="props.post.title"
         :level="isFeaturedVariant ? 'h1' : 'h3'"
         class="mb-2"
       />
 
       <CardMeta
-        :date="post.publishDate"
-        :author="post.author"
+        :date="props.post.publishDate"
+        :author="props.post.author"
         :class="{ 'mb-3 md:mb-4': isFeaturedVariant, 'mb-2': !isFeaturedVariant }"
       />
 
       <!-- Description -->
       <Text
-        v-if="post.description"
+        v-if="props.post.description"
         tag="p"
         variant="body"
         :class="[
@@ -68,13 +70,13 @@ const hasHeroImage = computed(() => !!post.heroImage?.url)
           },
         ]"
       >
-        {{ post.description }}
+        {{ props.post.description }}
       </Text>
 
       <!-- Tags (featured variant only) -->
       <TagList
-        v-if="isFeaturedVariant && post.tags?.length"
-        :tags="post.tags"
+        v-if="isFeaturedVariant && props.post.tags?.length"
+        :tags="props.post.tags"
         :max="3"
         class="mt-4"
       />

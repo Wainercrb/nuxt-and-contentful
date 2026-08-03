@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type BadgeColor = 'blue' | 'gray' | 'green'
 
 interface Props {
@@ -6,7 +8,7 @@ interface Props {
   color?: BadgeColor
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   color: 'blue',
 })
 
@@ -16,7 +18,7 @@ const colorClasses = computed(() => {
     gray: 'bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300',
     green: 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300',
   }
-  return colors[color]
+  return colors[props.color]
 })
 </script>
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type IconSize = 'sm' | 'md' | 'lg'
 
 interface Props {
@@ -7,7 +9,7 @@ interface Props {
   color?: string
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   size: 'md',
   color: 'currentColor',
 })
@@ -18,7 +20,7 @@ const sizeClasses = computed(() => {
     md: 'h-6 w-6',
     lg: 'h-8 w-8',
   }
-  return sizes[size]
+  return sizes[props.size]
 })
 </script>
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+
 type TextTag = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span'
 type TextVariant = 'heading' | 'body' | 'caption'
 
@@ -7,7 +9,7 @@ interface Props {
   variant?: TextVariant
 }
 
-withDefaults(defineProps<Props>(), {
+const props = withDefaults(defineProps<Props>(), {
   tag: 'p',
   variant: 'body',
 })
@@ -18,7 +20,7 @@ const variantClasses = computed(() => {
     body: 'text-gray-700 dark:text-gray-300',
     caption: 'text-sm text-gray-500 dark:text-gray-400',
   }
-  return variants[variant]
+  return variants[props.variant]
 })
 
 const headingClasses = computed(() => {
@@ -32,7 +34,7 @@ const headingClasses = computed(() => {
     p: '',
     span: '',
   }
-  return headings[tag]
+  return headings[props.tag]
 })
 </script>
 
