@@ -40,3 +40,18 @@ export interface PaginationInfo {
   limit: number
   remaining: number
 }
+
+export interface GetPostsResponse {
+  blogPostCollection: {
+    total: number
+    limit: number
+    skip: number
+    items: Post[]
+  }
+}
+
+export interface GetPostBySlugResponse {
+  blogPostCollection: {
+    items: Post[]
+  }
+}
