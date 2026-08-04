@@ -6,6 +6,13 @@ const { posts, isLoading, error, hasMore, loadMore, initialize } = usePostsPagin
 
 await useAsyncData('posts-initial', () => initialize())
 
+// SEO Configuration
+usePageSeo({
+  title: 'Blog - Artículos sobre Desarrollo Web',
+  description: 'Explora todos nuestros artículos sobre Nuxt, Vue 3, TypeScript, arquitectura de software y mejores prácticas de desarrollo web.',
+  type: 'page',
+})
+
 const setupObserver = () => {
   observer = new IntersectionObserver(
     ([entry]) => {

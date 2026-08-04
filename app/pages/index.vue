@@ -7,6 +7,14 @@ await useAsyncData('home-featured-posts', async () => {
   await initialize()
 })
 
+// SEO Configuration
+usePageSeo({
+  title: 'Blog de Desarrollo Web - Nuxt, Vue 3 y TypeScript',
+  description: 'Descubre artículos sobre desarrollo web, arquitectura de software y mejores prácticas con Vue, Nuxt y TypeScript.',
+  image: 'https://example.com/og-home.jpg',
+  type: 'page',
+})
+
 const featuredPosts = computed(() => posts.value.slice(0, 3))
 const hasContent = computed(() => featuredPosts.value.length > 0)
 </script>

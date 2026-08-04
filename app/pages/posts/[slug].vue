@@ -3,6 +3,26 @@ const route = useRoute()
 const slug = route.params.slug as string
 
 const { post, isLoading, error, notFound } = usePostDetail(slug)
+
+// SEO Configuration - Dynamic based on post data
+watch(
+  () => post.value,
+  (newPost) => {
+    if (newPost) {
+      usePageSeo({
+        title: newPost.title,
+        description: newPost.description || newPost.title,
+        image: newPost.heroImage?.url,
+        author: newPost.author ? { name: newPost.author.name } : undefined,
+        publishDate: newPost.publishDate,
+        articleBody: newPost.body,
+        type: 'article',
+        canonicalUrl: `https://example.com/posts/${slug}`,
+      })
+    }
+  },
+  { immediate: true }
+)
 </script>
 
 <template>
