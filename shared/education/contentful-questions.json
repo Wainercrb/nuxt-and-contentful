@@ -430,7 +430,7 @@
                         "500 Internal Server Error"
                     ],
         "correctIndex":  0,
-        "answerMarkdown":  "⚠️ Token inválido → 401 `AccessTokenInvalid`; token válido que no accede al recurso → **404 `NotFound`** (no 403) — es un **ocultamiento deliberado de información** para no revelar la existencia de recursos."
+        "answerMarkdown":  "⚠️ Token inválido → 401 `AccessTokenInvalid`; token válido que no accede al recurso → **404 `NotFound`** (no 403) — es un **ocultamiento deliberado de información** para no revelar la existencia de recursos.\n\n> 📌 Matiz: la tabla genérica de errores de Contentful sí lista `403 AccessDenied`, pero la CDA (Delivery) devuelve `404` para un token válido sin acceso, para no revelar la existencia del recurso. En la entrevista, responde `404` para la CDA y menciona que `403` aparece en la tabla genérica de errores."
     },
     {
         "id":  "contentful-34",
@@ -1050,7 +1050,7 @@
                         "404, por ocultamiento deliberado de información"
                     ],
         "correctIndex":  3,
-        "answerMarkdown":  "Son bearer OAuth en cabecera (`Authorization: Bearer`) o query param. Son read-only y scoped a entornos. Token inválido → 401; token válido sin acceso → **404** (ocultamiento deliberado)."
+        "answerMarkdown":  "Son bearer OAuth en cabecera (`Authorization: Bearer`) o query param. Son read-only y scoped a entornos. Token inválido → 401; token válido sin acceso → **404** (ocultamiento deliberado).\n\n> 📌 Matiz: la tabla genérica de errores de Contentful lista `403 AccessDenied`, pero la CDA (Delivery) responde `404` para un token válido sin acceso, para no revelar la existencia del recurso."
     },
     {
         "id":  "contentful-81",
@@ -1258,7 +1258,7 @@
                         "404, no 403"
                     ],
         "correctIndex":  3,
-        "answerMarkdown":  "Autenticación bearer; tokens scoped a entornos; ⚠️ un token válido sin acceso al recurso devuelve **404** (no 403)."
+        "answerMarkdown":  "Autenticación bearer; tokens scoped a entornos; ⚠️ un token válido sin acceso al recurso devuelve **404** (no 403).\n\n> 📌 Matiz: la tabla genérica de errores de Contentful lista `403 AccessDenied`, pero la CDA (Delivery) responde `404` para un token válido sin acceso, para no revelar la existencia del recurso."
     },
     {
         "id":  "contentful-97",

@@ -8,13 +8,15 @@ const links = [
   { name: "Servicios", href: "/services" },
   { name: "Contacto", href: "/contact" },
 ]
+
+const { currentTheme, options, setTheme } = useTheme()
 </script>
 
 <template>
   <nav
-    class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between"
+    class="bg-theme-bg dark:bg-gray-900 border-b border-theme-border dark:border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between"
   >
-    <NuxtLink to="/" class="text-xl font-bold text-gray-800 dark:text-white no-underline hover:no-underline">
+    <NuxtLink to="/" class="text-xl font-bold text-theme-text dark:text-white no-underline hover:no-underline">
       MiLogo
     </NuxtLink>
 
@@ -45,10 +47,12 @@ const links = [
         v-for="link in links"
         :key="link.name"
         :to="link.href"
-        class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+        class="text-theme-text dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
       >
         {{ link.name }}
       </NuxtLink>
+
+      <ThemeToggle :current="currentTheme" :options="options" @select="setTheme" />
     </div>
   </nav>
 </template>
