@@ -14,9 +14,9 @@ const links = [
   <nav
     class="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 px-4 py-3 flex flex-wrap items-center justify-between"
   >
-    <Link to="/" class="text-xl font-bold text-gray-800 dark:text-white no-underline hover:no-underline">
+    <NuxtLink to="/" class="text-xl font-bold text-gray-800 dark:text-white no-underline hover:no-underline">
       MiLogo
-    </Link>
+    </NuxtLink>
 
     <button
       @click="isOpen = !isOpen"
@@ -41,12 +41,14 @@ const links = [
       :class="isOpen ? 'block' : 'hidden'"
       class="w-full sm:flex sm:w-auto sm:items-center gap-6 mt-3 sm:mt-0"
     >
-      <NavLink
+      <NuxtLink
         v-for="link in links"
         :key="link.name"
         :to="link.href"
-        :label="link.name"
-      />
+        class="text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+      >
+        {{ link.name }}
+      </NuxtLink>
     </div>
   </nav>
 </template>

@@ -1,0 +1,1839 @@
+[
+  {
+    "id": "vue-1",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Qué es Vue.js y cuáles son sus características núcleo?",
+    "options": [
+      "Un framework progresivo de JavaScript, declarativo y basado en componentes, con rendering declarativo y un sistema de reactividad. Es incrementalmente adoptable (HTML estático, SPA, SSR/SSG, desktop/mobile).",
+      "Una librería imperativa de manejo del DOM que exige incluir un build tool y un compilador de templates en todo proyecto desde el inicio.",
+      "Un framework completo tipo fullstack que incluye su propio servidor, ORM y sistema de estilos por defecto, sin opción de uso parcial.",
+      "Una herramienta declarativa que solo funciona como Web Component y no puede escalar a aplicaciones de una sola página o SSR."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Vue es un framework **progresivo** de JavaScript para construir interfaces de usuario (UI). Es **declarativo y basado en componentes**. Tiene dos características núcleo: **Rendering declarativo** (una sintaxis de template que describe el HTML de salida a partir del estado de JS) y **Reactividad** (rastrea automáticamente los cambios de estado y actualiza el DOM de forma eficiente). Es **incrementalmente adoptable**: puedes usarlo para mejorar HTML estático sin build, como Web Components, para SPAs, fullstack/SSR, Jamstack/SSG, desktop/mobile (vía Ionic/NativeScript), etc."
+  },
+  {
+    "id": "vue-2",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Qué son los Single-File Components (SFC) y por qué se usan?",
+    "options": [
+      "Un archivo separado para template, otro para script y otro para style que el build tool fusiona automáticamente.",
+      "Un componente definido únicamente con JavaScript que no puede contener CSS ni template HTML.",
+      "Un formato exclusivamente server-side que se compila a páginas HTML estáticas y no admite lógica de cliente.",
+      "Un archivo .vue que encapsula template, script y style; el scoped añade un atributo data-* para limitar el CSS al componente. Es la forma recomendada cuando hay build step."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Los SFC son archivos `.vue` que encapsulan en un solo archivo tres partes: **template** (HTML), **script** (JS) y **style** (CSS). `<style scoped>` limita el CSS al propio componente (añade un atributo `data-*`). Es la forma **recomendada** de escribir componentes cuando hay build step.",
+    "code": "<script setup>\nimport { ref } from 'vue'\nconst count = ref(0)\n</script>\n\n<template>\n  <button @click=\"count++\">Clicks: {{ count }}</button>\n</template>\n\n<style scoped>\nbutton { padding: 8px 16px; }\n</style>"
+  },
+  {
+    "id": "vue-3",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Cuáles son los dos estilos de API en Vue 3 y cómo se relacionan?",
+    "options": [
+      "Solo existe la Composition API en Vue 3; la Options API fue eliminada y ya no es compatible.",
+      "Options API y Composition API son indistinguibles; solo cambian los nombres de las variables internas del framework.",
+      "Options API (opciones data, methods, computed) y Composition API (funciones con ref/reactive/computed/watch). Ambas interoperan; la Options API está construida sobre la Composition API. Recomendado: Composition API + SFC.",
+      "Options API y Composition API son dos motores de reactividad completamente separados que no pueden coexistir en un mismo proyecto."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **Options API:** organiza la lógica en opciones predefinidas (`data`, `methods`, `computed`, `mounted`). `this` apunta a la instancia del componente. Más amigable para empezar.\n- **Composition API:** lógica como **funciones** agrupadas por preocupación, usando `ref`, `reactive`, `computed`, `watch` y hooks de ciclo de vida. Recomendada para apps completas (con `<script setup>`).\n- **Importante:** ambas están totalmente soportadas e interoperan. **La Options API está construida sobre la Composition API** (mismo motor de reactividad).\n- Producción recomendada: **Composition API + SFC**.",
+    "code": "// ===== Options API =====\nexport default {\n  data() { return { count: 0 } },\n  methods: { increment() { this.count++ } },\n  computed: { double() { return this.count * 2 } }\n}\n\n// ===== Composition API =====\nimport { ref, computed } from 'vue'\nconst count = ref(0)\nfunction increment() { count.value++ }\nconst double = computed(() => count.value * 2)"
+  },
+  {
+    "id": "vue-4",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Cuáles son las características clave de Vue 3?",
+    "options": [
+      "Vue 3 basa su reactividad en Web Workers y no tiene ninguna relación con Vue 2 ni con Object.defineProperty.",
+      "La reactividad usa JavaScript Proxies (Vue 2 usaba Object.defineProperty). El soporte de Vue 2 terminó el 31 dic 2023. Incluye features como defineModel, useTemplateRef y watchPostEffect/watchSyncEffect.",
+      "La reactividad sigue usando Object.defineProperty como en Vue 2, y Vue 2 recibirá soporte hasta 2026.",
+      "Vue 3 reemplazó los Proxies por getters/setters nativos y eliminó todas las features experimentales de las versiones 3.4 y 3.5."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "La reactividad se basa en **JavaScript Proxies** (Vue 2 usaba `Object.defineProperty`). El soporte de Vue 2 terminó el **31 dic 2023**. En **3.4+**: shorthand `:id`, valor previo en computed, `once: true` en watchers. En **3.5+**: `deep` numérico, `onWatcherCleanup()`, `watchPostEffect`/`watchSyncEffect`, `useTemplateRef`, `defineModel`, destructuring reactivo de props."
+  },
+  {
+    "id": "vue-5",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Qué gotchas conoces de Vue a nivel de fundamentos?",
+    "options": [
+      "Vue no es un motor de templating de strings: no compongas partials con v-html; usa componentes. Las funciones llamadas en bindings se ejecutan en cada actualización y deben estar libres de efectos secundarios.",
+      "Vue es exactamente un motor de templating de strings; se recomienda construir partials dinámicos con v-html para reutilizar HTML.",
+      "Las funciones en bindings solo se ejecutan una vez al montar, por lo que puedes usarlas sin preocuparte por efectos secundarios.",
+      "Vue prohíbe el uso de funciones en los bindings; todas las expresiones deben ser constantes evaluadas en build time."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- Vue **no** es un motor de templating de strings: no compongas partials con `v-html`; usa componentes.\n- Las funciones llamadas en bindings se ejecutan en **cada actualización** del componente → deben ser libres de efectos secundarios."
+  },
+  {
+    "id": "vue-6",
+    "topic": "Crear una aplicación",
+    "question": "¿Cómo se crea y monta una aplicación Vue 3?",
+    "options": [
+      "createApp(App) crea la instancia y el render es inmediato aunque no llames a .mount(), que solo devuelve la app.",
+      ".mount('#app') se llama antes de createApp y es quien crea la aplicación a partir del contenedor HTML.",
+      "El contenedor de montaje pasa a ser parte del componente raíz y su html interior se integra automáticamente al árbol de la app.",
+      "Con createApp(App) se crea la app y con .mount('#app') se monta. No se renderiza nada hasta .mount(). Devuelve la instancia del componente raíz, y el contenedor de montaje no forma parte de la app."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Con `createApp(App)` se crea la app y con `.mount('#app')` se monta. No se renderiza nada hasta llamar `.mount()`. `App` es el componente raíz (un SFC importado). `.mount()` devuelve la **instancia del componente raíz** (los métodos de registro devuelven la instancia de la app). **El contenedor de montaje no forma parte de la app.**",
+    "code": "import { createApp } from 'vue'\nconst app = createApp(App)   // App es el componente raíz (un SFC importado)\napp.mount('#app')"
+  },
+  {
+    "id": "vue-7",
+    "topic": "Crear una aplicación",
+    "question": "¿Qué es el template in-DOM y qué opciones a nivel de app conoces?",
+    "options": [
+      "app.config solo admite una única opción (errorHandler) y está vetado registrar componentes de forma global.",
+      "El template in-DOM solo funciona en build step; en CDN es obligatorio usar siempre un template declarado en el componente.",
+      "Template in-DOM: si el componente raíz no tiene opción template, Vue usa el innerHTML del contenedor (común en CDN sin build). app.config reúne opciones a nivel de app y app.component registra assets globales.",
+      "Template in-DOM obliga a que el componente raíz declare siempre su opción template, de lo contrario la app falla al arrancar."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "**Template in-DOM:** si el componente raíz no tiene opción `template`, Vue usa el `innerHTML` del contenedor (común en uso CDN sin build). `app.config` reúne opciones a nivel de app (p. ej. `app.config.errorHandler`). Registro global de assets: `app.component('Name', Comp)`."
+  },
+  {
+    "id": "vue-8",
+    "topic": "Crear una aplicación",
+    "question": "¿Pueden coexistir varias apps Vue en una página?",
+    "options": [
+      "Sí, pero todas deben compartir forzosamente el mismo scope y mount en el mismo contenedor DOM.",
+      "Sí. Múltiples apps pueden coexistir en una página, cada una con su propio scope/config/assets globales. Para progressive enhancement prefiere varias apps pequeñas.",
+      "No, solo puede existir una instancia de Vue por página y la segunda sobrescribe a la primera.",
+      "Solo pueden coexistir si comparten el mismo config y los mismos assets globales."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Sí. **Múltiples apps** pueden coexistir en una página, cada una con su propio scope/config/global assets. Para progressive enhancement prefiere varias apps pequeñas."
+  },
+  {
+    "id": "vue-9",
+    "topic": "Crear una aplicación",
+    "question": "¿Cómo se hace scaffolding y qué opciones de CDN existen?",
+    "options": [
+      "npm create vue@latest (create-vue, basado en Vite). npm run dev y npm run build (a ./dist). CDN: vue.global.js (Vue.createApp) o vue.esm-browser.js con ES modules. Los ES modules no funcionan con file://; el SFC requiere build step.",
+      "npm create vue@latest genera un proyecto basado en webpack, y los ES modules funcionan sin problemas abriendo el archivo con file://.",
+      "El SFC no requiere build step; se compila solo en el navegador a partir del CDN.",
+      "La única forma de usar Vue en la web es mediante el CDN global; no existen builds como ESM."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`npm create vue@latest` (create-vue, basado en **Vite**). Dev: `npm run dev`; build: `npm run build` (sale a `./dist`). CDN: build global `vue.global.js` (expone `Vue.createApp`), o `vue.esm-browser.js` con `<script type=\"module\">` + Import Maps. Los ES modules **no funcionan con `file://`** — hay que servir por HTTP. El SFC requiere build step."
+  },
+  {
+    "id": "vue-10",
+    "topic": "Sintaxis de template",
+    "question": "¿Cómo funciona la interpolación de texto y las directivas v-text, v-html y v-once?",
+    "options": [
+      "Los mustaches {{ }} renderizan HTML crudo igual que v-html, por lo que son igualmente peligrosos con entrada de usuario.",
+      "v-once sigue actualizando el contenido cuando cambia el estado, solo que con menor rendimiento.",
+      "Los templates de Vue no son HTML válido y deben escribirse en un formato propietario que no es compatible con los navegadores.",
+      "Los templates de Vue son HTML válido compilado a JS optimizado. Mustaches {{ }} interpolan texto plano reactivo; v-text reemplaza el texto; v-html renderiza HTML crudo; v-once renderiza una vez. v-html nunca debe usarse con entrada de usuario (XSS)."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Todos los templates de Vue son **HTML válido**, compilado a JS optimizado. **Mustaches `{{ }}`:** interpolación de texto plano, reactiva. **`v-text`**: reemplaza el contenido de texto. **`v-html`**: renderiza HTML crudo. **`v-once`**: renderiza una vez y nunca vuelve a actualizar.\n\n> ⚠️ **XSS:** `v-html` solo sobre contenido de confianza, **NUNCA** entrada de usuario. Los mustaches interpretan como texto, no HTML."
+  },
+  {
+    "id": "vue-11",
+    "topic": "Sintaxis de template",
+    "question": "¿Cómo funciona v-bind y cuáles son sus shorthands?",
+    "options": [
+      "Si el valor enlazado es null, Vue renderiza el atributo con el valor literal 'null' en lugar de eliminarlo.",
+      "Los atributos booleanos solo aparecen si el valor es exactamente true; un string vacío hace que se eliminen.",
+      "v-bind enlaza atributos dinámicamente. Shorthand :. En 3.4+ :id equivale a :id=\"id\". Con v-bind=\"objAttrs\" enlazas varios a la vez. Si el valor es null/undefined el atributo se elimina. Los booleanos están presentes si es truthy o si es string vacío.",
+      "El shorthand de v-bind es @ y solo puede enlazar un único atributo a la vez."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`v-bind` enlaza atributos dinámicamente. Shorthand `:`. En 3.4+ `:id` es equivalente a `:id=\"id\"`. Con object syntax (`v-bind=\"objAttrs\"`) se enlazan varios atributos a la vez. Si el valor es `null`/`undefined`, el atributo se elimina. **Atributos booleanos:** presentes si es truthy, y también si es string vacío (para `disabled=\"\"`).",
+    "code": "<div v-bind:id=\"dynamicId\"></div>\n<div :id=\"dynamicId\"></div>   <!-- shorthand -->\n<div :id></div>               <!-- 3.4+: :id == :id=\"id\" -->\n<div v-bind=\"objAttrs\"></div> <!-- object syntax -->"
+  },
+  {
+    "id": "vue-12",
+    "topic": "Sintaxis de template",
+    "question": "¿Qué restricciones tienen las expresiones en templates?",
+    "options": [
+      "No existe forma de añadir globals personalizados a los templates; la allowlist es fija e inmutable.",
+      "Solo expresiones, no sentencias: {{ var a = 1 }} falla y no hay control de flujo (usa ternarios). Sandboxed globals: el template solo accede a una allowlist (Math, Date...); las propiedades de window del usuario no. Añade globals con app.config.globalProperties.",
+      "Los templates aceptan sentencias completas y estructuras como if/else y bucles dentro de las llaves.",
+      "El template tiene acceso directo a todas las propiedades de window del usuario, incluida la definida por ti."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**Solo expresiones, no sentencias:** `{{ var a = 1 }}` falla; sin control de flujo (usa ternarios). **Sandboxed globals:** el template solo accede a una allowlist (Math, Date...); las propiedades de `window` del usuario NO. Añade globals con `app.config.globalProperties`.",
+    "code": "<p>{{ number + 1 }}</p>\n<p>{{ isActive ? 'Sí' : 'No' }}</p>\n<p :id=\"`list-${id}`\">template literal</p>"
+  },
+  {
+    "id": "vue-13",
+    "topic": "Sintaxis de template",
+    "question": "¿Cómo es la sintaxis de directivas, argumentos dinámicos y modificadores?",
+    "options": [
+      "Sintaxis: v-Directive :argument .modifier = \"value\". Argumentos dinámicos :[attributeName] o @[eventName] (deben evaluar a string o null). Shorthands : para v-bind y @ para v-on. Modificadores con . (ej. @submit.prevent).",
+      "La sintaxis correcta es v-Directive .modifier :argument = \"value\", con el modificador antes del argumento.",
+      "Los argumentos dinámicos deben evaluar siempre a una cadena; si evaluan a null la compilación falla con un error de plantilla.",
+      "El shorthand de v-on es : y el de v-bind es @, al revés de lo habitual."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Sintaxis completa: `v-Directive :argument .modifier = \"value\"`. Argumentos dinámicos: `:[attributeName]=\"url\"` o `@[eventName]=\"doSomething\"` (deben evaluar a string o `null`). Shorthands: `:` para `v-bind`, `@` para `v-on`. Modificadores: sufijos con `.`, ej. `@submit.prevent=\"onSubmit\"`.",
+    "code": "<!-- argumento + modificador + valor -->\n<a :href=\"url\">Enlace</a>\n<form @submit.prevent=\"onSubmit\">Enviar</form>\n\n<!-- argumento dinámico -->\n<a :[attributeName]=\"url\">texto</a>\n<button @[eventName]=\"doSomething\">botón</button>"
+  },
+  {
+    "id": "vue-14",
+    "topic": "Reactividad - fundamentos",
+    "question": "¿Cómo funciona ref() en Vue 3?",
+    "options": [
+      "ref() devuelve el valor primitivo directamente, sin envolverlo, por lo que no puede mantener reactividad al pasarse a una función.",
+      "Los refs creados con ref() son reactivos solo de forma superficial; mutar objetos anidados no dispara actualizaciones.",
+      "Un ref siempre es inmutable; suscribe .value no puede asignarse, solo leerse.",
+      "ref() devuelve un objeto con propiedad .value que da puntos de intercepción: getter hace track() y setter trigger(). Es reactivo en profundidad (los no-primitivos se vuelven reactive()). Puedes optar por salir con shallowRef. Permite pasar refs a funciones conservando reactividad."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`ref()` devuelve un objeto con propiedad `.value`. `.value` da a Vue puntos de intercepción: getter → `track()`, setter → `trigger()`. Es **reactivo en profundidad** (detecta mutaciones de objetos/arrays anidados; los no-primitivos se vuelven `reactive()` internamente). Puedes optar por salir con `shallowRef`. Los refs se pueden pasar a funciones conservando reactividad (clave para composables). En `<script setup>`, imports/variables/funciones de nivel superior se usan directo en el template, sin `return`.",
+    "code": "import { ref } from 'vue'\nconst count = ref(0)\ncount.value++          // .value en JavaScript\n// en template: {{ count }}  (auto-unwrap)"
+  },
+  {
+    "id": "vue-15",
+    "topic": "Reactividad - fundamentos",
+    "question": "¿Cómo funciona reactive()?",
+    "options": [
+      "reactive(proxy) crea un nuevo proxy anidado alrededor del proxy existente, doblando la reactividad.",
+      "reactive() solo hace reactivas las propiedades de primer nivel; las anidadas no se rastrean.",
+      "reactive(raw) hace el objeto en sí reactivo (un Proxy), de forma profunda. Siempre devuelve el mismo proxy para el mismo objeto; reactive(proxy) devuelve el propio proxy.",
+      "reactive() devuelve una copia profunda del objeto, por lo que cada llamada genera un proxy distinto."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`reactive(raw)` hace el **objeto en sí** reactivo (un Proxy), de forma profunda. Siempre devuelve el mismo proxy para el mismo objeto; `reactive(proxy)` se devuelve a sí mismo.",
+    "code": "const state = reactive({ count: 0 })"
+  },
+  {
+    "id": "vue-16",
+    "topic": "Reactividad - fundamentos",
+    "question": "¿Cuáles son las limitaciones de reactive()? (crítico en entrevistas)",
+    "options": [
+      "reactive() es la API recomendada por defecto en todos los casos por encima de ref().",
+      "1) Solo tipos objeto, no primitivos. 2) No se puede reemplazar el objeto completo sin perder la reactividad. 3) No es amigable con el destructuring (una prop primitiva destructurada pierde reactividad). Mejor práctica oficial: usa ref() como API principal.",
+      "reactive() puede contener primitivos directamente y reasignar el objeto completo conserva la reactividad.",
+      "Destructurar una propiedad primitiva de un objeto reactivo conserva la reactividad de forma automática."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "1. **Solo tipos objeto** (objetos, arrays, Map, Set) — no puede contener primitivos.\n2. **No se puede reemplazar el objeto completo** — reasignar pierde la conexión de reactividad.\n3. **No es amigable con destructuring** — destructuring de una propiedad primitiva, o pasarla a una función, pierde reactividad.\n\n→ **Mejor práctica oficial: usa `ref()` como API principal.**"
+  },
+  {
+    "id": "vue-17",
+    "topic": "Reactividad - fundamentos",
+    "question": "¿Cuáles son las reglas de ref unwrapping?",
+    "options": [
+      "En templates solo se desenvuelven refs de nivel superior. Como propiedad de un objeto reactivo se desenvuelve automáticamente (state.count ≡ count.value). En arrays y Map/Set NO se desenvuelve (necesitas .value). En objetos shallow reactive no se desenvuelve.",
+      "Los refs dentro de arrays se desenvuelven automáticamente igual que en objetos, sin necesidad de .value.",
+      "Una ref anidada dentro de un objeto reactivo nunca se desenvuelve; siempre hay que usar .value.",
+      "En los objetos shallow reactive los refs sí se desenvuelven automáticamente al acceder por propiedad."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- En **templates**: solo se desenvuelven refs de nivel superior (`{{ count }}`). `{{ object.id + 1 }}` falla (renderiza `[object Object]1`) si `id` es ref; `{{ object.id }}` solo funciona porque el valor final del tag se desenvuelve.\n- Como **propiedad de un objeto reactivo**: se desenvuelve automáticamente (`state.count` ≡ `count.value`); asignar un ref nuevo reemplaza el anterior.\n- **En arrays y colecciones (Map/Set): NO se desenvuelve** → necesitas `.value` (`books[0].value`).\n- **En objetos shallow reactive: no se desenvuelve.**",
+    "code": "const count = ref(0)\nconst state = reactive({ count })          // ref dentro de reactive → se desenvuelve\nconsole.log(state.count)                   // 0 (no state.count.value)\nstate.count = 1\nconsole.log(count.value)                   // 1 (enlazado)\n\nconst books = reactive([ref('Vue 3 Guide')])\nconsole.log(books[0].value)                // 'Vue 3 Guide' — NO se desenvuelve en arrays"
+  },
+  {
+    "id": "vue-18",
+    "topic": "Reactividad - fundamentos",
+    "question": "¿Cómo funcionan los métodos en la Options API y qué gotchas tienen?",
+    "options": [
+      "Las arrow functions son la opción recomendada para métodos porque garantizan el this correcto.",
+      "Los métodos con estado (debounce) son seguros por defecto y nunca comparten estado entre instancias.",
+      "this no está ligado a la instancia en los métodos; hay que pasarlo manualmente a la función.",
+      "this está automáticamente ligado a la instancia. Nunca uses arrow functions para métodos (impiden el binding de this). Los métodos con estado comparten estado entre instancias reutilizadas: crea versiones por-instancia en created() y cancela en unmounted()."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`this` está automáticamente ligado a la instancia. **Nunca uses arrow functions para métodos** (impiden el binding correcto de `this`). Métodos con estado (p. ej. `debounce`) comparten estado entre instancias reutilizadas → crea versiones por-instancia en `created()`, cancela en `unmounted()`.",
+    "code": "export default {\n  data() { return { count: 0 } },\n  methods: {\n    increment() { this.count++ }  // arrow: (() => { this.count++ }) NO funciona\n  }\n}"
+  },
+  {
+    "id": "vue-19",
+    "topic": "Reactividad - fundamentos",
+    "question": "¿Cómo es el timing de las actualizaciones del DOM y para qué sirve nextTick()?",
+    "options": [
+      "nextTick() ejecuta código justo antes de que Vue aplique la siguiente actualización del DOM.",
+      "nextTick() fuerza una actualización manual del DOM ignorando el buffer del framework.",
+      "Las actualizaciones del DOM se bufferean hasta el siguiente tick, no son sincrónicas. Usa nextTick() para ejecutar código después de que Vue flushee el update del DOM.",
+      "Las actualizaciones del DOM son síncronas e inmediatas tras cada cambio de estado."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Las actualizaciones del DOM son **buffered hasta el siguiente tick**, no sincrónicas. Usa `nextTick()` para ejecutar código después de que Vue flushee el update del DOM.",
+    "code": "await nextTick()   // ahora el DOM está actualizado"
+  },
+  {
+    "id": "vue-20",
+    "topic": "Computed properties",
+    "question": "¿Qué son las computed properties y cómo funciona su caching?",
+    "options": [
+      "Una computed se evalúa una sola vez en toda la vida del componente, aun si sus dependencias cambian.",
+      "Una computed es un valor derivado de otros reactivos. Lo distintivo es el CACHEO: están cacheadas según sus dependencias reactivas y solo se re-evalúan cuando cambia una dependencia; los accesos repetidos devuelven el valor cacheado.",
+      "Las computed se re-evalúan en cada acceso, sin ningún tipo de cacheo.",
+      "Las computed se re-evalúan en cada re-render del componente aunque sus dependencias no cambien."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Una computed es un valor derivado de otros reactivos. Ej.: `computed(() => author.books.length > 0 ? 'Yes' : 'No')`. Lo distintivo es el **CACHEO**: las computed están cacheadas según sus dependencias reactivas — solo se re-evalúan cuando cambia una dependencia. Accesos repetidos devuelven el valor cacheado sin re-ejecutar el getter.",
+    "code": "const publishedBooksMessage = computed(() => {\n  return author.books.length > 0 ? 'Yes' : 'No'\n})"
+  },
+  {
+    "id": "vue-21",
+    "topic": "Computed properties",
+    "question": "¿Cuál es la diferencia clave entre computed y métodos?",
+    "options": [
+      "El CACHEO: las computed se cachean según sus dependencias reactivas y solo se re-evalúan cuando cambia una dependencia; los métodos se ejecutan en cada re-render. Si NO quieres cacheo, usa un método.",
+      "Los métodos también se cachean según sus dependencias, igual que las computed.",
+      "Una computed(() => Date.now()) se evalúa en cada render devolviendo la hora fresca.",
+      "Las computed y los métodos tienen exactamente el mismo comportamiento de ejecución en Vue 3."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "**CACHEO (el punto clave).** Las computed están cacheadas según sus dependencias reactivas: solo se re-evalúan cuando cambia una dependencia. **Los métodos se ejecutan en cada re-render.** Ej.: `computed(() => Date.now())` nunca se actualiza (no hay dependencia reactiva); un método devolvería la hora fresca en cada render. Si NO quieres cacheo, usa un método."
+  },
+  {
+    "id": "vue-22",
+    "topic": "Computed properties",
+    "question": "¿Cómo se escribe una computed escribible (con getter y setter)?",
+    "options": [
+      "Las computed son escribibles por defecto y asignarlas modifica el estado fuente sin setter.",
+      "Para hacer una computed escribible se usan dos propiedades separadas get() y set() fuera de un objeto.",
+      "No es posible crear computed escribibles en Vue 3; siempre son de solo lectura.",
+      "Se pasa un objeto con get y set. Por defecto las computed son solo de lectura; asignar sin setter lanza un warning."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Se pasa un objeto con `get` y `set`. Por defecto las computed son solo de lectura; asignar sin setter lanza warning.",
+    "code": "const fullName = computed({\n  get() { return firstName.value + ' ' + lastName.value },\n  set(newValue) { [firstName.value, lastName.value] = newValue.split(' ') }\n})"
+  },
+  {
+    "id": "vue-23",
+    "topic": "Computed properties",
+    "question": "¿Cuáles son las best practices de las computed properties?",
+    "options": [
+      "Se recomienda mutar directamente el valor computed para actualizar el estado fuente.",
+      "Los getters de computed pueden ejecutar efectos secundarios sobre el DOM sin consecuencias.",
+      "Los getters deben ser puros (sin mutar otros estados, sin async, sin mutar el DOM); los efectos secundarios van en watchers. Nunca mutar un valor computed. En 3.4+ el getter recibe el valor previo.",
+      "Está permitido hacer requests async dentro de un getter de computed para llenar el valor."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **Los getters deben ser puros** — sin mutar otros estados, sin requests async, sin mutar el DOM. Los efectos secundarios van en watchers.\n- **Nunca mutar un valor computed** — es derivado; actualiza el estado fuente.\n- 3.4+: el getter recibe el valor previo: `computed((previous) => ...)`."
+  },
+  {
+    "id": "vue-24",
+    "topic": "Watchers",
+    "question": "¿Cuál es la diferencia entre watch y watchEffect? (pregunta clave)",
+    "options": [
+      "watch corre inmediatamente por defecto y watchEffect espera a un cambio para dispararse por primera vez.",
+      "watch rastrea solo los sources explícitos y el callback se dispara solo cuando cambian; separa rastreo de efecto y da newValue/oldValue. watchEffect combina rastreo+efecto: auto-rastrea todo lo accedido en la ejecución síncrona y corre inmediatamente.",
+      "watch y watchEffect son idénticos; la diferencia es solo un atajo de sintaxis.",
+      "watchEffect solo rastrea los sources que le pases explícitamente, igual que watch."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "- **`watch`:** rastrea solo el/los **source(s) explícitos**. El callback se dispara solo cuando el source cambia. Separa el rastreo del efecto → más control. Proporciona `newValue`/`oldValue`.\n- **`watchEffect`:** combina rastreo + efecto. Rastrea automáticamente todo lo accedido durante la **ejecución síncrona** y corre inmediatamente (sin `immediate`). Más terse pero deps menos explícitas.",
+    "code": "import { watch, watchEffect } from 'vue'\n\n// watch: rastrea solo `id`, recibe new/old\nwatch(id, async (newId, oldId) => {\n  data.value = await fetch(`/api/${newId}`)\n})\n\n// watchEffect: auto-rastrea `todoId` y corre al inicio\nwatchEffect(async () => {\n  data.value = await fetch(`/api/${todoId.value}`)\n})"
+  },
+  {
+    "id": "vue-25",
+    "topic": "Watchers",
+    "question": "¿Qué tipos de source acepta watch?",
+    "options": [
+      "Acepta un ref (incl. computed refs), un objeto reactivo, un getter, o un array de sources. No puedes pasar una propiedad directamente (watch(obj.count) falla porque es un número); usa un getter watch(() => obj.count).",
+      "Puedes pasar una propiedad directamente: watch(obj.count, ...) funciona sin restricciones.",
+      "watch solo acepta refs simples y rechaza getters, objetos reactivos y arrays.",
+      "Un array de sources solo soporta refs, no getters, dentro de él."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Un ref (incl. computed refs), un objeto reactivo, un getter, o un **array** de sources. ⚠️ No puedes pasar una propiedad directamente: `watch(obj.count, ...)` falla (es un número). Usa un getter: `watch(() => obj.count, ...)`.",
+    "code": "watch(x, (newX) => {})                          // ref simple\nwatch(() => x.value + y.value, (sum) => {})     // getter (calcula)\nwatch([x, () => y.value], ([nx, ny], [ox, oy]) => {})  // array de sources\nwatch(() => obj.count, (val) => {})             // propiedad de objeto → getter"
+  },
+  {
+    "id": "vue-26",
+    "topic": "Watchers",
+    "question": "¿Qué opciones tiene watch (deep, immediate, once, flush)?",
+    "options": [
+      "deep:true es el valor por defecto y rastrea todas las mutaciones anidadas sin coste adicional.",
+      "immediate:true hace que el watcher nunca se dispare al inicio y solo en cambios posteriores.",
+      "flush:'sync' agrupa los watchers en batches como el resto de flushes.",
+      "deep: por defecto shallow; deep:true para mutaciones anidadas (3.5+ puede ser número). immediate: por defecto lazy, con true corre al inicio. once (3.4+) dispara una vez. flush: 'pre' (default), 'post' (tras update del DOM), 'sync' (síncrono sin batching)."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **`deep`:** por defecto shallow (solo cuando el source se reasigna). `{ deep: true }` para mutaciones anidadas. Ver un objeto reactivo directamente ya es deep implícito. **3.5+:** `deep` puede ser número (profundidad máx.). Cuidado: deep es costoso en estructuras grandes.\n- **`immediate`:** por defecto lazy; `{ immediate: true }` corre el callback de inmediato.\n- **`once` (3.4+):** dispara solo una vez.\n- **`flush`:** `'pre'` (default, antes del update DOM del dueño), `'post'` (después del update del DOM, alias `watchPostEffect()`), `'sync'` (síncrono, **sin batching**; alias `watchSyncEffect()`).",
+    "code": "watch(obj, callback, { deep: true })            // mutaciones anidadas\nwatch(id, fetchData, { immediate: true })       // corre al inicio\nwatch(id, fn, { once: true })                   // solo una vez\nwatchEffect(() => el.scrollTop = id.value,      // 3.5+\n  { flush: 'post' })                            // tras el update del DOM"
+  },
+  {
+    "id": "vue-27",
+    "topic": "Watchers",
+    "question": "¿Cómo se evitan requests stale en un watcher?",
+    "options": [
+      "onWatcherCleanup() puede llamarse de forma asíncrona en cualquier punto del callback.",
+      "Vue aborta automáticamente todos los fetch dentro de un watcher sin necesidad de AbortController.",
+      "Con onWatcherCleanup() (3.5+, debe llamarse síncronamente) o el callback onCleanup (3er arg de watch, sin restricción síncrona). Patrón típico: AbortController para abortar un fetch superado.",
+      "Para evitar requests stale basta con comparar manualmente el id dentro del callback sin contador ni cleanup."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Con `onWatcherCleanup()` (3.5+, **debe llamarse síncronamente**) o el callback `onCleanup` (3er arg de `watch`; sin restricción síncrona). Patrón típico: `AbortController` para abortar un fetch superado.",
+    "code": "import { watch, onWatcherCleanup } from 'vue'\n\nwatch(id, (newId) => {\n  const controller = new AbortController()\n  fetch(`/api/${newId}`, { signal: controller.signal }).then(...)\n  onWatcherCleanup(() => controller.abort())   // aborta el request obsoleto\n})"
+  },
+  {
+    "id": "vue-28",
+    "topic": "Watchers",
+    "question": "¿Qué gotchas tienen los watchers?",
+    "options": [
+      "En mutaciones anidadas Vue siempre entrega newValue y oldValue como valores distintos y nuevos.",
+      "En mutaciones anidadas newValue === oldValue (misma referencia). watchEffect solo rastrea deps antes del primer await en callbacks async. Los watchers creados en callbacks async NO están ligados al componente y NO se auto-detienen (pueden leak); créalos en setup().",
+      "Los watchers creados dentro de setTimeout se auto-detienen igual que los creados en setup().",
+      "watchEffect rastrea todas las dependencias usadas después del primer await dentro del callback async."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "- En mutaciones anidadas, `newValue === oldValue` (misma referencia de objeto).\n- `watchEffect` solo rastrea deps **antes del primer `await`** en callbacks async.\n- ⚠️ **Watchers creados en callbacks async (p. ej. dentro de `setTimeout`) NO están ligados al componente y NO se auto-detienen** → memory leak. Crea watchers síncronamente en `setup()`/`<script setup>` (se auto-detienen al desmontar) o usa `unwatch()` manualmente."
+  },
+  {
+    "id": "vue-29",
+    "topic": "Renderizado condicional",
+    "question": "¿Cómo funcionan v-if, v-else y v-show?",
+    "options": [
+      "v-if renderiza solo si es truthy. v-else/v-else-if deben seguir inmediatamente. v-if en <template> hace toggle de varios elementos sin wrapper. v-show siempre renderiza y queda en el DOM, solo alterna display CSS; no soporta <template> ni v-else.",
+      "v-show destruye y crea el elemento en el DOM según el estado, igual que v-if.",
+      "v-show soporta <template> y v-else igual que v-if.",
+      "v-else no necesita estar inmediatamente después de su v-if para funcionar."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **`v-if`**: renderiza un bloque solo si la expresión es truthy.\n- **`v-else` / `v-else-if`**: deben seguir **inmediatamente** al `v-if`/`v-else-if`.\n- **`v-if` en `<template>`**: toggle de múltiples elementos sin wrapper visible.\n- **`v-show`**: el elemento **siempre se renderiza** y queda en el DOM; solo alterna `display` CSS. No soporta `<template>` ni `v-else`.",
+    "code": "<p v-if=\"isVisible\">Aparece cuando isVisible es true</p>\n\n<!-- v-show: siempre en el DOM, solo toggle display -->\n<p v-show=\"isVisible\">Siempre renderizado, se oculta con display:none</p>"
+  },
+  {
+    "id": "vue-30",
+    "topic": "Renderizado condicional",
+    "question": "¿Cuál es el trade-off clásico entre v-if y v-show?",
+    "options": [
+      "v-if siempre renderiza el elemento y solo lo oculta con CSS, como v-show.",
+      "v-show destruye listeners y componentes al ocultarse, similar a v-if.",
+      "v-if tiene mejor rendimiento de toggle que v-show, por lo que es preferible para toggles frecuentes.",
+      "v-if es rendering condicional real: destruye/crea listeners y componentes, es lazy. v-show siempre renderiza y alterna display. Trade-off: v-if cuesta más al hacer toggle; v-show cuesta más al render inicial. v-show para toggles frecuentes, v-if cuando la condición raramente cambia."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`v-if` es rendering condicional \"real\": destruye/crea listeners y componentes. Es **lazy** (no renderiza hasta que la condición sea true). `v-show` es más simple, siempre renderiza, toggle por CSS. **Trade-off:** `v-if` tiene mayor costo de **toggle**; `v-show` mayor costo de **render inicial**. **Regla:** `v-show` para elementos que se alternan seguido; `v-if` cuando la condición raramente cambia."
+  },
+  {
+    "id": "vue-31",
+    "topic": "Renderizado condicional",
+    "question": "¿Qué pasa al combinar v-if con v-for en el mismo elemento?",
+    "options": [
+      "Combinar v-if y v-for en el mismo elemento es la práctica recomendada para filtrar listas.",
+      "v-for y v-if tienen el mismo scope siempre, así que v-if ve las variables del bucle sin problema.",
+      "En el mismo elemento v-if se evalúa primero, por lo que NO tiene acceso a las variables del scope de v-for. No recomendado. Solución: envuelve v-for en <template>, o filtra con un computed.",
+      "v-if se evalúa después de v-for y comparte su scope, por lo que es seguro usarlos juntos en el mismo elemento."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "En el mismo elemento, **`v-if` se evalúa primero** → NO tiene acceso a las variables del scope de `v-for`. **No recomendado** combinarlos. Solución: envuelve `v-for` en `<template>`, o filtra con un computed.",
+    "code": "<!-- ❌ MAL: v-if no ve `todo` -->\n<li v-for=\"todo in todos\" v-if=\"!todo.isComplete\">{{ todo.name }}</li>\n\n<!-- ✅ BIEN: v-for en <template> -->\n<template v-for=\"todo in todos\">\n  <li v-if=\"!todo.isComplete\">{{ todo.name }}</li>\n</template>\n\n<!-- ✅ Mejor aún: filtra con computed -->\n<script setup>\nconst pending = computed(() => todos.value.filter(t => !t.isComplete))\n</script>\n<li v-for=\"todo in pending\">{{ todo.name }}</li>"
+  },
+  {
+    "id": "vue-32",
+    "topic": "List rendering",
+    "question": "¿Cómo se hace list rendering con v-for?",
+    "options": [
+      "Para iterar objetos y rangos se debe usar v-for con el índice como único parámetro permitido.",
+      "in es el delimitador y of también funciona. Soporta destructuring { message }, índice y range (v-for=\"n in 10\"), e iterar objetos con (value, key, index).",
+      "Solo es válido el delimitador in; of produce un error de compilación.",
+      "v-for no admite destructuring ni iterar sobre objetos o rangos numéricos."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "`in` es el delimitador; `of` también funciona (más cercano a iteradores JS). Soporta destructuring `{ message }`, índice y range (`v-for=\"n in 10\"`), y se puede iterar sobre objetos con `(value, key, index)`.",
+    "code": "<li v-for=\"item in items\">{{ item.message }}</li>\n<li v-for=\"(item, index) in items\">{{ index }} - {{ item.message }}</li>\n<li v-for=\"{ message } in items\">{{ message }}</li>  <!-- destructuring -->"
+  },
+  {
+    "id": "vue-33",
+    "topic": "List rendering",
+    "question": "¿Por qué es esencial la clave :key en v-for?",
+    "options": [
+      "La clave :key es esencial para un diff eficiente del DOM virtual. Nunca uses index como key si la lista puede reordenarse o insertarse al principio (causa bugs). Usa un id estable y único.",
+      ":key es opcional y solo mejora marginalmente el rendimiento sin impacto en la corrección.",
+      "Usar index como key es seguro incluso cuando la lista se reordena o se insertan elementos al inicio.",
+      "La clave puede ser cualquier valor repetido; no es necesario que sea única dentro del v-for."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "La clave `:key` es esencial para un **diff eficiente** del DOM virtual. Nunca uses `index` como key si la lista puede reordenarse/insertarse al principio (puede causar bugs de estado y rendering incorrecto). Usa un id estable y único."
+  },
+  {
+    "id": "vue-34",
+    "topic": "Event handling",
+    "question": "¿Cómo se manejan eventos con v-on y qué modificadores existen?",
+    "options": [
+      "El único modificador de v-on es .prevent; no existen modificadores de teclas.",
+      "v-on no permite callback inline; solo acepta nombres de métodos definidos en el componente.",
+      "El modificador .stop es lo contrario a .prevent, y .once no existe en Vue 3.",
+      "v-on / @. Inline (@click=\"count++\") o con método (@click=\"onClick\"). Modificadores de evento: .stop, .prevent, .self, .capture, .once, .passive. Modificadores de teclas: .enter, .tab, .esc, etc., y por código con .key."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`v-on` / `@`. Inline o con método: `@click=\"count++\"` o `@click=\"onClick\"`. **Modificadores de evento:** `.stop`, `.prevent`, `.self`, `.capture`, `.once`, `.passive`. **Modificadores de teclas:** `.enter`, `.tab`, `.delete`, `.esc`, `.space`, `.up`, `.down`, etc., y por código con `.key` (`@keyup.enter=\"submit\"`).",
+    "code": "<!-- inline vs método -->\n<button @click=\"count++\">+1</button>\n<button @click=\"onClick\">Ejecuta método</button>\n\n<!-- pasar el evento / argumentos -->\n<button @click=\"onClick($event, 42)\">con args</button>\n\n<!-- modificadores encadenados -->\n<form @submit.prevent.stop=\"onSubmit\">freno y para propagación</form>\n<input @keyup.enter=\"submit\" placeholder=\"Enter para enviar\" />"
+  },
+  {
+    "id": "vue-35",
+    "topic": "Form input bindings (v-model)",
+    "question": "¿Cómo funciona v-model con inputs de formulario y qué modificadores tiene?",
+    "options": [
+      "v-model solo funciona en <input>; textarea y select no tienen soporte.",
+      "v-model es una directiva especial de Vue distinta de la combinación prop/emit.",
+      "v-model funciona en <input>, <textarea>, <select> y checkbox/radio. Modificadores: .lazy (sync en change en vez de input), .number (convierte a número), .trim (quita espacios). Es azúcar sintáctico sobre modelValue + update:modelValue, y soporta múltiples con v-model:title.",
+      "v-model nunca convierte a número y solo sincroniza en el evento change."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`v-model` funciona sobre `<input>`, `<textarea>`, `<select>`, y checkbox/radio. Modificadores: **`.lazy`** (sincroniza en el evento `change` en vez de `input`), **`.number`** (convierte a número), **`.trim`** (quita espacios). `v-model` es **azúcar sintáctico** sobre `modelValue` prop + `update:modelValue` emit. Soporta **múltiples `v-model`** con nombres: `v-model:title`.",
+    "code": "<input v-model=\"message\" />\n<input v-model.number=\"age\" />      <!-- convierte a número -->\n<textarea v-model.lazy=\"bio\" />     <!-- sincroniza en 'change' -->\n<input v-model.trim=\"name\" />       <!-- quita espacios -->\n<select v-model=\"selected\">\n  <option>A</option><option>B</option>\n</select>"
+  },
+  {
+    "id": "vue-36",
+    "topic": "Ciclo de vida",
+    "question": "¿Cuál es el orden de los hooks del ciclo de vida en Options API?",
+    "options": [
+      "beforeCreate → beforeMount → created → mounted → beforeUnmount → unmounted → beforeUpdate → updated.",
+      "beforeCreate → created → beforeMount → mounted → beforeUpdate → updated → beforeUnmount → unmounted.",
+      "created → beforeCreate → updated → beforeUpdate → unmounted → beforeUnmount → mounted → beforeMount.",
+      "mounted → created → beforeMount → beforeCreate → unmounted → updated → beforeUpdate → beforeUnmount."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "El orden es: `beforeCreate → created → beforeMount → mounted → beforeUpdate → updated → beforeUnmount → unmounted`."
+  },
+  {
+    "id": "vue-37",
+    "topic": "Ciclo de vida",
+    "question": "¿Cuáles son los hooks del ciclo de vida en Composition API?",
+    "options": [
+      "setup(); onBeforeMount (antes del primer montaje), onMounted (DOM insertado), onBeforeUpdate, onUpdated (después del update del DOM), onBeforeUnmount, onUnmounted (después del desmontaje, efectos detenidos).",
+      "onMounted corre antes de onBeforeMount, y onUnmounted antes de onBeforeUnmount.",
+      "onUpdated se dispara únicamente cuando el estado inicial del componente se define.",
+      "En Composition API no existen hooks equivalentes a mounted y unmounted."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`setup()`\n- `onBeforeMount()` → justo antes del primer montaje\n- `onMounted()` → DOM insertado; hijos (síncronos) montados\n- `onBeforeUpdate()` → antes del update del DOM\n- `onUpdated()` → después del update del DOM (el padre corre después que los hijos)\n- `onBeforeUnmount()` → antes del desmontaje\n- `onUnmounted()` → después del desmontaje; efectos detenidos",
+    "code": "import { ref, onMounted, onUnmounted } from 'vue'\n\nconst count = ref(0)\n\nonMounted(() => {\n  window.addEventListener('resize', onResize)   // setup de listeners aquí\n})\nonUnmounted(() => {\n  window.removeEventListener('resize', onResize) // cleanup para evitar leaks\n})"
+  },
+  {
+    "id": "vue-38",
+    "topic": "Ciclo de vida",
+    "question": "¿Qué otros hooks de ciclo de vida existen además de montar/desmontar?",
+    "options": [
+      "onErrorCaptured solo captura errores del propio componente, no de descendientes.",
+      "onActivated y onDeactivated se disparan en cualquier montaje/desmontaje, sin relación con KeepAlive.",
+      "onRenderTracked y onRenderTriggered corren siempre en producción para depurar.",
+      "onErrorCaptured (captura errores de descendientes, puede devolver false para detener la propagación). onActivated/onDeactivated (con <KeepAlive>). onRenderTracked/onRenderTriggered (solo dev). onServerPrefetch (solo SSR)."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **`onErrorCaptured`**: captura errores de descendientes. Recibe `(err, instance, info)`. Puede devolver `false` para detener la propagación.\n- **`onActivated` / `onDeactivated`**: se disparan al insertar/remover una instancia cacheada por `<KeepAlive>`.\n- **`onRenderTracked` / `onRenderTriggered`**: solo dev, para depurar el rastreo de dependencias del render.\n- **`onServerPrefetch`**: solo SSR; registra trabajo async para que el servidor espere antes de renderizar."
+  },
+  {
+    "id": "vue-39",
+    "topic": "Ciclo de vida",
+    "question": "¿Qué gotchas hay con los hooks de ciclo de vida?",
+    "options": [
+      "Está bien poner timers en created o en el módulo porque los hooks de unmount también corren en servidor.",
+      "Los hooks de composables no necesitan llamarse dentro de setup() para ligarse a la instancia correcta.",
+      "En SSR solo corren beforeCreate/created/setup(); mounted/updated/onMounted/onUpdated nunca corren en servidor. No pongas timers en el módulo ni en created; ponlos en onMounted. No mutar estado en onUpdated. Los hooks deben registrarse dentro de setup().",
+      "En SSR corren onMounted y onUpdated con normalidad como en el cliente."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **En SSR solo corren `beforeCreate`/`created`/`setup()`** — `mounted`/`updated`/`onMounted`/`onUpdated` **nunca** corren en servidor. No pongas timers/efectos en el módulo ni en `created`; ponlos en `onMounted`.\n- No mutar estado en `onUpdated` (riesgo de loop infinito). Para reaccionar al DOM tras un cambio puntual, usa `nextTick()`.\n- Los hooks deben registrarse **dentro** de `setup()` para ligarse a la instancia correcta; un composable que llama `onMounted` lo registra en el componente dueño."
+  },
+  {
+    "id": "vue-40",
+    "topic": "Componentes - fundamentos",
+    "question": "¿Cómo se registran los componentes (local vs global)?",
+    "options": [
+      "En <script setup> es obligatorio declarar components:{}, no basta con el import.",
+      "Local (recomendado): con <script setup> importar el SFC lo hace usable en el template. Global: app.component('Name', Comp), disponible en toda la app; rompe el tree-shaking y oscurece dependencias. Los locales no están disponibles para descendientes.",
+      "Los componentes registrados localmente están disponibles también para todos los descendientes del componente.",
+      "El registro global mejora el tree-shaking al descartar componentes no usados."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "- **Local** (recomendado): con `<script setup>`, `import Foo from './Foo.vue'` lo hace usable directo en el template (sin opción `components`).\n- **Global**: `app.component('MyComponent', MyComponent)` — disponible en toda la app. Desventajas: rompe **tree-shaking** (los componentes no usados igual se empaquetan) y **oscurece las relaciones de dependencia**.\n- Los componentes registrados localmente **NO** están disponibles para descendientes.",
+    "code": "// Registro global (main.js)\nimport MyComponent from './MyComponent.vue'\napp.component('MyComponent', MyComponent)\n\n// Registro local con <script setup>: solo importar\nimport MyComponent from './MyComponent.vue'   // ya usable en el template"
+  },
+  {
+    "id": "vue-41",
+    "topic": "Componentes - fundamentos",
+    "question": "¿Cuáles son las reglas de nombrado de componentes?",
+    "options": [
+      "Usa PascalCase: identificador JS válido, autocompletado, distinto de HTML nativo. Vue resuelve kebab-case a PascalCase. En templates in-DOM (parsing del browser) es OBLIGATORIO kebab-case con cierre explícito y props/events en kebab-case.",
+      "En todos los templates siempre se usa PascalCase, incluso en in-DOM, sin cierre explícito.",
+      "El kebab-case no se resuelve a PascalCase; los nombres deben coincidir exactamente.",
+      "Los templates in-DOM requieren obligatoriamente PascalCase con cierre automático de etiquetas."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Usa **PascalCase** (`<MyComponent />`): identificador JS válido, autocompletado, distinto de HTML nativo. Vue resuelve kebab-case a PascalCase. **En templates in-DOM** (parsing del browser): OBLIGATORIO kebab-case, cierre explícito (`<my-component></my-component>`), props/events en kebab-case."
+  },
+  {
+    "id": "vue-42",
+    "topic": "Componentes - fundamentos",
+    "question": "¿Cómo se comunican props y emits entre componentes?",
+    "options": [
+      "defineProps y defineEmits necesitan ser importadas explícitamente desde 'vue'.",
+      "Los datos pueden fluir bidireccionalmente por props sin necesidad de eventos.",
+      "<KeepAlive> destruye los componentes inactivos en lugar de conservarlos.",
+      "defineProps(['title']) y defineEmits(['enlarge-text']) son macros sin import. Flujo unidireccional: el padre habla al hijo con props y el hijo al padre con $emit + @. Dinámicos con <component :is> y <KeepAlive> conserva inactivos."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`defineProps(['title'])` y `defineEmits(['enlarge-text'])` (macros, sin import). **Flujo de datos unidireccional:** el padre habla al hijo con props; el hijo al padre con `$emit` + `v-on`/`@`. Dinámicos: `<component :is=\"...\">`; `<KeepAlive>` conserva inactivos.",
+    "code": "<!-- padre -->\n<ChildComponent :title=\"msg\" @enlarge=\"scale\" />\n<component :is=\"current\" />   <!-- componente dinámico -->"
+  },
+  {
+    "id": "vue-43",
+    "topic": "Props",
+    "question": "¿Cómo se declaran las props (array, objeto y TypeScript)?",
+    "options": [
+      "La versión TypeScript defineProps<{...}> no se compila a declaraciones runtime.",
+      "El array de props no valida tipos, pero el objeto tampoco permite definir defaults o required.",
+      "Array: defineProps(['foo']). Objeto (validación): defineProps({ title: String, likes: Number }). TypeScript: defineProps<{ title?: string }>() que se compila a declaraciones runtime.",
+      "Solo el array es válido; el objeto y la versión TypeScript no se soportan."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Array: `defineProps(['foo'])`. Objeto (validación): `defineProps({ title: String, likes: Number })`. TypeScript: `defineProps<{ title?: string }>()` (se compila a declaraciones runtime).",
+    "code": "<!-- ChildComponent.vue -->\n<script setup>\ndefineProps({\n  title: String,\n  likes: { type: Number, default: 0 },\n  level: { type: [String, Number], required: true }\n})\n</script>\n<template>\n  <h1 :class=\"`level-${level}`\">{{ title }} — {{ likes }} 👍</h1>\n</template>"
+  },
+  {
+    "id": "vue-44",
+    "topic": "Props",
+    "question": "¿Qué es el destructuring reactivo de props (3.5+)?",
+    "options": [
+      "En 3.5+ el destructuring de props no requiere watch; los props se mantienen reactivos solos sin tracking.",
+      "A partir de 3.5+ puedes destructurar props con reactividad preservada. ⚠️ Pasar un prop destructured a watch(foo) no funciona (es un valor, no un source); usa un getter watch(() => foo).",
+      "Pasar un prop destructurado a watch(foo) funciona directamente como source.",
+      "Destructurar props pierde siempre la reactividad, incluso en Vue 3.5+."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "A partir de 3.5+ puedes destructurar props con reactividad preservada. ⚠️ Pasar un prop *destructured* a `watch(foo, ...)` no funciona (es un valor, no un source). Usa getter: `watch(() => foo, ...)`.",
+    "code": "const { foo } = defineProps(['foo'])\nwatchEffect(() => console.log(foo))   // reactivo en 3.5+"
+  },
+  {
+    "id": "vue-45",
+    "topic": "Props",
+    "question": "¿Puedo mutar un prop? ¿Cuál es el flujo de datos unidireccional?",
+    "options": [
+      "Nunca mutar un prop (Vue avisa). Patrones: 1) valor inicial → copia a estado local con ref; 2) transformación → computed. ⚠️ Props de objeto/array son mutables por referencia. Mejor práctica: emite eventos.",
+      "Mutar un prop es la forma recomendada para actualizar el estado del padre.",
+      "Los props de objeto/array son inmutables y el hijo jamás puede afectar el estado del padre.",
+      "La única forma de inicializar un prop es mutándolo directamente en el hijo."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "**Nunca mutar un prop** (Vue avisa). Dos patrones válidos: **1. Valor inicial** → copia a estado local: `const counter = ref(props.initialCounter)`. **2. Transformación** → `computed`: `const normalized = computed(() => props.size.trim())`.\n\n⚠️ **Props de objeto/array SON mutables por referencia** — el hijo puede afectar el estado del padre de forma no evidente. Mejor práctica: emite eventos.",
+    "code": "const props = defineProps(['initialCounter', 'size'])\n\n// 1. valor inicial → estado local\nconst counter = ref(props.initialCounter)\n\n// 2. transformación → computed\nconst normalized = computed(() => props.size.trim())"
+  },
+  {
+    "id": "vue-46",
+    "topic": "Props",
+    "question": "¿Cómo se hace la validación de props con object syntax?",
+    "options": [
+      "Los defaults de Object y Array pueden ser un objeto literal estático como los primitivos.",
+      "No se permite declarar múltiples tipos para una prop; cada prop admite un único tipo.",
+      "La función de validación se llama validator(value) sin acceso a las demás props en la declaración.",
+      "Tipos: String, Number, Boolean, Array, Object, Date, Function, Symbol, Error, o clase custom (con instanceof). Múltiples tipos con [String, Number]. required: true; los defaults de Object/Array deben ser una factory function; el default de Function es la función misma."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Tipos: `String, Number, Boolean, Array, Object, Date, Function, Symbol, Error`, o una clase custom (validada con `instanceof`). Múltiples tipos: `propB: [String, Number]`. `required: true`; **los defaults de Object/Array deben ser una factory function** (`() => ({})`); el default de `Function` es la función misma. `validator(value, props)`.",
+    "code": "defineProps({\n  title: String,\n  likes: { type: Number, default: 0 },\n  level: { type: [String, Number], required: true }\n})"
+  },
+  {
+    "id": "vue-47",
+    "topic": "Props",
+    "question": "¿Qué gotchas hay en la validación de props, en especial el Boolean casting?",
+    "options": [
+      "El Boolean casting aplica igualmente aunque Boolean vaya después de String en la lista de tipos.",
+      "Por defecto todos los props son required:true a menos que se indique lo contrario.",
+      "Todos los props son opcionales por defecto. Un prop Boolean ausente se castea a false (Boolean casting); si se combina con String, solo aplica si Boolean va ANTES.",
+      "Un prop Boolean ausente se castea a undefined, no a false."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Todos los props son opcionales por defecto; un prop `Boolean` ausente se castea a `false` (**Boolean casting**; si se combina con `String`, solo aplica si `Boolean` va **antes**)."
+  },
+  {
+    "id": "vue-48",
+    "topic": "Eventos",
+    "question": "¿Cómo se emiten y escuchan eventos personalizados?",
+    "options": [
+      "No es posible declarar los eventos con defineEmits; solo se emiten de forma libre.",
+      "$emit('someEvent') en template, this.$emit() en métodos, o emit() de defineEmits() (en <script setup> no existe $emit). El padre escucha con @some-event. Los args extra se reenvían al listener.",
+      "En <script setup> existe $emit y se puede usar directamente en el template sin definir defines.",
+      "Cuando emites $emit('increaseBy', 1, 2, 3), el listener solo recibe el primer argumento."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "`$emit('someEvent')` en template, `this.$emit()` en métodos, o `emit()` de `defineEmits()` (en `<script setup>` no existe `$emit`). El padre escucha con `@some-event=\"callback\"`. **Argumentos:** `$emit('increaseBy', 1, 2, 3)` → los args extra se reenvían al listener.",
+    "code": "<!-- Hijo: ChildCounter.vue -->\n<script setup>\nconst emit = defineEmits(['increaseBy'])\nfunction add(n) { emit('increaseBy', n) }\n</script>\n<template>\n  <button @click=\"add(1)\">+1</button>\n</template>\n\n<!-- Padre: usa el evento -->\n<template>\n  <ChildCounter @increase-by=\"(n) => count += n\" />\n  <p>Total: {{ count }}</p>\n</template>"
+  },
+  {
+    "id": "vue-49",
+    "topic": "Eventos",
+    "question": "¿Qué reglas de camelCase vs kebab-case aplican a los eventos?",
+    "options": [
+      "Emites someEvent en JS y escuchas @some-event en el template. Se recomienda kebab-case en templates. defineEmits documenta los eventos y evita que se traten como fallthrough attr listeners.",
+      "El nombre del evento en JS debe verse igual en el template; no hay conversión camelCase↔kebab-case.",
+      "Se recomienda camelCase (sin guiones) al escuchar eventos en el template.",
+      "defineEmits obliga a que los eventos se traten como fallthrough attribute listeners."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Emites `someEvent` en JS, escuchas `@some-event` en template. **Recomienda kebab-case en templates.** `defineEmits` documenta eventos y **evita que se traten como fallthrough attr listeners**."
+  },
+  {
+    "id": "vue-50",
+    "topic": "Eventos",
+    "question": "¿Los eventos hacen bubble en Vue?",
+    "options": [
+      "Los eventos de Vue hacen bubble hacia arriba como los eventos de DOM nativos.",
+      "Puedes escuchar eventos de nietos directamente desde cualquier ancestro sin necesidad de stores.",
+      "Los eventos custom hacen bubble automáticamente pero los nativos no.",
+      "⚠️ Los eventos NO hacen bubble; solo puedes escuchar a un hijo directo. Para hermanos/profundos usa un store global o provide/inject."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ **Los eventos NO hacen bubble** — solo puedes escuchar a un hijo directo. Para hermanos/profundos, usa un store global o provide/inject."
+  },
+  {
+    "id": "vue-51",
+    "topic": "Eventos",
+    "question": "¿Cómo funciona v-model en componentes y los múltiples v-model?",
+    "options": [
+      "defineModel() está disponible desde Vue 3.0 y no requiere declarar el nombre del modelo.",
+      "No se soportan múltiples v-model; cada componente admite un único modelValue.",
+      "v-model en componente = prop modelValue + emit update:modelValue. Múltiples: v-model:title → prop title + emit update:title. Con defineModel() (3.4+) declaras modelValue + update:modelValue en una línea.",
+      "v-model se implementa con una prop llamada value y un evento input."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`v-model` en componente = sugar: prop `modelValue` + emit `update:modelValue`. Múltiples: `v-model:title` → prop `title` + emit `update:title`. Con `defineModel()` (3.4+) declaras prop `modelValue` + emit `update:modelValue` en una línea.",
+    "code": "<!-- Hijo: CustomInput.vue -->\n<script setup>\nconst model = defineModel()          // 3.4+: declara prop modelValue + emit update:modelValue\n</script>\n<template>\n  <input :value=\"model\" @input=\"model = $event.target.value\" />\n</template>\n\n<!-- Padre -->\n<CustomInput v-model=\"text\" />\n<CustomInput v-model:title=\"title\" v-model:content=\"content\" />  <!-- múltiple -->"
+  },
+  {
+    "id": "vue-52",
+    "topic": "Slots",
+    "question": "¿Cómo funcionan los slots y su render scope?",
+    "options": [
+      "Un slot siempre recibe el scope del hijo, nunca del padre.",
+      "<slot /> en el hijo renderiza el slot content del padre. Render scope: el contenido del slot se compila en el scope del PADRE y puede acceder a datos del padre pero no del hijo. Fallback: <slot>Submit</slot> renderiza Submit solo si el padre no pasa nada.",
+      "El contenido del slot se compila en el scope del hijo y puede acceder a sus datos internos.",
+      "El fallback content del slot se renderiza siempre, incluso cuando el padre pasa contenido."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "`<slot />` en el hijo renderiza el **slot content** del padre. **Render scope:** el contenido del slot se compila en el **scope del padre** — puede acceder a datos del padre pero NO del hijo. **Fallback content:** `<slot>Submit</slot>` renderiza \"Submit\" solo si el padre no pasa nada."
+  },
+  {
+    "id": "vue-53",
+    "topic": "Slots",
+    "question": "¿Cómo funcionan los named slots y cómo se comprueban condicionalmente?",
+    "options": [
+      "Named slots: <slot name=\"header\"> y el padre con <template #header>. El slot sin nombre es default. Condicional: comprueba $slots.header con v-if.",
+      "El slot con name default es el único y no existen slots nombrados.",
+      "Para declarar un named slot en el hijo se usa #header y en el padre <slot name=\"header\">.",
+      "$slots.no se puede comprobar condicionalmente; solo se interpolan siempre."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "**Named slots:** `<slot name=\"header\">`; padre con `<template #header>`. El slot sin nombre es `default`. **Condicional:** comprueba `$slots.header` con `v-if`.",
+    "code": "<!-- Hijo: Layout.vue con named + scoped slots -->\n<div>\n  <header><slot name=\"header\">Header por defecto</slot></header>\n  <main><slot :item=\"item\" /></main>   <!-- scoped default slot -->\n</div>\n\n<!-- Padre -->\n<Layout>\n  <template #header>Mi Título</template>\n  <template #default=\"{ item }\">   <!-- scoped: recibe `item` del hijo -->\n    {{ item.name }}\n  </template>\n</Layout>"
+  },
+  {
+    "id": "vue-54",
+    "topic": "Slots",
+    "question": "¿Qué son los scoped slots y cómo funcionan?",
+    "options": [
+      "En los scoped slots el padre controla los datos que recibe el hijo, a la inversa.",
+      "El name de un slot no está reservado y puede usarse como prop del scoped slot.",
+      "Vue prohíbe mezclar scoped default slots con named slots en cualquier caso.",
+      "Scoped slots: el hijo devuelve datos al contenido renderizado por el padre. Mentalmente es una función que el hijo llama con props. El name está reservado y se excluye de las props. Al mezclar scoped default slot con named slots usa <template #default=\"{...}\">."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Los **scoped slots** (el importante): el hijo devuelve datos al contenido renderizado por el padre. Mentalmente, un scoped slot = una función que el hijo llama con props. El `name` está reservado y se excluye de las props. ⚠️ Al mezclar scoped default slot con named slots, debes usar un `<template #default=\"{...}\">` explícito (poner `v-slot` en el componente no compila).",
+    "code": "<!-- hijo -->\n<slot text=\"hello\" :count=\"1\" />\n<!-- padre -->\n<ChildComponent v-slot=\"{ text, count }\">\n  {{ text }} {{ count }}\n</ChildComponent>"
+  },
+  {
+    "id": "vue-55",
+    "topic": "Slots",
+    "question": "¿Qué son los renderless components?",
+    "options": [
+      "Son componentes que no aceptan ningún slot y se usan solo como utilidades de estado.",
+      "Los composables siempre son menos eficientes que los renderless components.",
+      "Delegan todo el output visual a un scoped slot. Nota: los composables suelen ser más eficientes y preferibles.",
+      "Renderless components renderizan su propio layout y solo permiten styling con props."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Delegan todo el output visual a un scoped slot; nota: los composables suelen ser más eficientes y preferibles."
+  },
+  {
+    "id": "vue-56",
+    "topic": "Attribute inheritance",
+    "question": "¿Qué es un fallthrough attribute y cómo se aplica?",
+    "options": [
+      "Los listeners v-on por fallthrough solo corren el del padre y cancelan el listener nativo.",
+      "Fallthrough attribute = cualquier atributo/listener v-on pasado a un componente pero no declarado en props/emits (class, style, id, @click). Con un único elemento raíz se aplican automáticamente a la raíz. class/style se fusionan; v-on corre el listener del padre y el nativo.",
+      "Los fallthrough attributes fuerzan la creación de un elemento wrapper extra en el DOM.",
+      "class y style pasados por fallthrough reemplazan (no fusionan) los del componente."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**Fallthrough attribute** = cualquier atributo o listener `v-on` pasado a un componente **pero no declarado** en sus `props`/`emits` (ej. `class`, `style`, `id`, `@click`). **Un único elemento raíz:** los fallthrough attrs se aplican automáticamente a la raíz. `class`/`style` se **fusionan** con los existentes (`btn` + `large` → `btn large`). `v-on`: corren tanto el listener del padre como el nativo."
+  },
+  {
+    "id": "vue-57",
+    "topic": "Attribute inheritance",
+    "question": "¿Cómo se controla la herencia de atributos con inheritAttrs y $attrs?",
+    "options": [
+      "Se desactiva con inheritAttrs: false (o defineOptions en 3.3+) para control manual con v-bind=\"$attrs\" (p. ej. aplicarlo a un <button> interno). Múltiples raíces: no hay fallthrough automático, debes enlazar $attrs. ⚠️ attrs no es reactivo; observa vía prop o onUpdated.",
+      "La herencia automática de $attrs funciona igual con múltiples raíces sin necesidad de enlazarla.",
+      "$attrs (useAttrs) es totalmente reactivo y se puede observar como cualquier acceso reactivo.",
+      "attrs nunca puede aplicarse manualmente a un hijo interno; siempre cae en el wrapper por defecto."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Se desactiva con `inheritAttrs: false` (o `defineOptions({ inheritAttrs: false })` en 3.3+) para control manual con `v-bind=\"$attrs\"` — p. ej. aplicarlo a un `<button>` interno en vez del wrapper `<div>`. **Múltiples raíces:** no hay fallthrough automático — debes enlazar `$attrs` explícitamente (si no, warning). Acceso en JS: `useAttrs()` / `ctx.attrs`. ⚠️ `attrs` **no es reactivo** (por rendimiento); observa vía prop o usa `onUpdated`.",
+    "code": "<!-- Hijo: CustomButton.vue — hereda attrs pero los aplica al <button> interno -->\n<script setup>\ndefineOptions({ inheritAttrs: false })\n</script>\n<template>\n  <div class=\"wrapper\">\n    <button v-bind=\"$attrs\">Acción</button>\n  </div>\n</template>\n\n<!-- Padre: id y @click caen sobre el <button>, no el wrapper -->\n<CustomButton id=\"save\" class=\"large\" @click=\"save\" />"
+  },
+  {
+    "id": "vue-58",
+    "topic": "Provide / Inject",
+    "question": "¿Qué problema resuelven provide/inject y cómo se usan?",
+    "options": [
+      "Inject siempre devuelve el valor del ancestro más lejano, ignorando los intermedios.",
+      "provide/inject sirve para compartir estado entre componentes sin relación en el árbol.",
+      "app.provide no existe; los plugins deben usar prop drilling obligatoriamente.",
+      "Resuelve el prop drilling. Provide: provide('message', 'hello!') o app.provide(...) (para plugins). Inject: inject('message'). Gana el ancestro más cercano con la misma key. Defaults: inject('key', 'default')."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Resuelve **prop drilling** (pasar props por muchas capas que no las necesitan). **Provide:** `provide('message', 'hello!')` (Composition) u opción `provide`. **App-level:** `app.provide(...)` (útil para plugins). **Inject:** `inject('message')`. **Gana el ancestro más cercano** con la misma key. Defaults: `inject('key', 'default')`.",
+    "code": "// keys.js\nexport const LOCATION_KEY = Symbol('location')\n\n// Ancestro: provee refs reactivos (si no, NO es reactivo)\nimport { provide, ref, readonly } from 'vue'\nconst location = ref('Inicio')\nprovide(LOCATION_KEY, readonly(location))\n\n// Descendiente: inyecta\nimport { inject } from 'vue'\nconst loc = inject(LOCATION_KEY)   // ref inyectado tal cual (sin unwrap)"
+  },
+  {
+    "id": "vue-59",
+    "topic": "Provide / Inject",
+    "question": "¿Provide/inject es reactivo por defecto y qué best practices hay?",
+    "options": [
+      "Los refs inyectados se auto-desenvuelven automáticamente en el consumidor.",
+      "Las keys deben ser strings literales; los Symbol no están soportados.",
+      "NO es reactivo por defecto; para que lo sea provee un ref, computed o reactive (los refs inyectados se inyectan tal cual, sin auto-unwrap). Mantén las mutaciones en el provider y expón una función; envuelve en readonly(). Usa keys Symbol.",
+      "Provide/inject es reactivo por defecto sin necesidad de proveer un ref."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "**NO es reactivo por defecto** — para que lo sea, provee un `ref`, `computed` o `reactive` (los refs inyectados **se inyectan tal cual, sin auto-unwrap**). Best practices: mantener las mutaciones en el provider y exponer una función `updateLocation()`; envolver valores en `readonly()` para evitar que el inyector mute. Usa keys **`Symbol`** (exportadas de un archivo compartido) para evitar colisiones."
+  },
+  {
+    "id": "vue-60",
+    "topic": "Provide / Inject",
+    "question": "¿Cuándo usar provide/inject vs Pinia?",
+    "options": [
+      "Provide/inject y Pinia resuelven exactamente el mismo caso de uso sin diferencias.",
+      "Provide/inject es para compartir de forma LOCAL al árbol de componentes y evitar prop drilling. Pinia es para estado global de la app (componentes no relacionados), con devtools.",
+      "Provide/inject es un store global equivalente a Pinia, diseñado para cualquier componente.",
+      "Pinia está pensado solo para pasar props entre el padre y un hijo muy cercano."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Provide/inject es para compartir de forma **local al árbol de componentes** y evitar prop drilling. **Pinia** es para estado global de la app (múltiples componentes no relacionados), con devtools."
+  },
+  {
+    "id": "vue-61",
+    "topic": "Componentes async / lazy",
+    "question": "¿Cómo se crean componentes async con defineAsyncComponent?",
+    "options": [
+      "defineAsyncComponent(() => import('./Component.vue')). El wrapper llama al loader al renderizar y reenvía props y slots. Permite code splitting. Opciones: loadingComponent, delay (default 200ms), errorComponent, timeout. Se integra con <Suspense>.",
+      "defineAsyncComponent carga el componente inmediatamente al inicio, antes del render.",
+      "El delay por defecto de defineAsyncComponent es de 0ms, sin protección contra flicker.",
+      "Los componentes async no reenvían props ni slots al componente interno."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`defineAsyncComponent(() => import('./MyComponent.vue'))`. El wrapper solo llama al loader cuando se renderiza, y **reenvía props y slots** al componente interno. Permite **code splitting**.\n\nOpciones: `loadingComponent`, `delay` (default **200ms** para evitar flicker), `errorComponent`, `timeout`. Se integra con `<Suspense>`.",
+    "code": "import { defineAsyncComponent } from 'vue'\nconst AsyncComp = defineAsyncComponent(() => import('./MyComponent.vue'))"
+  },
+  {
+    "id": "vue-62",
+    "topic": "Componentes async / lazy",
+    "question": "¿Qué es lazy hydration y qué nota hay sobre el router?",
+    "options": [
+      "La lazy hydration está disponible para todas las modes de render, incluido el SPA puro.",
+      "Las opciones de lazy hydration se llaman hydrateOnTimeout y hydrateOnClick.",
+      "Para rutas se recomienda usar defineAsyncComponent en vez del lazy loading del router.",
+      "Lazy hydration (3.5+, solo SSR): hydrateOnIdle, hydrateOnVisible, hydrateOnMediaQuery, hydrateOnInteraction. Nota: Vue Router tiene su propio lazy loading para rutas, preferible para rutas sobre defineAsyncComponent."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "**Lazy hydration (3.5+, solo SSR):** `hydrateOnIdle`, `hydrateOnVisible`, `hydrateOnMediaQuery`, `hydrateOnInteraction`. **Nota:** Vue Router tiene su propio lazy loading para rutas (preferible sobre `defineAsyncComponent` para rutas)."
+  },
+  {
+    "id": "vue-63",
+    "topic": "Template refs",
+    "question": "¿Cómo se obtienen references a elementos DOM?",
+    "options": [
+      "useTemplateRef es una feature experimental que nunca se recomendó para DOM.",
+      "Un ref de plantilla siempre coincide con su nombre solo si se declara en el <template>, no en el script.",
+      "El atributo ref da referencia a un elemento DOM o instancia tras el montaje. Moderno (3.5+): useTemplateRef('my-input'); pre-3.5 const input = ref(null); en Options this.$refs.input. Solo accesible tras onMounted; null hasta entonces.",
+      "El ref a un elemento es accesible inmediatamente en setup(), antes del montaje."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "El atributo `ref` da referencia directa a un elemento DOM o instancia de componente tras el montaje. **Moderno (3.5+):** `useTemplateRef('my-input')`. **Pre-3.5:** `const input = ref(null)` con nombre coincidente; en Options `this.$refs.input`. **Solo accesible tras `onMounted`**; `null` hasta entonces. Al observar, maneja el caso `null`/desmontaje.",
+    "code": "<!-- 3.5+: useTemplateRef -->\n<script setup>\nimport { useTemplateRef, onMounted } from 'vue'\nconst input = useTemplateRef('my-input')\nonMounted(() => input.value?.focus())   // null hasta el montaje\n</script>\n<template>\n  <input ref=\"my-input\" />\n</template>"
+  },
+  {
+    "id": "vue-64",
+    "topic": "Template refs",
+    "question": "¿Cómo funciona un ref sobre un componente y qué es defineExpose?",
+    "options": [
+      "No existe equivalente a defineExpose en la Options API.",
+      "Un ref sobre componente obtiene la instancia. <script setup> es privado por defecto: el padre no accede a internos salvo que el hijo use defineExpose({ a, b }) (los refs expuestos se auto-desenvuelven). defineExpose debe llamarse antes de cualquier await. Options: expose: ['publicData'].",
+      "Con <script setup> el padre puede acceder a todos los internos del hijo sin defineExpose.",
+      "defineExpose puede llamarse después de un await sin ningún problema."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**Ref sobre un componente:** obtiene la instancia. **`<script setup>` es privado por defecto:** el padre NO puede acceder a internos salvo que el hijo use **`defineExpose({ a, b })`** (los refs expuestos se auto-desenvuelven). `defineExpose` debe llamarse antes de cualquier `await`. Options API: `expose: ['publicData']`.",
+    "code": "<!-- Hijo -->\n<script setup>\nconst count = ref(0)\ndefineExpose({ count })   // expone SOLO esto al padre\n</script>\n\n<!-- Padre -->\n<script setup>\nconst child = useTemplateRef('child')\nchild.value?.count         // accesible gracias a defineExpose\n</script>"
+  },
+  {
+    "id": "vue-65",
+    "topic": "Template refs",
+    "question": "¿Cómo funcionan los refs dentro de v-for y las function refs?",
+    "options": [
+      "Refs dentro de v-for: el ref contiene un ARRAY (3.5+ con useTemplateRef). El orden no está garantizado respecto del array fuente. Function refs: :ref=\"(el) => {}\" recibe null al desmontar.",
+      "El ref dentro de v-for contiene un único elemento (el último), no un array.",
+      "El array del ref en v-for siempre mantiene el mismo orden que el array fuente.",
+      "Las function refs reciben el elemento aunque ya esté desmontado."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "**Refs dentro de `v-for`:** el ref contiene un **Array** (3.5+ con `useTemplateRef`). El orden **no está garantizado** respecto al array fuente. **Function refs:** `:ref=\"(el) => { ... }\"` — recibe `null` al desmontar."
+  },
+  {
+    "id": "vue-66",
+    "topic": "Teleport & Transition",
+    "question": "¿Qué es <Teleport> y qué problema resuelve?",
+    "options": [
+      "<Teleport> cambia también la jerarquía lógica de componentes, rompiendo injections.",
+      "El prop to de Teleport solo admite selectores CSS, nunca nodos DOM directos.",
+      "<Teleport> resuelve problemas de rendimiento, no problemas de stacking/position.",
+      "Mueve un fragmento a un nodo DOM fuera de la jerarquía del componente: <Teleport to=\"body\">. Resuelve position:fixed/z-index rotos por ancestros con transform/perspective/filter (problema de modales). to = selector CSS o nodo DOM; defer (3.5+). Solo cambia el DOM, no la jerarquía lógica."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Mueve un fragmento de template a un nodo DOM **fuera** de la jerarquía del componente: `<Teleport to=\"body\">`. Resuelve: `position: fixed`/`z-index` rotos por ancestros con `transform`/`perspective`/`filter` o restricciones de z-index (problema clásico de **modales**). `to` = selector CSS o nodo DOM. **`defer` (3.5+)** permite apuntar a un elemento renderizado por Vue más tarde. Solo cambia el DOM renderizado, **no la jerarquía lógica de componentes** (props/events/injections siguen al padre lógico). `disabled` para inline condicional en móvil.",
+    "code": "<!-- El modal se renderiza en <body>, no dentro del componente -->\n<Teleport to=\"body\">\n  <div v-if=\"open\" class=\"modal\">Contenido del modal</div>\n</Teleport>"
+  },
+  {
+    "id": "vue-67",
+    "topic": "Teleport & Transition",
+    "question": "¿Cómo funciona <Transition> y cuáles son sus seis clases CSS?",
+    "options": [
+      "Solo existen dos clases: enter y leave; las demás son internas de Vue.",
+      "El prefijo de las clases siempre es v- independientemente del prop name.",
+      "Aplica animaciones enter/leave a un único elemento/componente con v-if, v-show, <component> dinámico o cambio de key. Seis clases CSS: v-enter-active, v-enter-from, v-enter-to, v-leave-active, v-leave-from, v-leave-to. Con name='fade' el prefijo es fade-.",
+      "<Transition> anima listas completas con v-for directamente, sin TransitionGroup."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Aplica animaciones enter/leave a un **único** elemento/componente con `v-if`, `v-show`, `<component>` dinámico o cambio de `key`. **Seis clases CSS** (enter + leave × from/active/to): `v-enter-active`, `v-enter-from`, `v-enter-to`, `v-leave-active`, `v-leave-from`, `v-leave-to`. Con `name=\"fade\"` → prefijo `fade-...`. Claves: `*-enter-from`/`*-leave-to` fijan el inicio (p. ej. `opacity: 0`); `*-enter-active`/`*-leave-active` llevan la duración/easing. Se puede usar `name`, clases custom (`enter-from-class`, etc., para Animate.css), `type` (animation/transition), `duration`, `appear`.",
+    "code": "<Transition name=\"fade\" mode=\"out-in\">\n  <p v-if=\"show\">Hola</p>\n</Transition>"
+  },
+  {
+    "id": "vue-68",
+    "topic": "Teleport & Transition",
+    "question": "¿Cómo funcionan los JS hooks y los modos de <Transition>?",
+    "options": [
+      "Solo existe un modo llamada out-in; in-out no está soportado.",
+      "JS hooks: @before-enter, @enter, @after-enter, @enter-cancelled, @before-leave, @leave, @after-leave, @leave-cancelled. Con :css=false debes llamar al callback done en enter/leave. Modos: out-in (primero sale luego entra) e in-out. Props: appear, type, duration.",
+      "Con :css=\"false\" Vue completa la transición automáticamente sin que llames a done.",
+      "El modo out-in hace entrar primero el nuevo elemento y luego sale el antiguo."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**JS hooks:** `@before-enter, @enter, @after-enter, @enter-cancelled, @before-leave, @leave, @after-leave, @leave-cancelled`. Con `:css=\"false\"`, debes llamar al callback `done` en `enter`/`leave`. **Modos:** `mode=\"out-in\"` (primero sale, luego entra — evita solapamiento) e `in-out`. Props: `appear`, `type=\"animation\"`/`\"transition\"`, `duration`.",
+    "code": ".fade-enter-from, .fade-leave-to { opacity: 0; }\n.fade-enter-active, .fade-leave-active { transition: opacity 0.3s ease; }"
+  },
+  {
+    "id": "vue-69",
+    "topic": "Teleport & Transition",
+    "question": "¿Qué consideraciones de performance hay en Transition?",
+    "options": [
+      "Anima transform/opacity (acelerado por GPU); evita height/margin. :key=\"count\" fuerza un nuevo elemento para transicionar un update de texto. <TransitionGroup> maneja listas v-for (insert/remove/move).",
+      "Para el mejor rendimiento hay que animar height y margin, no transform/opacity.",
+      "<TransitionGroup> solo anima un elemento a la vez, no listas.",
+      "No se puede forzar una transición en updates de texto usando key."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Anima `transform`/`opacity` (acelerado por GPU); evita `height`/`margin`. `:key=\"count\"` fuerza un nuevo elemento para que un update de texto transicione. `<TransitionGroup>` maneja listas `v-for` (insert/remove/move)."
+  },
+  {
+    "id": "vue-70",
+    "topic": "Composition API en profundidad",
+    "question": "¿Cuál es la diferencia entre setup() manual y <script setup>?",
+    "options": [
+      "En setup() this apunta a la instancia y puedes usarlo con normalidad.",
+      "Destructurar props en setup() conserva la reactividad sin necesidad de toRefs.",
+      "<script setup> sigue requiriendo un return explícito de los bindings al template.",
+      "setup() recibe (props, context) y debe devolver un objeto sincrónicamente; this es undefined dentro. async setup() solo dentro de <Suspense>. Destructurar props pierde reactividad (usa toRefs o props.xxx). context = { attrs, slots, emit, expose }. <script setup> es un macro recomendado, expone bindings sin return."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "**`setup()`** (sin `<script setup>`): recibe `(props, context)` y **debe devolver un objeto sincrónicamente**. `this` es **`undefined`** dentro. Refs devueltos se auto-desenvuelven en template y en `this`. **`async setup()` solo se permite dentro de `<Suspense>`**. **Destructurar `props` pierde reactividad** — usa `props.xxx`, o `toRefs(props)`/`toRef(props, 'x')`. `context`: `{ attrs, slots, emit, expose }` — **no reactivo**, seguro de destructurar. `expose()` limita lo que el padre ve.\n\n**`<script setup>`:** macro de compilación sobre `setup()`, **recomendado**. Los bindings de nivel superior se exponen al template automáticamente (sin `return`). Es el **único lugar** donde los composables se pueden llamar **después de `await`**.",
+    "code": "// setup() manual — necesita return\nimport { ref } from 'vue'\nexport default {\n  setup() {\n    const count = ref(0)\n    return { count }\n  },\n  mounted() { console.log(this.count) }   // 0 — unwrap en `this`\n}"
+  },
+  {
+    "id": "vue-71",
+    "topic": "Composition API en profundidad",
+    "question": "¿Qué son las macros de <script setup>?",
+    "options": [
+      "defineProps y defineEmits pueden usarse también fuera de <script setup> libremente.",
+      "defineOptions no es una macro; es una opción del componente del Options API.",
+      "Las macros (solo válidas en <script setup>) son defineProps, defineEmits, defineExpose, defineModel y defineOptions. No requieren import.",
+      "Las macros requieren ser importadas una a una desde 'vue' antes de usarlas."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Las **macros** (solo válidas en `<script setup>`) son: `defineProps`, `defineEmits`, `defineExpose`, `defineModel`, `defineOptions`. No requieren import.",
+    "code": "<!-- <script setup>: sin return, bindings directos -->\n<script setup>\nimport { ref } from 'vue'\nconst count = ref(0)\nconst props = defineProps({ title: String })  // macro\n</script>\n<template>\n  <button @click=\"count++\">{{ count }}</button>\n</template>"
+  },
+  {
+    "id": "vue-72",
+    "topic": "Composition API en profundidad",
+    "question": "¿Por qué existe la Composition API?",
+    "options": [
+      "La Options API no tenía limitaciones; la Composition API es solo un cambio de nombre.",
+      "1) Reutilización de lógica (los mixins eran frágiles: colisiones de nombres, fuente poco clara). 2) Organización por preocupación. 3) Mejor inferencia de TypeScript.",
+      "Existe para eliminar la reactividad y simplificar el motor, no para la reutilización.",
+      "Fue creada para empeorar la inferencia de TypeScript y depender más de this."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "1. **Reutilización de lógica** — Options API solo tenía mixins (frágiles: colisiones de nombres, fuente de props poco clara).\n2. **Organización por preocupación** — agrupa todo el código de una feature junto.\n3. **Mejor inferencia de TypeScript** — funciones + tipos explícitos > `this`."
+  },
+  {
+    "id": "vue-73",
+    "topic": "Composition API en profundidad",
+    "question": "¿Qué es un composable y cómo se escribe?",
+    "options": [
+      "Es una función que usa la Composition API para encapsular y reutilizar lógica con estado. Nombre camelCase con prefijo use (useMouse, useFetch). Devuelve refs crudos para que el consumidor destructur e conservando reactividad.",
+      "Una función que devuelve siempre un objeto reactive, nunca refs crudos.",
+      "Un composable debe llamarse sin el prefijo use para ser válido.",
+      "Los composables solo encapsulan lógica estática sin estado."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Es una función que usa la Composition API para encapsular y reutilizar lógica **con estado** (lógica stateful). Nombre camelCase con prefijo **`use`** (ej. `useMouse`, `useFetch`). Devuelve refs crudos para que el consumidor pueda destructurar conservando reactividad.",
+    "code": "// useMouse.js — ejemplo clásico\nimport { ref, onMounted, onUnmounted } from 'vue'\n\nexport function useMouse() {\n  const x = ref(0)\n  const y = ref(0)\n  function update(e) { x.value = e.pageX; y.value = e.pageY }\n  onMounted(() => window.addEventListener('mousemove', update))\n  onUnmounted(() => window.removeEventListener('mousemove', update))\n  return { x, y }              // devuelve refs crudos → destructurar conserva reactividad\n}"
+  },
+  {
+    "id": "vue-74",
+    "topic": "Composition API en profundidad",
+    "question": "¿Cuáles son las reglas de los composables?",
+    "options": [
+      "Devuelve siempre objetos reactive para que el consumidor no pueda destructurar.",
+      "Los composables se recomiendan para estado global compartido entre componentes.",
+      "Un composable puede llamarse en cualquier momento y lugar, incluso dentro de setTimeout, sin problema.",
+      "Devuelve refs crudos, no objetos reactivos (el consumidor los destructura conservando reactividad). Una instancia por componente; para estado compartido usa Pinia. Acepta refs/getters con toValue() (3.3+), llamándolo dentro de watchEffect/watch. En SSR trabaja el DOM solo en onMounted. Llamar solo en setup() sincrónicamente."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **Devuelve refs crudos, no objetos reactivos** (así el consumidor puede destructurar conservando reactividad). Si quieres acceso por propiedad, envuelve el return: `reactive(useMouse())`.\n- **Una instancia por componente** — cada llamada crea sus propias copias. Para estado compartido usa Pinia/módulos, no composables.\n- **Acepta refs o getters** con `toValue()` (3.3+), llamándolo **dentro** de `watchEffect`/`watch` para rastrear deps.\n- **Side effects:** en SSR haz trabajo de DOM solo en `onMounted`; limpia en `onUnmounted`.\n- **Llamar solo en `<script setup>`/`setup()`, sincrónicamente** — Vue necesita la instancia activa para registrar hooks/watchers."
+  },
+  {
+    "id": "vue-75",
+    "topic": "Composition API en profundidad",
+    "question": "¿Composables vs mixins vs renderless components?",
+    "options": [
+      "Los composables añaden una instancia extra de componente por cada uso.",
+      "Los renderless components son ideales para reutilizar solo lógica sin layout.",
+      "Mixins: fuente de props poco clara, colisiones posibles, reutilización de lógica. Renderless: una instancia extra por uso, lógica+layout. Composables: sin overhead, solo lógica, refs destructurados. Usa composables para lógica pura; componentes para lógica+layout. Los mixins ya no se recomiendan.",
+      "Los mixins son la forma recomendada de reutilizar lógica en Vue 3."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "| | Mixins | Renderless | Composables |\n|--|--|--|--|\n| Fuente de props | Poco clara | Scoped vía slot props | Clara (refs destructurados) |\n| Colisiones de nombres | Posibles | Bajo riesgo | Ninguna (renombra al destructurar) |\n| Overhead de instancia | Ninguno | **Una instancia extra por uso** | **Ninguno** |\n| Alcance de reutilización | Lógica | Lógica + layout | **Solo lógica** |\n\n→ Usa composables para lógica pura; componentes cuando reutilizas lógica **y** layout. Los mixins ya no se recomiendan en Vue 3."
+  },
+  {
+    "id": "vue-76",
+    "topic": "Composition API en profundidad",
+    "question": "¿Cómo funcionan los plugins de Vue?",
+    "options": [
+      "Se recomienda llenar globalProperties en vez de usar provide/inject en plugins.",
+      "Código autocontenido que añade funcionalidad a nivel de app, instalado con app.use(plugin). Es un objeto con install(app, options) o una función. Usos: registrar componentes/directivas globales, app.provide(), app.config.globalProperties. Prefiere provide/inject sobre llenar globalProperties.",
+      "Un plugin se instala con app.install(plugin) y no tiene método install.",
+      "Los plugins solo pueden registrar directivas; no componentes ni provide."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Código autocontenido que añade funcionalidad a nivel de app. Se instala con `app.use(plugin)`. Un plugin es: un objeto con método **`install(app, options)`**, o una función que actúa como install. Usos: registrar componentes/directivas globales (`app.component`, `app.directive`), `app.provide()`, `app.config.globalProperties`, o una combinación (ej. vue-router). Prefiere `provide`/`inject` sobre llenar `globalProperties` (puede volverse confuso).",
+    "code": "// myPlugin.js — objeto con install()\nexport default {\n  install(app, options) {\n    app.component('MyGlobal', MyGlobal)\n    app.directive('focus', { mounted: (el) => el.focus() })\n    app.provide('config', options)\n  }\n}\n// main.js\napp.use(myPlugin, { theme: 'dark' })"
+  },
+  {
+    "id": "vue-77",
+    "topic": "Composition API en profundidad",
+    "question": "¿Cómo se tipa la Composition API con TypeScript?",
+    "options": [
+      "Props: declaración runtime vs type-based defineProps<Props>() (no mezclar). Defaults con withDefaults o Reactive Props Destructure (3.5+). Tipos complejos runtime con PropType<T>. Emits con defineEmits<{ change: [id: number] }>. refs infieren del valor inicial; reactive anota con interface; computeds del getter. Event handlers sin anotar son any. Provide/Inject con InjectionKey.",
+      "Puedes mezclar libremente la declaración runtime y la type-based de props en una misma prop.",
+      "Para tipos complejos en declaración runtime usas la interface directamente sin PropType.",
+      "Los event handlers sin anotar ya infieren del evento correcto y nunca son any."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **Props:** declaración runtime vs type-based (`defineProps<Props>()`). No mezclar ambas. Defaults con **Reactive Props Destructure** (3.5+) o `withDefaults(defineProps<Props>(), {...})` (envuelve defaults mutables en funciones).\n- **Props con tipos complejos (declaración runtime):** usa `PropType<T>` — `defineProps({ book: Object as PropType<Book> })`. En type-based, simplemente usa la interface.\n- **Emits:** `defineEmits<{ change: [id: number] }>()`.\n- **refs:** infiere del valor inicial; `ref<number>()` sin valor inicial → `Ref<number | undefined>`.\n- **reactive:** anota con interface; evita el generic de `reactive()` (tipo engañoso).\n- **computed:** infiere del getter; `computed<number>(() => ...)`.\n- **Event handlers:** sin anotar, `event` es `any` (error bajo `noImplicitAny`).\n- **Provide/Inject:** usa `InjectionKey` para sincronizar tipos.",
+    "code": "<script setup lang=\"ts\">\nimport { ref, computed } from 'vue'\n\ninterface Props { title: string; likes?: number }\nconst props = defineProps<Props>()                 // type-based\nconst msg = ref('hola')                            // Ref<string>\nconst count = ref<number>()                        // Ref<number | undefined>\nconst total = computed<number>(() => count.value ?? 0)\n\nconst emit = defineEmits<{ change: [id: number] }>()\nemit('change', 1)\n</script>"
+  },
+  {
+    "id": "vue-78",
+    "topic": "Vue Router",
+    "question": "¿Qué diferencia hay entre ruteo server-side y client-side (SPA)?",
+    "options": [
+      "El ruteo client-side recarga la página completa en cada navegación como el server-side.",
+      "Vue Router no es el router oficial; es una librería de terceros no mantenida por el core team.",
+      "El ruteo server-side no necesita servidor; se procesa todo en el cliente.",
+      "Ruteo server-side: el servidor devuelve un HTML completo por URL y el browser recarga en cada navegación. Client-side (SPA): JS intercepta la navegación y actualiza la vista sin recarga. Usa History API o hashchange (#/about). Vue Router es el router oficial."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "**Ruteo server-side:** el servidor devuelve un HTML completo por URL; el browser recarga la página en cada navegación. **Ruteo client-side (SPA):** JS intercepta la navegación, pide datos y actualiza la vista **sin recarga completa**. Un router client-side usa: **History API** (`history.pushState`/`replaceState`, URLs limpias) o el evento **`hashchange`** (`#/about`, funciona sin config de servidor). Vue Router es el router **oficial**, mantenido por el core team."
+  },
+  {
+    "id": "vue-79",
+    "topic": "Vue Router",
+    "question": "¿Cómo se crea un router y cuáles son los history modes?",
+    "options": [
+      "createWebHashHistory deja URLs limpias sin el símbolo #.",
+      "createMemoryHistory está pensada para el navegador y persiste el historial real.",
+      "createRouter({ history: createWebHistory(), routes }) + app.use(router). Modos: createWebHistory (HTML5, requiere fallback de servidor), createWebHashHistory (/#/, sin config), createMemoryHistory (SSR/no-browser). El HTML5 sin fallback hace que un deep link/refresh en /about devuelva 404.",
+      "createWebHistory no requiere ningún fallback de servidor para deep links."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`createRouter({ history: createWebHistory(), routes })` y `app.use(router)`. Modos: `createWebHistory` (HTML5, `/about`, **requiere fallback de servidor**), `createWebHashHistory` (`/#/about`, no requiere config), `createMemoryHistory` (en memoria, para SSR/no-browser). **Gotcha:** si usas HTML5 history sin fallback del servidor, un deep link/refresh en `/about` devuelve **404**. Hash lo evita pero deja `#`.",
+    "code": "import { createRouter, createWebHistory } from 'vue-router'\nconst router = createRouter({ history: createWebHistory(), routes })\napp.use(router)"
+  },
+  {
+    "id": "vue-80",
+    "topic": "Vue Router",
+    "question": "¿Cómo se definen rutas estáticas, dinámicas y anidadas?",
+    "options": [
+      "No existen rutas anidadas en Vue Router; solo rutas planas.",
+      "Estática: { path: '/about', component }. Dinámica / param: { path: '/users/:id' } → route.params.id. Nesteds: children con <router-view> dentro del padre; los hijos van sin / al inicio.",
+      "Los params dinámicos se leen con route.query.id, no con route.params.",
+      "Los hijos de rutas anidadas deben empezar siempre con / en su path."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**Estática:** `{ path: '/about', component: About }`. **Dinámica / param:** `{ path: '/users/:id' }` → `route.params.id` (o `useRoute().params.id`). **Nested:** `children` con `<router-view>` dentro del padre. Hijos sin `/` al inicio."
+  },
+  {
+    "id": "vue-81",
+    "topic": "Vue Router",
+    "question": "¿Qué es el gotcha del component reuse en Vue Router?",
+    "options": [
+      "Navegar de /user/1 a /user/2 reutiliza la misma instancia; created/mounted corren solo una vez. Reacciona con watch(() => route.params.id) o beforeRouteUpdate.",
+      "Al pasar de /user/1 a /user/2 el componente se desmonta y remonta cada vez.",
+      "created vuelve a correr automáticamente en cada cambio de param de la misma ruta.",
+      "No hay forma de reaccionar al cambio de params entre el mismo componente."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Navegar de `/user/1` a `/user/2` **reutiliza la misma instancia** — `created`/`mounted` corren solo una vez. Reacciona con `watch(() => route.params.id, ...)` o `beforeRouteUpdate`."
+  },
+  {
+    "id": "vue-82",
+    "topic": "Vue Router",
+    "question": "¿Cuáles son los tres niveles de navigation guards?",
+    "options": [
+      "afterEach puede cancelar la navegación igual que beforeEach.",
+      "beforeRouteEnter tiene acceso a this del componente.",
+      "Los guards solo son síncronos y la navegación no espera Promises.",
+      "1) Global: router.beforeEach, beforeResolve, afterEach (afterEach no puede cancelar). 2) Per-route beforeEnter. 3) In-component: beforeRouteEnter (no accede a this), beforeRouteUpdate, beforeRouteLeave. Devuelven nada, false (abortar) o un objeto (redirect). Pueden ser async."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "1. **Global:** `router.beforeEach`, `router.beforeResolve`, `router.afterEach` (afterEach no puede cancelar; recibe `(to, from, failure)`).\n2. **Per-route:** `beforeEnter` en la definición de ruta.\n3. **In-component:** `beforeRouteEnter` (no puede acceder a `this`, corre antes de crear el componente), `beforeRouteUpdate`, `beforeRouteLeave`.\n\nLos guards devuelven: nada (permitir), `false` (abortar), o un objeto de ubicación (redirect). Pueden ser **async** — la navegación espera el Promise.",
+    "code": "// Guard global de autenticación (async)\nrouter.beforeEach(async (to) => {\n  const loggedIn = useAuthStore().loggedIn\n  if (to.meta.requiresAuth && !loggedIn) {\n    return { name: 'login', query: { redirect: to.fullPath } }\n  }\n  return true\n})\n\n// Con rutas anidadas, lee meta de todos los records\nrouter.beforeEach((to) => {\n  if (to.matched.some((r) => r.meta.requiresAuth)) { /* ... */ }\n})"
+  },
+  {
+    "id": "vue-83",
+    "topic": "Vue Router",
+    "question": "¿Qué gotchas tienen los guards (guard balance, meta vs matched)?",
+    "options": [
+      "Redirigir a la misma ubicación en un guard es seguro y nunca causa bucles.",
+      "En rutas anidadas basta con leer to.meta, sin necesidad de to.matched.",
+      "Guard balance: un guard que redirige a la misma ubicación de la que vino provoca loop infinito; comprueba to.path !== target. to.meta solo es visible donde se declara; con rutas anidadas usa to.matched.some(record => record.meta.requiresAuth).",
+      "to.meta refleja las metas de todos los records de una ruta anidada automáticamente."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **Guard balance:** un guard que redirige a la misma ubicación de la que vino → **loop infinito** (\"possibly infinite redirection\"). Comprueba `to.path !== target`.\n- **`to.meta` vs `to.matched`:** meta solo es visible en el record donde se declara; con rutas anidadas usa `to.matched.some(record => record.meta.requiresAuth)`."
+  },
+  {
+    "id": "vue-84",
+    "topic": "Vue Router",
+    "question": "¿Cómo funciona el lazy loading de rutas?",
+    "options": [
+      "El lazy loading no permite code-splitting de rutas en Vue Router.",
+      "Con component: () => import('./views/Users.vue'), cada ruta es su propio chunk cargado on demand. Gotcha: cada chunk lazy está aislado; no puedes referenciar un componente de ruta estáticamente en otro lado sin importarlo.",
+      "El lazy loading de rutas carga todas las rutas de golpe al arrancar la app.",
+      "Un chunk lazy y sus componentes pueden referenciarse estáticamente desde cualquier otro módulo."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Con `component: () => import('./views/Users.vue')`, cada ruta se vuelve su propio chunk (code-split), cargado on demand. **Gotcha:** cada chunk lazy está **aislado**; no puedes referenciar un componente de ruta estáticamente en otro lado sin importarlo. Espera un breve estado de carga.",
+    "code": "{ path: '/users', component: () => import('./views/Users.vue') }"
+  },
+  {
+    "id": "vue-85",
+    "topic": "Vue Router",
+    "question": "¿Cómo es la navegación programática y router-link?",
+    "options": [
+      "router.push({ path, query }), replace, back, forward. push devuelve un Promise que rechaza en abort/duplicado. <router-link> renderiza un <a>; clases activas router-link-active y router-link-exact-active. Con rutas anidadas el link del ancestro queda activo en hijas.",
+      "router.push devuelve un Promise que nunca rechaza y no hay que capturar errores.",
+      "El <router-link> renderiza un <button> para que sea accesible.",
+      "router-link-active solo se aplica en el match exacto y nunca en ancestros."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`router.push({ path, query })`, `router.replace(...)`, `router.back()`, `router.forward()`. `push` devuelve un Promise que rechaza en abort/duplicado — captura errores con `await`. `<router-link>` renderiza un `<a>`; prop `to`, `replace`, `custom`. **Clases activas:** `router-link-active` (activa) y `router-link-exact-active` (match exacto). Con rutas anidadas, el link del ancestro queda activo en rutas hijas.",
+    "code": "<router-link to=\"/users\">Usuarios</router-link>\n<router-link :to=\"{ path: '/users', query: { page: 2 } }\">Pág 2</router-link>"
+  },
+  {
+    "id": "vue-86",
+    "topic": "Vue Router",
+    "question": "¿Cómo se manejan los errores de la navegación programática?",
+    "options": [
+      "router.push nunca devuelve una Promise; es síncrono y no puede fallar.",
+      "Los errores de navegación se lanzan globalmente y no puedes capturarlos localmente.",
+      "No es necesario manejar los rechazos de router.push porque nunca abortan la navegación.",
+      "push devuelve un Promise que rechaza en abort/duplicado; captura los errores con await dentro de un try/catch."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`push` devuelve un Promise que rechaza en abort/duplicado — captura los errores con `await` dentro de un `try/catch`.",
+    "code": "async function go() {\n  try {\n    await router.push({ path: '/admin', query: { tab: 'settings' } })\n  } catch (err) {\n    // duplicado de navegación o abort — manejar\n  }\n}"
+  },
+  {
+    "id": "vue-87",
+    "topic": "Pinia (state management)",
+    "question": "¿Por qué Pinia sobre Vuex?",
+    "options": [
+      "Pinia mantiene las mutations de Vuex como parte obligatoria de su API.",
+      "Pinia no tiene integración con devtools ni soporte de HMR.",
+      "Pinia es el state manager oficial; Vuex está en modo mantenimiento. Ventajas: API más simple (sin mutations), estilo Composition, inferencia TS sólida, devtools, HMR, SSR, ~1.5kb, code-split automático.",
+      "Vuex es el state manager oficial actual y recibe features nuevas constantemente."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Pinia es el **state manager oficial actual** de Vue (core team). **Vuex está en modo mantenimiento** (funciona, sin features nuevas). Ventajas: **API más simple** (sin `mutations`), estilo Composition API (setup stores), **inferencia TS sólida**, integración con devtools (time-travel), HMR, SSR, **~1.5kb**, modular (code-split automático)."
+  },
+  {
+    "id": "vue-88",
+    "topic": "Pinia (state management)",
+    "question": "¿Cuáles son los dos estilos de defineStore?",
+    "options": [
+      "El setup store no puede declarar getters ni usar computed.",
+      "Options store usa state, getters, actions. Setup store usa estilo Composition con ref/computed/funciones. state → data reactiva; getters → computed cacheables usados como propiedad; actions → pueden ser async, mutan el estado, this es el store.",
+      "Los getters se invocan como funciones (store.double()) en todos los casos.",
+      "Las actions en un options store no pueden ser async."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**Options store** usa `state`, `getters`, `actions`. **Setup store** sigue estilo Composition con `ref`/`computed`/funciones. `state` → data reactiva. `getters` → computed cacheables, se usan como propiedades (`store.double`, no como llamada). `actions` → pueden ser async; mutan el estado; en options store `this` es el store.",
+    "code": "// Options store\nexport const useCounter = defineStore('counter', {\n  state: () => ({ count: 0 }),\n  getters: { double: (s) => s.count * 2 },\n  actions: { increment() { this.count++ } }\n})\n\n// Setup store (Composition style)\nexport const useCounter = defineStore('counter', () => {\n  const count = ref(0)\n  function increment() { count.value++ }\n  return { count, increment }\n})"
+  },
+  {
+    "id": "vue-89",
+    "topic": "Pinia (state management)",
+    "question": "¿Qué gotchas tiene Pinia (destructuring, plugins, SSR)?",
+    "options": [
+      "Destructuring pierde reactividad: usa storeToRefs(store) para state/getters; las actions se destructuran normal. Plugins: pinia.use(plugin) corre para cada store. SSR: crea una nueva instancia de Pinia por request.",
+      "Destructuring un store conserva la reactividad de state y getters sin ayuda.",
+      "En SSR se reutiliza una única instancia de Pinia compartida entre requests.",
+      "storeToRefs es necesario para destructurar actions, no para state/getters."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **Destructuring pierde reactividad:** `const { count } = store` pierde la reactividad. Usa **`storeToRefs(store)`** para state/getters; las acciones sí se destructuran normal.\n- **Plugins:** `pinia.use(plugin)` corre para cada store (p. ej. persistencia).\n- **SSR:** crea una **nueva instancia de Pinia por request** para evitar contaminación de estado entre requests.",
+    "code": "import { useCounterStore } from './stores/counter'\n\nconst store = useCounterStore()\nconst { count, double } = storeToRefs(store)   // preserva reactividad de state/getters\nconst { increment } = store                    // acciones: destructuring normal"
+  },
+  {
+    "id": "vue-90",
+    "topic": "Pinia (state management)",
+    "question": "¿Cuáles son los tiers/opciones para compartir estado global?",
+    "options": [
+      "Pinia es recomendable para compartir datos entre un padre y su hijo inmediato.",
+      "Provide/Inject es un store global pensado para componentes no relacionados.",
+      "No se recomienda centralizar la lógica en acciones; es mejor mutar el state directamente.",
+      "1) Props: local, padre→hijo. 2) Provide/Inject: para árboles profundos, evita prop drilling. 3) Pinia: singleton global recomendado cuando múltiples componentes no relacionados comparten/mutan estado. Centraliza la lógica en acciones que nombren la intención."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "1. **Props** — local, padre→hijo. Suficiente para compartir poco y poco profundo.\n2. **Provide/Inject** — para árboles profundos; evita prop drilling (pero acoplamiento menos explícito).\n3. **Pinia** — **singleton global**; cualquier componente accede a estado/acciones. Recomendado cuando múltiples componentes no relacionados comparten/mutan estado.\n\nCentraliza la lógica en **acciones** que nombren la intención (`store.increment()` no `store.count++`)."
+  },
+  {
+    "id": "vue-91",
+    "topic": "Testing",
+    "question": "¿Cómo se estructura la pirámide de testing y qué herramientas usa Vue?",
+    "options": [
+      "En componentes que dependen de estilos reales se recomienda Vitest headless por encima de Cypress.",
+      "Las pruebas E2E se ejecutan en un entorno headless sin browser real.",
+      "Unit (lógica/funciones/composables), Component (mount, render, interactuar, asertar DOM), E2E (browser real, multi-página; Playwright o Cypress). Herramientas: Vitest + @vue/test-utils (oficial), Cypress component testing, Jest solo si migras.",
+      "Jest es la herramienta oficial y principal para testear componentes Vue 3 nuevos."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **Unit:** lógica/funciones/composables puros.\n- **Component:** mount, render, interactuar, asertar DOM.\n- **E2E:** browser real, HTTP real, flujos multi-página (Playwright recomendado o Cypress).\n\n**Herramientas:** **Vitest + `@vue/test-utils`** (oficial, bajo nivel) para componentes/composables headless. **Cypress** component testing para componentes que dependen de estilos reales/eventos nativos. **Jest** solo si migras un plan existente. Principio: *mientras más se parezcan los tests al uso real, más confianza*."
+  },
+  {
+    "id": "vue-92",
+    "topic": "Testing",
+    "question": "¿Cuál es la diferencia entre mount y shallowMount?",
+    "options": [
+      "mount y shallowMount se comportan de forma idéntica en Vue 3.",
+      "mount renderiza el componente y sus hijos (blackbox/integración). shallowMount stubea los componentes hijos, aislando el componente bajo test (whitebox/unit).",
+      "shallowMount renderiza los hijos reales igual que mount.",
+      "mount stubea los hijos para aislar el componente."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**`mount`**: renderiza el componente **y sus hijos** — más cercano al uso real (blackbox/integración). **`shallowMount`**: **stubea** los componentes hijos — aísla el componente bajo test (whitebox/unit).",
+    "code": "import { mount } from '@vue/test-utils'\nimport { describe, it, expect, vi } from 'vitest'\nimport Stepper from './Stepper.vue'\n\nit('incrementa al hacer clic', async () => {\n  const wrapper = mount(Stepper, { props: { max: 5 } })\n  await wrapper.find('[data-testid=\"increment\"]').trigger('click')\n  expect(wrapper.find('[data-testid=\"value\"]').text()).toBe('1')\n})"
+  },
+  {
+    "id": "vue-93",
+    "topic": "Testing",
+    "question": "¿Qué guía y gotchas hay al testear componentes Vue?",
+    "options": [
+      "Prueba la interfaz pública (props, events, slots, DOM), no detalles de implementación. No te apoyes solo en snapshot. Extrae lógica a funciones puras. Usa selectores estables data-testid. Los eventos/DOM async necesitan await.",
+      "Los snapshot tests son la forma más fiable de probar la corrección de un componente.",
+      "Conviene testear los detalles internos de implementación para mayor cobertura.",
+      "Los eventos de test-utils son síncronos y nunca requieren await."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **Prueba la interfaz pública** (props, events, slots, DOM renderizado), no detalles de implementación — los tests se vuelven frágiles.\n- **No te apoyes solo en snapshot tests**; asertar strings HTML crudos no prueba corrección.\n- Extrae lógica compleja a **funciones puras** y testéalas directo.\n- Usa selectores estables (`data-testid`), no selectores estructurales frágiles.\n- **Async:** eventos y updates del DOM a menudo necesitan `await` (`await wrapper.find(...).trigger(...)`)."
+  },
+  {
+    "id": "vue-94",
+    "topic": "SSR",
+    "question": "¿Qué es SSR y cuáles son sus beneficios y trade-offs?",
+    "options": [
+      "SSR hace que el browser descargue y ejecute todo el JS antes de mostrar el HTML.",
+      "En SSR los crawlers ven una página vacía porque el HTML se renderiza con JS.",
+      "SSR no requiere un servidor Node.js; basta con hosting estático.",
+      "Vue renderiza el markup como strings de HTML en el servidor, se envía y luego se hidrata. Beneficios: tiempo-to-content más rápido, mejor SEO, modelo unificado. Trade-offs: código solo-browser restringido a ciertos hooks, requiere Node.js, más carga de servidor."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Vue renderiza el mismo markup **como strings de HTML en el servidor**, se envía al browser y luego se **hidrata** en una app interactiva. App \"universal\"/\"isomórfica\" (mismo código en ambos lados). **Beneficios:** tiempo-to-content más rápido (HTML antes de que descargue todo el JS), mejor SEO (los crawlers ven HTML completo), modelo mental unificado. **Trade-offs:** código solo-browser restringido a ciertos hooks; requiere un servidor Node.js; más carga de servidor (rendering CPU-intensivo) → estrategias de cacheo."
+  },
+  {
+    "id": "vue-95",
+    "topic": "SSR",
+    "question": "¿Cuál es la diferencia entre SSR y SSG?",
+    "options": [
+      "SSR es la mejor opción para datos estáticos y páginas de marketing.",
+      "SSG y SSR se comportan exactamente igual en tiempo de ejecución.",
+      "SSG renderiza una vez en build time y sirve HTML estático; deploy más barato. Solo para datos estáticos conocidos en build; cambios requieren redeploy. SSG para docs/blogs; SSR cuando los datos son por-request o por-usuario.",
+      "SSG sirve bien datos por-usuario y por-request sin redeploy."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "**SSG** (static site generation): renderiza una vez en build time, sirve HTML estático. Mismo tiempo-to-content rápido, deploy más barato. **Solo para datos estáticos** (conocidos en build); cualquier cambio de datos requiere redeploy. Usa SSG para docs/blogs/páginas de marketing; SSR cuando los datos son por-request/por-usuario."
+  },
+  {
+    "id": "vue-96",
+    "topic": "SSR",
+    "question": "¿Cómo funciona la hidratación?",
+    "options": [
+      "La hidratación ignora el DOM pre-renderizado y crea nodos nuevos sin match.",
+      "Servidor: renderToString() / createSSRApp(). Cliente: createSSRApp() + .mount() hace hidratación (re-crea la app, hace match con el DOM pre-renderizado y adjunta listeners en vez de montar nodos nuevos).",
+      "En el cliente, la hidratación desmonta el DOM y vuelve a montar todos los nodos desde cero.",
+      "renderToString se usa en el cliente y .mount() en el servidor."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Servidor: `renderToString()` / `createSSRApp()`. Cliente: **`createSSRApp()`** + `.mount('#app')` hace **hidratación** (re-crea la app, hace match con el DOM pre-renderizado, adjunta listeners en vez de montar nodos nuevos).",
+    "code": "// servidor — renderiza a HTML string\nimport { createSSRApp } from 'vue'\nimport { renderToString } from 'vue/server-renderer'\n\nconst app = createSSRApp({ data: () => ({ count: 1 }) })\nrenderToString(app).then((html) => console.log(html))  // <button>1</button>\n\n// cliente — hidrata (no re-monta)\ncreateSSRApp({ /* misma app */ }).mount('#app')"
+  },
+  {
+    "id": "vue-97",
+    "topic": "SSR",
+    "question": "¿Qué gotchas de SSR conoces respecto a reactividad y hooks?",
+    "options": [
+      "La reactividad está desactivada en el servidor. Solo corren beforeCreate/created/setup(); mounted/updated/onMounted/onUpdated nunca. No hay window/document en el servidor; accede a globals del browser dentro de onMounted. No pongas timers en el módulo ni en created.",
+      "onMounted corre normalmente en el servidor durante la renderización.",
+      "window y document están disponibles en el servidor igual que en el browser.",
+      "Se recomienda poner timers en created porque sus hooks de unmount también corren en servidor."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **La reactividad está desactivada en el servidor** (no hay updates de DOM) por rendimiento.\n- **Solo corren `beforeCreate`/`created`/`setup()` en servidor** — `mounted`/`updated`/`onMounted`/`onUpdated` nunca. No pongas timers en el módulo ni en `created` (los hooks de unmount nunca corren → timer leaks). Ponlos en `onMounted`.\n- **No hay `window`/`document` en el servidor** — accede a globals del browser dentro de `onMounted`."
+  },
+  {
+    "id": "vue-98",
+    "topic": "SSR",
+    "question": "¿Qué gotchas de SSR hay a nivel de estado, hydration mismatch y directivas?",
+    "options": [
+      "Cada propiedad reactiva guarda un único efecto global compartido por toda la app.",
+      "track() se llama en las escrituras y trigger() en las lecturas, al revés.",
+      "activeEffect apunta al efecto del último render, no al que se está ejecutando.",
+      "La reactividad se resume en Proxies (reactive) y getter/setters (ref). Cada propiedad reactiva guarda sus efectos en WeakMap<target, Map<key, Set<effect>>>. activeEffect es global; cada lectura hace track() y cada escritura trigger(). El render del componente es un efecto."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **Contaminación de estado entre requests:** el estado singleton a nivel de módulo se comparte entre requests SSR → crea una **nueva instancia (router + stores) por request** y provéela a nivel de app. Pinia lo maneja con una instancia de plugin por request.\n- **Hydration mismatch:** HTML del servidor ≠ render del cliente (nesting HTML inválido, valores random, diferencias de timezone). Vue se recupera automáticamente pero a costo de perf. Corrige con `v-if`+`onMounted`, RNG con semilla, o `data-allow-mismatch` (3.5+).\n- **Directivas custom** se ignoran en SSR salvo que implementes `getSSRProps`.\n- **Teleports** no aparecen en el HTML impreso; expón vía `ssrContext.teleports`; evita apuntar a `body`.\n- Vue **recomienda un framework (Nuxt, Vike, Astro, Quasar)** si necesitas SSR — un setup manual necesita dos builds coordinadas (cliente + servidor)."
+  },
+  {
+    "id": "vue-99",
+    "topic": "Performance",
+    "question": "¿Qué estrategias de page load performance recomienda Vue?",
+    "options": [
+      "Las APIs de Vue no son tree-shakable y siempre se incluyen todas.",
+      "Los templates pre-compilados obligan a enviar el compilador runtime al navegador.",
+      "Elige bien la arquitectura: para carga inicial crítica usa SSR/SSG, no un SPA puro. Las APIs de Vue son tree-shakable. Templates pre-compilados → no envías el compilador runtime (~14kb). Prefiere deps tree-shake-friendly (lodash-es). Code splitting con import() y defineAsyncComponent.",
+      "Un SPA puro es la mejor opción para la carga inicial crítica de páginas de marketing."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "**Elige bien la arquitectura:** para carga inicial crítica, no mandes un SPA puro — usa SSR/SSG para páginas de marketing. **Bundle size & tree-shaking:** las APIs de Vue son tree-shakable; si no usas `<Transition>`, se descarta. Templates pre-compilados → **no envías el compilador runtime** (ahorra ~14kb min+gzip). Prefiere deps tree-shake-friendly (`lodash-es` sobre `lodash`). **Code splitting / lazy loading:** `import()` y `defineAsyncComponent()`. Vue Router tiene su propio lazy loading para rutas."
+  },
+  {
+    "id": "vue-100",
+    "topic": "Performance",
+    "question": "¿Cómo se optimiza el update performance?",
+    "options": [
+      "Una computed que devuelve un objeto nuevo cada vez mantiene intacta su estabilidad.",
+      "Estabilidad de props: un hijo solo re-renderiza cuando cambia un prop recibido; computa booleanos en el padre. v-once renderiza una vez. v-memo omite updates condicionales. Una computed solo dispara efectos cuando cambia el valor, pero si devuelve un objeto nuevo cada vez se pierde.",
+      "Pasar activeId a todos los ítems de una lista es más eficiente que computar un booleano.",
+      "v-once vuelve a actualizar el subtree en cada render del componente."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "- **Estabilidad de props:** un hijo solo re-renderiza cuando cambia un prop recibido. Computa booleanos en el padre para que solo los ítems afectados cambien (vs. pasar `activeId` a todos → re-renderiza todos): `<ListItem v-for=\"item in list\" :id=\"item.id\" :active=\"item.id === activeId\" />`.\n- **`v-once`:** renderiza una vez; el subtree se omite en futuros updates.\n- **`v-memo`:** omite condicionalmente actualizar subtrees grandes/listas.\n- **Estabilidad de computed (3.4+):** una computed solo dispara efectos cuando el valor cambia; pero si devuelve un **objeto nuevo cada vez**, se pierde — compara manualmente y devuelve el valor antiguo si no cambió.",
+    "code": "<ListItem v-for=\"item in list\" :id=\"item.id\" :active=\"item.id === activeId\" />"
+  },
+  {
+    "id": "vue-101",
+    "topic": "Performance",
+    "question": "¿Qué técnicas generales de performance existen en Vue 3?",
+    "options": [
+      "Virtualiza listas grandes. keep-alive conserva estado y evita re-montar. shallowRef/shallowReactive reduce overhead en estructuras grandes. Evita abstracciones de componente innecesarias en listas. Siempre da :key. Limpia listeners globales en onBeforeUnmount para evitar leaks.",
+      "keep-alive destruye el componente al alternarlo para ahorrar memoria.",
+      "shallowRef hace reactiva toda la estructura anidada, aumentando el overhead.",
+      "Una instancia de componente es tan barata como un nodo DOM plano en una lista grande."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **Virtualiza listas grandes** (miles de filas = demasiados nodos DOM). Libs: `vue-virtual-scroller`, etc.\n- **`keep-alive`:** conserva el estado del componente y evita re-montar para componentes alternados seguido (cachea instancias inactivas).\n- **`shallowRef`/`shallowReactive`:** reduce overhead de reactividad para estructuras grandes/inmutables (solo raíz reactiva; luego reemplaza la raíz, no mutes anidados).\n- **Evita abstracciones de componente innecesarias** en listas grandes — una instancia de componente es mucho más cara que un nodo DOM plano.\n- **Siempre da `:key`** a los ítems de `v-for`.\n- **Cleanup de listeners:** elimina listeners globales añadidos manualmente (`window.addEventListener`) en `onBeforeUnmount`/`unmounted` para evitar leaks."
+  },
+  {
+    "id": "vue-102",
+    "topic": "Build tooling (Vite)",
+    "question": "¿Qué tooling de build recomienda Vue 3?",
+    "options": [
+      "npm create vue@latest genera el proyecto con webpack como bundler por defecto.",
+      "El IDE recomendado para Vue 3 es una extensión de webpack sin soporte Vue.",
+      "El build de producción se emite a ./src en lugar de ./dist.",
+      "npm create vue@latest → Vite + SFC. Prompts para TypeScript, Router, Pinia, Vitest, E2E, ESLint. Build → ./dist. IDE recomendado: VS Code + Vue - Official (Volar)."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "**`npm create vue@latest`** → Vite + SFC. Prompts para TypeScript, Router, Pinia, Vitest, E2E, ESLint. Build → `./dist`. IDE recomendado: VS Code + **Vue - Official (Volar)**."
+  },
+  {
+    "id": "vue-103",
+    "topic": "Build tooling (Vite)",
+    "question": "¿Por qué Vite sobre webpack?",
+    "options": [
+      "Vite usa webpack para el build de producción, no Rollup.",
+      "Vite y Vitest no comparten nada de config ni pipeline.",
+      "Vite sirve el source como módulos ES nativos sin bundling en dev, con transforms on-demand (startup casi instantáneo, HMR rápido). Producción usa Rollup: tree-shaking y code-splitting. Comparte pipeline con Vitest. Los SFCs los compila @vitejs/plugin-vue.",
+      "Vite hace bundling completo de todo el source en cada cambio de dev."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **Dev server rápido:** Vite sirve el source como **módulos ES nativos** (sin bundling en dev), con transformaciones on-demand → startup casi instantáneo y HMR rápido sin importar el tamaño de la app.\n- **Build de producción:** Vite usa **Rollup** — tree-shaking, output splitting, code-splitting automático vía `import()`.\n- Vite comparte pipeline de config/transform con **Vitest** (por eso Vitest es recomendado).\n- Templates pre-compilados para producción (sin compilador runtime, ~14kb ahorrados); SFCs compilados por `@vitejs/plugin-vue`.\n\n**Gotcha:** dev es ESM sin bundle (rápido, pero cada módulo es un request); producción es un bundle optimizado, tree-shaken y code-split."
+  },
+  {
+    "id": "vue-104",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Cómo funciona la reactividad de Vue 3 bajo el capó?",
+    "options": [
+      "El render del componente no es un efecto reactivo; es independiente del sistema.",
+      "Vue interpone el acceso a propiedades con Proxies (reactive) y getter/setters (ref). Cada propiedad reactiva guarda un Set de efectos en WeakMap<target, Map<key, Set<effect>>>. activeEffect global; cada lectura llama track() y cada escritura trigger().",
+      "Cada propiedad reactiva guarda un único efecto plano, no un Set en un WeakMap.",
+      "Las escrituras llaman a track() y las lecturas a trigger()."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Vue interpone el acceso a propiedades con **Proxies** (`reactive()`) y **getter/setters** (`ref()`). Cada propiedad reactiva guarda un Set de efectos suscriptores en un `WeakMap<target, Map<key, Set<effect>>>`. Durante la ejecución de un efecto, Vue pone un `activeEffect` global; cada **lectura** llama `track()` para registrar el efecto; cada **escritura** llama `trigger()` para re-ejecutar los suscriptores. El render del componente es en sí un efecto reactivo."
+  },
+  {
+    "id": "vue-105",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Por qué Vue pasó de Object.defineProperty a Proxy?",
+    "options": [
+      "Object.defineProperty solo interponía propiedades existentes y enumerables; no detectaba keys nuevas ni mutaciones de arrays/colecciones. Proxy interpone el objeto completo dinámicamente (get, set, has, iterate, ops Map/Set), haciendo reactivos los cambios sin workarounds.",
+      "Object.defineProperty detectaba automáticamente las propiedades nuevas y los cambios de arrays.",
+      "Proxy solo puede interponer propiedades ya existentes y enumerables.",
+      "La razón del cambio fue puramente de rendimiento, sin relación con keys nuevas."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`Object.defineProperty` solo podía interponer propiedades existentes y enumerables — añadir propiedades nuevas o mutar arrays/colecciones no se detectaba. **Proxy** interpone el objeto completo dinámicamente (get, set, has, iterate, ops de Map/Set), así las keys nuevas y los cambios de colecciones son reactivos sin workarounds."
+  },
+  {
+    "id": "vue-106",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿ref o reactive?",
+    "options": [
+      "ref() no puede envolver valores primitivos, solo objetos.",
+      "reactive() puede contener cualquier primitivo y se puede reasignar entero a voluntad.",
+      "La mejor práctica oficial es usar reactive() como API principal.",
+      "reactive() hace un objeto en sí profundamente reactivo vía Proxy, pero solo funciona con tipos objeto, no se reasigna entero y se rompe al destructurar primitivos. ref() envuelve cualquier valor en un .value, funciona con primitivos, es pasable y se auto-desenvuelve en templates. Mejor práctica: ref()."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`reactive()` hace un objeto en sí profundamente reactivo vía Proxy, pero solo funciona con tipos objeto, no se puede reasignar entero, y se rompe al destructurar primitivos. `ref()` envuelve cualquier valor en un contenedor `.value` (internamente `reactive()` para objetos), funciona con primitivos, es pasable/retornable, y se auto-desenvuelve en templates (solo nivel superior). **Mejor práctica: `ref()`.**"
+  },
+  {
+    "id": "vue-107",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Diferencia entre computed y método?",
+    "options": [
+      "Los métodos se cachean según sus dependencias, como las computed.",
+      "Es válido poner efectos secundarios dentro del getter de una computed.",
+      "Las computed están cacheadas según dependencias reactivas y solo re-evalúan cuando cambia una dep; los métodos corren en cada re-render. Los getters de computed deben ser puros; para efectos usa watchers.",
+      "Las computed y los métodos se re-evalúan en cada re-render por igual."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Las computed están **cacheadas según dependencias reactivas** — solo re-evalúan cuando cambia una dep; los métodos corren en cada re-render. Los getters de computed deben ser puros (sin side effects); para efectos usa watchers."
+  },
+  {
+    "id": "vue-108",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿watch vs watchEffect?",
+    "options": [
+      "watch no proporciona old/new values; solo watchEffect lo hace.",
+      "watch rastrea solo los sources explícitos; watchEffect auto-rastrea lo accedido durante la ejecución síncrona y corre inmediatamente. Usa watch para control preciso con old/new values; watchEffect para efectos terse.",
+      "watchEffect rastrea solo los sources que se le pasan explícitamente.",
+      "watch corre inmediatamente por defecto, mientras que watchEffect no lo hace."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "`watch` rastrea solo los sources explícitos; `watchEffect` auto-rastrea todo lo accedido durante la ejecución síncrona y corre inmediatamente. Usa `watch` para control preciso y old/new values; `watchEffect` para efectos terse."
+  },
+  {
+    "id": "vue-109",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿v-if vs v-show?",
+    "options": [
+      "v-if es rendering condicional real (destruye/crea, lazy, mayor costo de toggle). v-show siempre renderiza y alterna display (mayor costo de render inicial). v-show para toggles frecuentes; v-if para condiciones que raramente cambian.",
+      "v-if siempre renderiza y alterna display CSS como v-show.",
+      "v-show destruye y recrea el elemento en cada cambio de estado.",
+      "v-if tiene mayor costo de render inicial, así que es peor que v-show para casi todo."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`v-if` es rendering condicional real (destruye/crea, lazy, mayor costo de toggle). `v-show` siempre renderiza y alterna `display` (mayor costo de render inicial). `v-show` para toggles frecuentes; `v-if` para condiciones que raramente cambian."
+  },
+  {
+    "id": "vue-110",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿v-if con v-for en el mismo elemento?",
+    "options": [
+      "v-if se evalúa después de v-for y comparte su scope de variables.",
+      "Combinar v-if y v-for en el mismo elemento es la práctica recomendada.",
+      "v-for y v-if tienen el mismo scope, así que v-if ve las variables del bucle.",
+      "v-if se evalúa primero y no tiene acceso a las variables de v-for. No recomendado; envuelve v-for en <template> o filtra con computed."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`v-if` se evalúa primero y no tiene acceso a las variables de `v-for`. No recomendado; envuelve `v-for` en `<template>` o filtra con computed."
+  },
+  {
+    "id": "vue-111",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Por qué :key en v-for?",
+    "options": [
+      "Usar index como key es siempre seguro aunque la lista se reordene.",
+      "Basta con cualquier key, aunque se repita entre elementos.",
+      "Para un diff eficiente y correcto del DOM virtual. Usa un id estable y único; no uses index si la lista se reordena o se inserta al inicio.",
+      ":key es opcional y no afecta la corrección del diff."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Para un diff eficiente y correcto del DOM virtual. Usa un id estable y único; no uses `index` si la lista se reordena/inserta al inicio."
+  },
+  {
+    "id": "vue-112",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Puedo mutar un prop?",
+    "options": [
+      "El estado inicial de un prop debe mutarse directamente para inicializarlo.",
+      "No (Vue avisa). Los props son unidireccionales (padre→hijo). Para valor inicial cópialo a un ref local; para transformación usa computed; para cambios reales emite eventos.",
+      "Sí, mutar un prop es la forma recomendada de actualizar el estado del padre.",
+      "Los props de objeto son inmutables y el hijo jamás puede afectar el estado del padre."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "No (Vue avisa). Los props son unidireccionales (padre→hijo). Para valor inicial cópialo a un ref local; para transformación usa computed; para cambios reales emite eventos."
+  },
+  {
+    "id": "vue-113",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Qué es un fallthrough attribute?",
+    "options": [
+      "Cualquier atributo/listener pasado a un componente y no declarado en props/emits (ej. class, id, @click). Se aplica a la raíz (o se fusiona). Con inheritAttrs:false + v-bind=\"$attrs\" controlas manualmente. Con múltiples raíces debes enlazarlo explícitamente.",
+      "Un fallthrough attribute es el prop declarado en defineProps del componente.",
+      "Con múltiples raíces los fallthrough attrs se aplican automáticamente a todas ellas.",
+      "Las clases por fallthrough reemplazan las clases definidas en el componente."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Cualquier atributo/listener pasado a un componente y no declarado en props/emits (ej. `class`, `id`, `@click`). Se aplica a la raíz (o se fusiona). Con `inheritAttrs: false` + `v-bind=\"$attrs\"` controlas manualmente. Con múltiples raíces debes enlazarlo explícitamente."
+  },
+  {
+    "id": "vue-114",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Provide/Inject vs Pinia?",
+    "options": [
+      "Provide/inject es el store global oficial con devtools.",
+      "Pinia sirve para pasar props entre un padre y su hijo inmediato.",
+      "Provide/inject es reactivo por defecto y sirve para estado global.",
+      "Provide/inject es para compartir de forma LOCAL al árbol y evitar prop drilling (no reactivo por defecto). Pinia es el store global oficial para estado compartido entre componentes no relacionados, con devtools."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Provide/inject es para compartir de forma **local al árbol** y evitar prop drilling (no reactivo por defecto). Pinia es el **store global** oficial para estado compartido entre componentes no relacionados, con devtools."
+  },
+  {
+    "id": "vue-115",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿createWebHistory vs createWebHashHistory?",
+    "options": [
+      "createWebHashHistory produce URLs limpias sin el símbolo #.",
+      "El hash history requiere configuración de servidor para funcionar.",
+      "History = URLs limpias + necesitas fallback de servidor (index.html) o el deep link/refresh da 404. Hash = funciona en hosts estáticos sin config de servidor, pero deja #.",
+      "createWebHistory funciona en cualquier host estático sin fallback de servidor."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "History = URLs limpias + necesitas fallback de servidor (`index.html`) o deep link/refresh da 404. Hash = funciona en hosts estáticos sin config de servidor, pero deja `#`."
+  },
+  {
+    "id": "vue-116",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Por qué Pinia sobre Vuex?",
+    "options": [
+      "Vuex tiene mejor soporte de TypeScript que Pinia.",
+      "API más simple (sin mutations), estilo Composition, inferencia TS, mantenido. Vuex en modo mantenimiento.",
+      "Vuex es el state manager oficial y recibe features nuevas.",
+      "Pinia mantiene las mutations de Vuex como parte esencial de su API."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "API más simple (sin mutations), estilo Composition, inferencia TS, mantenido. Vuex en modo mantenimiento."
+  },
+  {
+    "id": "vue-117",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿mount vs shallowMount?",
+    "options": [
+      "mount renderiza hijos (blackbox/integración); shallowMount stubea hijos (whitebox/unit, aísla el componente).",
+      "shallowMount renderiza los hijos reales del componente.",
+      "mount stubea los componentes hijos bajo prueba.",
+      "mount y shallowMount se comportan de forma idéntica."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`mount` renderiza hijos (blackbox/integración); `shallowMount` stubea hijos (whitebox/unit, aísla el componente)."
+  },
+  {
+    "id": "vue-118",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Por qué es rápido Vite en dev?",
+    "options": [
+      "Vite bundlea todo el source en cada cambio de dev, por eso es lento.",
+      "Vite usa webpack para el build de producción.",
+      "En dev, Vite elimina el code-splitting y carga todo de una vez.",
+      "Sirve módulos ES nativos sin bundle, con transformación on-demand. Producción usa Rollup (tree-shaking, code-split)."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Sirve módulos ES nativos sin bundle, con transformación on-demand. Producción usa Rollup (tree-shaking, code-split)."
+  },
+  {
+    "id": "vue-119",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Qué hooks corren en SSR?",
+    "options": [
+      "Todos los hooks del ciclo de vida corren en SSR indiferentemente.",
+      "En SSR solo corren beforeMount y mounted.",
+      "Solo beforeCreate/created/setup(). mounted/updated y sus análogos de Composition nunca corren en servidor.",
+      "onMounted y onUpdated corren con normalidad en el servidor."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Solo `beforeCreate`/`created`/`setup()`. `mounted`/`updated` y sus análogos de Composition **nunca** corren en servidor."
+  },
+  {
+    "id": "vue-120",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Por qué nextTick?",
+    "options": [
+      "nextTick() sirve para bloquear las actualizaciones del DOM.",
+      "Las actualizaciones del DOM se bufferean y aplican en el siguiente tick. await nextTick() corre código después de que Vue flushea el update del DOM.",
+      "Las actualizaciones del DOM son síncronas e inmediatas.",
+      "nextTick() ejecuta código antes de que Vue aplique el update."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Las actualizaciones del DOM se bufferean y aplican en el siguiente tick. `await nextTick()` corre código después de que Vue flushea el update del DOM."
+  },
+  {
+    "id": "vue-121",
+    "topic": "Banco de preguntas frecuentes",
+    "question": "¿Cómo evito requests stale en un watcher?",
+    "options": [
+      "Registra un cleanup que aborte el request anterior: onWatcherCleanup(() => controller.abort()) (3.5+) o el callback onCleanup.",
+      "Para evitar requests stale basta con comparar el id sin ningún cleanup.",
+      "onWatcherCleanup() puede llamarse de forma asíncrona en el callback.",
+      "Vue aborta automáticamente todos los requests dentro de un watcher."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Registra un cleanup que aborte el request anterior: `onWatcherCleanup(() => controller.abort())` (3.5+) o el callback `onCleanup`."
+  },
+  {
+    "id": "vue-122",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar la reactividad de Vue 3 con Proxy + track/trigger + activeEffect?",
+    "options": [
+      "Cada propiedad reactiva guarda un único efecto global compartido.",
+      "track() se dispara en las escrituras y trigger() en las lecturas.",
+      "El activeEffect apunta al efecto del último render completado, no al actual.",
+      "Vue 3 usa Proxies para interponer el acceso a propiedades. Cada acceso dispara track() (registra el efecto en un WeakMap<target, Map<key, Set<effect>>>) y cada escritura trigger() (re-ejecuta los efectos). activeEffect es el efecto en ejecución. El render es un efecto reactivo."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Vue 3 usa Proxies para interponer el acceso a propiedades. Cada acceso dispara `track()` (registra el efecto activo en un `WeakMap<target, Map<key, Set<effect>>>`) y cada escritura dispara `trigger()` (re-ejecuta los efectos suscriptores). El `activeEffect` global es el efecto que se está ejecutando. El render del componente es en sí un efecto reactivo."
+  },
+  {
+    "id": "vue-123",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes diferenciar ref vs reactive y sus limitaciones?",
+    "options": [
+      "ref() no puede contener valores primitivos.",
+      "La mejor práctica oficial es reactive() como API principal.",
+      "ref() envuelve valores en .value, funciona con primitivos, es pasable/retornable y se auto-desenvuelve en templates (solo nivel superior). reactive() hace un objeto en sí profundamente reactivo vía Proxy, pero solo con tipos objeto, no se reasigna entero y se rompe al destructurar primitivos. Mejor práctica: ref().",
+      "reactive() funciona con cualquier primitivo y se puede reasignar entero."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`ref()` envuelve valores en un contenedor `.value`, funciona con primitivos, es pasable/retornable y se auto-desenvuelve en templates (solo nivel superior). `reactive()` hace un objeto en sí profundamente reactivo vía Proxy, pero solo funciona con tipos objeto, no se puede reasignar entero y se rompe al destructurar primitivos. Mejor práctica: `ref()`."
+  },
+  {
+    "id": "vue-124",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar computed vs métodos (cacheo) y getters puros?",
+    "options": [
+      "Los métodos se cachean según sus dependencias reactivas.",
+      "Las computed están cacheadas según dependencias reactivas: solo re-evalúan cuando cambia una dependencia; los métodos corren en cada re-render. Los getters de computed deben ser puros; para efectos secundarios usa watchers.",
+      "Las computed se re-evalúan en cada re-render como los métodos.",
+      "Es correcto poner side effects dentro del getter de una computed."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Las computed están cacheadas según sus dependencias reactivas: solo se re-evalúan cuando cambia una dependencia; los métodos corren en cada re-render. Los getters de computed deben ser puros (sin side effects); para efectos secundarios usa watchers."
+  },
+  {
+    "id": "vue-125",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar watch vs watchEffect y sus opciones?",
+    "options": [
+      "watch rastrea solo los sources explícitos; watchEffect auto-rastrea todo lo accedido en la ejecución síncrona y corre inmediatamente. Opciones de watch: deep, immediate, once, flush ('pre'/'post'/'sync').",
+      "watchEffect rastrea solo los sources explícitos que se le pasan.",
+      "watch corre inmediatamente por defecto, sin opción immediate.",
+      "Las opciones de watch se llaman shallow, async y throttle."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`watch` rastrea solo los sources explícitos; `watchEffect` auto-rastrea todo lo accedido durante la ejecución síncrona y corre inmediatamente. Opciones de `watch`: `deep`, `immediate`, `once`, `flush` ('pre'/'post'/'sync')."
+  },
+  {
+    "id": "vue-126",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar v-if vs v-show, v-if+v-for y :key?",
+    "options": [
+      "v-if siempre renderiza el elemento y solo alterna display.",
+      "v-if+v-for en el mismo elemento es la práctica recomendada.",
+      "Usar index como key es seguro aunque la lista se reordene.",
+      "v-if es rendering condicional real (destruye/crea, lazy, mayor costo de toggle); v-show siempre renderiza y alterna display. v-if+v-for en el mismo elemento no se recomienda (v-if se evalúa primero y no ve las variables); usa <template> o computed. :key es esencial; usa un id estable, no index si se reordena."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`v-if` es rendering condicional real (destruye/crea, lazy, mayor costo de toggle); `v-show` siempre renderiza y alterna `display` (mayor costo de render inicial). `v-if`+`v-for` en el mismo elemento no se recomienda (`v-if` se evalúa primero y no ve las variables de `v-for`); usa `<template>` o computed. `:key` es esencial para un diff eficiente; usa un id estable y único, no `index` si la lista se reordena."
+  },
+  {
+    "id": "vue-127",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes recorrer el ciclo de vida completo (Options y Composition) y qué corre en SSR?",
+    "options": [
+      "La Options API se ordena mounted antes de created al montar.",
+      "onMounted corre antes que onBeforeMount en Composition API.",
+      "Options: beforeCreate → created → beforeMount → mounted → beforeUpdate → updated → beforeUnmount → unmounted. Composition: setup(), onBeforeMount, onMounted, onBeforeUpdate, onUpdated, onBeforeUnmount, onUnmounted. En SSR solo corren beforeCreate/created/setup().",
+      "En SSR corren mounted y updated con normalidad."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Options: `beforeCreate → created → beforeMount → mounted → beforeUpdate → updated → beforeUnmount → unmounted`. Composition: `setup()`, `onBeforeMount`, `onMounted`, `onBeforeUpdate`, `onUpdated`, `onBeforeUnmount`, `onUnmounted`. En SSR solo corren `beforeCreate`/`created`/`setup()`."
+  },
+  {
+    "id": "vue-128",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar props, events, slots, provide/inject y $attrs?",
+    "options": [
+      "Provide/Inject es reactivo por defecto sin necesidad de refs.",
+      "Props son unidireccionales (padre→hijo) con validación y boolean casting; no se mutan. Events no hacen bubble (solo a hijo directo). Slots se compilan en el scope del padre; los scoped slots hacen que el hijo devuelva datos. Provide/Inject evita prop drilling (no reactivo por defecto). $attrs son atributos no declarados que caen en la raíz.",
+      "Los events de Vue hacen bubble hacia arriba como los del DOM.",
+      "$attrs incluye también los props declarados en defineProps."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Props son unidireccionales (padre→hijo), con validación y boolean casting; no se mutan. Events no hacen bubble (solo a hijo directo). Slots se compilan en el scope del padre; los scoped slots permiten que el hijo devuelva datos. Provide/Inject evita prop drilling (no reactivo por defecto). `$attrs` son atributos no declarados en props/emits que caen en la raíz (o se controlan con `inheritAttrs: false`)."
+  },
+  {
+    "id": "vue-129",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar <script setup> y sus macros, y los composables?",
+    "options": [
+      "<script setup> compila sobre setup() y expone los bindings de nivel superior sin return. Macros: defineProps, defineEmits, defineExpose, defineModel, defineOptions. Composables: funciones use* con lógica stateful; devuelve refs crudos, una instancia por componente, acepta refs/getters con toValue(), limpia side effects, llama solo en setup() sincrónicamente.",
+      "<script setup> requiere un return explícito de todos los bindings.",
+      "defineProps y defineEmits deben importarse desde 'vue'.",
+      "Un composable puede llamarse en cualquier momento, incluso asíncrono."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`<script setup>` es un macro de compilación sobre `setup()`; expone los bindings de nivel superior al template sin `return`. Sus macros son `defineProps`, `defineEmits`, `defineExpose`, `defineModel`, `defineOptions`. Los composables son funciones `use*` que encapsulan lógica stateful; reglas: devuelve refs crudos, una instancia por componente, acepta refs/getters con `toValue()`, limpiar side effects, llamar solo en `setup()` sincrónicamente."
+  },
+  {
+    "id": "vue-130",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar defineAsyncComponent y el lazy loading de rutas?",
+    "options": [
+      "defineAsyncComponent carga el componente al inicio antes del render.",
+      "Las opciones de defineAsyncComponent son lazy, eager y memo.",
+      "Vue Router no tiene lazy loading propio; hay que usar defineAsyncComponent para rutas.",
+      "defineAsyncComponent(() => import(...)) permite code splitting cargando on demand, con opciones loadingComponent, delay, errorComponent, timeout. Vue Router tiene su propio lazy loading con component: () => import(...)."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`defineAsyncComponent(() => import(...))` permite code splitting cargando el componente on demand, con opciones `loadingComponent`, `delay`, `errorComponent`, `timeout`. Vue Router tiene su propio lazy loading para rutas con `component: () => import(...)`."
+  },
+  {
+    "id": "vue-131",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar Template refs y defineExpose?",
+    "options": [
+      "Con <script setup> el padre ve todos los internos del hijo sin defineExpose.",
+      "Un ref dentro de v-for contiene un único elemento, el último.",
+      "El atributo ref (o useTemplateRef) da acceso a un elemento DOM o instancia de componente tras el montaje (null hasta entonces). Un ref sobre componente obtiene la instancia; en <script setup> el padre solo accede a lo expuesto con defineExpose. Los refs dentro de v-for contienen un array.",
+      "El ref es accesible inmediatamente en setup(), antes del montaje."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "El atributo `ref` (o `useTemplateRef`) da acceso a un elemento DOM o instancia de componente tras montaje (null hasta entonces). Un ref sobre componente obtiene la instancia; en `<script setup>` el padre solo accede a lo expuesto con `defineExpose`. Los refs dentro de `v-for` contienen un array."
+  },
+  {
+    "id": "vue-132",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar los history modes, guards, nested routes, lazy loading y guard balance en Router?",
+    "options": [
+      "Los guards solo existen a nivel de ruta; no hay guards globales.",
+      "createWebHistory (URLs limpias + fallback de servidor), createWebHashHistory (#/, sin config), createMemoryHistory (SSR). Guards en tres niveles: global, per-route, in-component. Rutas anidadas con children y <router-view>. Lazy loading con import(). Guard balance: no redirijas a la misma ubicación o habrá loop infinito.",
+      "createWebHashHistory produce URLs limpias sin el #.",
+      "Redirigir a la misma ubicación en un guard es seguro y no causa bucles."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "`createWebHistory` (URLs limpias + fallback de servidor), `createWebHashHistory` (`#/`, sin config), `createMemoryHistory` (SSR). Guards en tres niveles: global, per-route y in-component. Rutas anidadas con `children` y `<router-view>`. Lazy loading con `import()`. Guard balance: no redirijas a la misma ubicación o habrá loop infinito."
+  },
+  {
+    "id": "vue-133",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar Pinia vs Vuex, storeToRefs y options vs setup store?",
+    "options": [
+      "Pinia es el state manager oficial; Vuex está en mantenimiento. Pinia sin mutations, estilo Composition, mejor TS. Solo state/getters pierden reactividad al destructurar → usa storeToRefs(store); las actions se destructuran normal. Stores en options (state/getters/actions) y setup (estilo Composition).",
+      "Vuex es el state manager oficial actual.",
+      "Destructuring un store conserva la reactividad de state y getters sin ayuda.",
+      "storeToRefs se usa para destructurar actions, no state/getters."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Pinia es el state manager oficial; Vuex está en mantenimiento. Pinia sin mutations, estilo Composition, mejor TS. Solo state/getters pierden reactividad al destructurar → usa `storeToRefs(store)`; las actions se destructuran normal. Stores en dos estilos: options (`state`/`getters`/`actions`) y setup (estilo Composition)."
+  },
+  {
+    "id": "vue-134",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar testing: mount vs shallowMount y testear la interfaz pública?",
+    "options": [
+      "shallowMount renderiza los hijos reales del componente.",
+      "Es mejor testear los detalles internos de implementación que la interfaz pública.",
+      "Los eventos async de test-utils son síncronos y no necesitan await.",
+      "mount renderiza hijos (blackbox/integración); shallowMount stubea hijos (whitebox/unit). Prueba la interfaz pública (props, events, slots, DOM), no los detalles de implementación. Usa selectores estables data-testid y await para eventos async."
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`mount` renderiza hijos (blackbox/integración); `shallowMount` stubea hijos (whitebox/unit). Prueba la interfaz pública (props, events, slots, DOM), no los detalles de implementación. Usa selectores estables `data-testid` y `await` para eventos async."
+  },
+  {
+    "id": "vue-135",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar SSR vs SSG vs SPA, hidratación y contaminación de estado?",
+    "options": [
+      "La hidratación desmonta el DOM y remonta todos los nodos nuevos.",
+      "En SSR se reutiliza una única instancia de store entre todos los requests.",
+      "SSR renderiza HTML en el servidor por request y lo hidrata en el cliente; SSG renderiza una vez en build time (solo datos estáticos); SPA renderiza todo en el cliente. La hidratación adjunta listeners al DOM pre-renderizado sin re-montar. En SSR crea una nueva instancia de router/stores por request para evitar contaminación de estado.",
+      "SSG es ideal para datos por-usuario y por-request."
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "SSR renderiza HTML en el servidor por request y lo hidrata en el cliente; SSG renderiza una vez en build time (solo datos estáticos); SPA renderiza todo en el cliente. La hidratación adjunta listeners al DOM pre-renderizado sin re-montar. En SSR hay riesgo de contaminación de estado entre requests: crea una nueva instancia de router/stores por request."
+  },
+  {
+    "id": "vue-136",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar tree-shaking, v-once/v-memo, virtualización, keep-alive y shallowRef?",
+    "options": [
+      "shallowRef hace reactiva toda la estructura anidada.",
+      "Tree-shaking descarta código no usado (las APIs son tree-shakable; templates pre-compilados evitan el compilador runtime). v-once renderiza una vez; v-memo omite updates condicionales. Virtualiza listas grandes. keep-alive cachea instancias inactivas. shallowRef reduce overhead en estructuras grandes (solo raíz reactiva).",
+      "v-once vuelve a renderizar el subtree en cada update del componente.",
+      "keep-alive destruye el componente al alternarlo para ahorrar memoria."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Tree-shaking descarta código no usado (las APIs de Vue son tree-shakable; templates pre-compilados evitan el compilador runtime). `v-once` renderiza una vez; `v-memo` omite conditional updates de subtrees. Virtualiza listas grandes. `keep-alive` cachea instancias inactivas. `shallowRef` reduce el overhead de reactividad en estructuras grandes (solo raíz reactiva)."
+  },
+  {
+    "id": "vue-137",
+    "topic": "Checklist rápido",
+    "question": "¿Puedes explicar Vite: ESM nativo en dev y Rollup en prod?",
+    "options": [
+      "En dev, Vite sirve módulos ES nativos sin bundling (startup casi instantáneo y HMR rápido). En producción usa Rollup para tree-shaking, output splitting y code-splitting vía import(). Dev es ESM sin bundle (cada módulo es un request); producción es un bundle optimizado.",
+      "En dev, Vite bundlea todo el source antes de servirlo.",
+      "En producción Vite sirve ESM sin bundle como en dev.",
+      "Vite usa webpack como bundler de producción."
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "En dev, Vite sirve módulos ES nativos sin bundling (startup casi instantáneo y HMR rápido). En producción usa Rollup para tree-shaking, output splitting y code-splitting vía `import()`. Dev es ESM sin bundle (cada módulo es un request); producción es un bundle optimizado."
+  }
+]

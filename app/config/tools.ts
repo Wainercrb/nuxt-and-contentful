@@ -9,13 +9,12 @@ export const tools: ToolConfig[] = [
     path: '/tools/tree-folder',
     tags: ['carpetas', 'estructura', 'árbol'],
   },
-  // Agrega más tools aquí
-  // {
-  //   id: 'json-formatter',
-  //   name: 'Formateador JSON',
-  //   description: 'Formatea y valida JSON con syntax highlighting.',
-  //   icon: '{ }',
-  //   path: '/tools/json-formatter',
-  //   tags: ['json', 'formatter'],
-  // },
+  {
+    id: 'education-quiz',
+    name: 'Quiz de Educación',
+    description: 'Practica activa de conceptos de Contentful, Nuxt y Vue con preguntas y respuestas formateadas.',
+    icon: '📚',
+    path: '/tools/education',
+    tags: ['quiz', 'contentful', 'nuxt', 'vue', 'educación'],
+  },
 ]

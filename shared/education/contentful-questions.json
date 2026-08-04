@@ -1,0 +1,1393 @@
+[
+    {
+        "id":  "contentful-1",
+        "topic":  "¿Qué es Contentful?",
+        "question":  "¿Cómo se define Contentful en cuanto a CMS?",
+        "options":  [
+                        "Un CMS headless que entrega contenido estructurado por APIs",
+                        "Un CMS tradicional acoplado con motor de templates integrado",
+                        "Una base de datos SQL con panel editorial incluido",
+                        "Un framework de frontend que genera páginas estáticas"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Contentful es un **CMS headless**: el repositorio de contenido está **desacoplado de cualquier capa de presentación**. No hay frontend ni motor de templates integrado. El contenido se almacena y entrega como **datos estructurados a través de APIs** (JSON, no HTML), y cualquier cliente puede consumirlo: web (React/Next.js), móvil, IoT, digital signage. Es **API-first**: cada modelo de contenido, entrada y asset es accesible por una familia de APIs REST y GraphQL."
+    },
+    {
+        "id":  "contentful-2",
+        "topic":  "¿Qué es Contentful?",
+        "question":  "¿Qué beneficio aporta un CMS headless frente a uno tradicional acoplado como WordPress?",
+        "options":  [
+                        "Genera el HTML final automáticamente en el servidor",
+                        "Entrega multicanal usando una sola fuente de verdad del contenido",
+                        "No requiere desarrolladores para integrar el contenido",
+                        "Elimina por completo la necesidad de APIs"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Los beneficios frente a un CMS acoplado son: **arquitectura desacoplada** (modelo de contenido y presentación independientes; los equipos trabajan en paralelo), **entrega multicanal** (el mismo contenido alimenta web, móvil y apps desde una sola fuente de verdad), **API-driven / developer-friendly** (REST + GraphQL, SDKs propios y CLI), **contenido estructurado y tipado** (campos con tipos y validaciones definidos, no bloques HTML libres), **versionado y workflow** (modelo draft/publish, versionado de entradas, snapshots, releases), **CDN global** (caché y lecturas rápidas), **localización de primera clase** (valores por-campo y por-idioma) y **preview vs delivery separados** (publicas una vez y previsualizas drafts por separado)."
+    },
+    {
+        "id":  "contentful-3",
+        "topic":  "¿Qué es Contentful?",
+        "question":  "¿Cuál es el gotcha clave que hay que recordar al usar un CMS headless?",
+        "options":  [
+                        "El HTML ya viene generado por el CMS",
+                        "Solo puedes mostrar contenido en la web",
+                        "Debes construir y renderizar el frontend tú mismo",
+                        "Los templates son obligatorios para publicar"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "⚠️ En un headless CMS **tú construyes el frontend**: debes renderizar el rich text y gestionar la complejidad multicanal. Tú controlas el HTML. Es un tema que se pregunta mucho porque confunde a quienes vienen de CMS acoplados."
+    },
+    {
+        "id":  "contentful-4",
+        "topic":  "¿Qué es Contentful?",
+        "question":  "Dentro del glosario de Contentful, ¿qué es un \u0027Content type\u0027?",
+        "options":  [
+                        "Una instancia concreta de contenido publicada",
+                        "Un archivo binario como imagen o vídeo",
+                        "El puntero estático al entorno principal",
+                        "El esquema que define los campos y validaciones de una entrada"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Los términos clave son: **Space** (Espacio) — contenedor del proyecto (contenido + medios + modelo); **Environment** (Entorno) — versión aislada de los datos/modelo del espacio; **Environment alias** (Alias de entorno) — puntero estático re-apuntable (el `master` por defecto); **Content type** (Tipo de contenido) — el esquema (campos + validaciones); **Entry** (Entrada) — una instancia de contenido de un content type; **Asset** (Recurso/Medio) — un archivo binario (imagen, vídeo, documento); **Field** (Campo) — valor tipado dentro de un content type; **Locale** (Idioma) — par región-idioma para localización por campo; **Link/Reference** (Enlace/Referencia) — relación a una entrada o asset; **Rich text** — campo de contenido enriquecido (JSON/AST)."
+    },
+    {
+        "id":  "contentful-5",
+        "topic":  "Modelo de dominio y modelo de datos",
+        "question":  "¿Cuál es la jerarquía correcta del modelo de dominio en Contentful?",
+        "options":  [
+                        "user → organización → space → environment",
+                        "space → user → organization → environment",
+                        "organization → user → environment → space",
+                        "environment → space → organization → user"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "La jerarquía es **user → organización → espacio → entorno**. **User** es la cuenta con roles, que puede pertenecer a organizaciones. **Organization** es la cuenta de empresa (entidad de facturación) que contiene uno o más **spaces**. **Space** es el contenedor del proyecto con todo el contenido, medios y el modelo de contenido; de él cuelgan entornos, aliases, usuarios, roles, API keys, webhooks y tags. **Environment** es una **versión** de los datos y del modelo del espacio, aislada para que los cambios no afecten a otros entornos. Un espacio tiene un entorno **master**. ⚠️ Ojo: algunos docs describen los entornos como los contenedores reales de contenido; el space es el paraguas propietario."
+    },
+    {
+        "id":  "contentful-6",
+        "topic":  "Modelo de dominio y modelo de datos",
+        "question":  "¿Cuál de estos es un bloque de construcción del modelo de contenidos de Contentful?",
+        "options":  [
+                        "Templates: plantillas de presentación reutilizables",
+                        "Assets: archivos binarios con los campos name, description y file",
+                        "Widgets: componentes de UI empaquetados",
+                        "Plugins: extensiones del CMS instalables"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Los bloques de construcción son: **Content types** (el esquema, conjunto de campos), **Entries** (ítems individuales de contenido estructurado conforme a un content type), **Assets** (archivos binarios que tienen tres campos fijos: `name`, `description` y el archivo adjunto `file`), **Fields** (valores tipados dentro de un content type) y **Locales** (pares región-idioma)."
+    },
+    {
+        "id":  "contentful-7",
+        "topic":  "Modelo de dominio y modelo de datos",
+        "question":  "En el content type de ejemplo de un \u0027restaurant\u0027, ¿qué tipo de campo usa \u0027mainPhoto\u0027?",
+        "options":  [
+                        "Symbol que guarda la URL de la imagen",
+                        "Text que incrusta el HTML de la imagen",
+                        "Link con linkType Asset",
+                        "Array de objetos con coordenadas"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Un content type es un JSON con `sys` (tipo e id), `name`, `displayField` y un arreglo `fields`. Cada campo tiene `id`, `name`, `type` y opciones como `required`, `linkType`, etc. Aquí un ejemplo de un `restaurant` con un campo `menu` (link a Entry) y `mainPhoto` (link a Asset).",
+        "code":  "{\n  \"sys\": { \"type\": \"ContentType\", \"id\": \"restaurant\" },\n  \"name\": \"Restaurant\",\n  \"displayField\": \"name\",\n  \"fields\": [\n    { \"id\": \"name\", \"name\": \"Name\", \"type\": \"Symbol\", \"required\": true },\n    { \"id\": \"menu\", \"name\": \"Menu\", \"type\": \"Link\", \"linkType\": \"Entry\" },\n    { \"id\": \"mainPhoto\", \"name\": \"Main photo\", \"type\": \"Link\", \"linkType\": \"Asset\" }\n  ]\n}"
+    },
+    {
+        "id":  "contentful-8",
+        "topic":  "Modelo de dominio y modelo de datos",
+        "question":  "¿Qué tipo de campo de Contentful se corresponde con el tipo API \u0027Symbol\u0027?",
+        "options":  [
+                        "Texto largo con soporte full-text",
+                        "Rich text devuelto como AST de JSON",
+                        "Un número entero de 32 bits",
+                        "Texto corto, JSON String de hasta 256 caracteres"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Los tipos son: **Texto corto** → API `Symbol` → JSON String (≤ 256 chars); **Texto largo** → `Text` → String (≤ 50.000 chars, soporta full-text); **Rich text** → `RichText` → Object (≤ 200.000 chars / 1MB); **Entero** → `Integer` → Number (±2⁵³; ⚠️ GraphQL lo limita a 32-bit); **Decimal** → `Number` → Number (±2⁵³); **Fecha \u0026 hora** → `Date` → String (ISO 8601); **Ubicación** → `Location` → Object (`{\"lat\": .., \"lon\": ..}`); **Booleano** → `Boolean` → Boolean; **Medio** → `Link` → Object (enlace a un Asset); **Referencia** → `Link` → Object (enlace a una Entry); **Array** → `Array` → Array (lista de Symbols o Links)."
+    },
+    {
+        "id":  "contentful-9",
+        "topic":  "Modelo de dominio y modelo de datos",
+        "question":  "¿Qué restricción aplica a los campos \u0027Text\u0027 en Contentful?",
+        "options":  [
+                        "No soportan ordenamiento ni igualdad estricta, solo full-text search",
+                        "Solo pueden contener números enteros",
+                        "No admiten más de 10 caracteres de longitud",
+                        "Son los únicos campos que se pueden ordenar"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "⚠️ Los campos `Text` **no soportan ordenamiento ni igualdad estricta** (solo full-text search). ⚠️ Un content type permite hasta **50 campos**. Los **Array** con `items` pueden ser de Symbols (`{\"type\":\"Symbol\"}`) o de Links (`{\"type\":\"Link\",\"linkType\":\"Asset\"|\"Entry\"}`)."
+    },
+    {
+        "id":  "contentful-10",
+        "topic":  "Diseño de modelo de contenido",
+        "question":  "En el ejemplo canónico de un catálogo de productos, ¿qué hace el content type \u0027Product\u0027?",
+        "options":  [
+                        "Duplica el nombre de la categoría en un campo Symbol",
+                        "Referencia a los content types Category y Brand",
+                        "Incrusta el HTML completo de la marca",
+                        "Se genera automáticamente sin definir campos"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Content modeling = definir content types y sus relaciones. El ejemplo canónico es un **catálogo de productos**: `Category` (qué tipo), `Brand` (quién lo hizo) y `Product` (que **referencia** category y brand)."
+    },
+    {
+        "id":  "contentful-11",
+        "topic":  "Diseño de modelo de contenido",
+        "question":  "¿Cuál es un principio de un buen content modeling?",
+        "options":  [
+                        "Guardar el mismo dato en varios campos para redundancia",
+                        "Evitar validaciones para que los editores tengan libertad",
+                        "Usar links para expresar relaciones en vez de duplicar datos",
+                        "Anidar campos arbitrariamente sin límite"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Los principios son: modela la **estructura** primero (los content types son plantillas que definen lo que llenan los editores); usa **links** para expresar relaciones, no datos duplicados (DRY); añade **validaciones** por campo: campos link validados por **content type** (ej. `fields.menuItems` solo permite entries `Menu Item`), links de asset validados por **tipo de archivo** (ej. solo imágenes), symbols por regex, arrays por tamaño, etc.; y `displayField` controla qué campo se muestra como título."
+    },
+    {
+        "id":  "contentful-12",
+        "topic":  "Diseño de modelo de contenido",
+        "question":  "¿Qué caracteriza a un buen content modeling en una entrevista?",
+        "options":  [
+                        "Evitar los content types y usar solo campos libres",
+                        "Copiar los datos en cada entrada que los necesita",
+                        "No preocuparse por la reusabilidad del modelo",
+                        "Validar los links para que los editores no creen relaciones rotas"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Un buen modeling mantiene el contenido **DRY y editorial-friendly**; valida los links para que los editores **no creen relaciones rotas**; y piensa **schema-first** (reusabilidad, profundidad de anidamiento, validación)."
+    },
+    {
+        "id":  "contentful-13",
+        "topic":  "Referencias / links y Rich Text",
+        "question":  "¿Qué valor tiene siempre `sys.type` en un objeto link de Contentful?",
+        "options":  [
+                        "El string fijo \"Link\"",
+                        "El id del content type de destino",
+                        "El tipo MIME del archivo enlazado",
+                        "El string \"Entry\" o \"Asset\" según corresponda"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Un link es un objeto con `sys` donde `sys.type` siempre es `\"Link\"`, `sys.linkType` es `Entry` o `Asset`, y `sys.id` es el id. Se pueden modelar links circulares/recursivos y usar varios campos link por content type. Ejemplo:",
+        "code":  "{\n  \"sys\": { \"type\": \"Link\", \"linkType\": \"Entry\", \"id\": \"il-doges-nice-menu\" }\n}"
+    },
+    {
+        "id":  "contentful-14",
+        "topic":  "Referencias / links y Rich Text",
+        "question":  "¿Cuál es la profundidad máxima del parámetro `include` en la Delivery API?",
+        "options":  [
+                        "1",
+                        "10",
+                        "100",
+                        "5"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Una query puede traer una **cadena completa de contenido relacionado** en una sola petición. La profundidad por defecto es `include=1` y el máximo es **`include=10`**. Los recursos enlazados que no están ya en `items` van al objeto **`includes`**, dividido en `includes.Entry` y `includes.Asset`."
+    },
+    {
+        "id":  "contentful-15",
+        "topic":  "Referencias / links y Rich Text",
+        "question":  "¿Cuál de las siguientes APIs resuelve los links automáticamente?",
+        "options":  [
+                        "Solo la Management API",
+                        "Ninguna, siempre hay que resolverlos manualmente",
+                        "Solo la Delivery (published) y la Preview (draft)",
+                        "La Management API y la Sync API"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "**Solo la Delivery (published) y la Preview (draft) resuelven links automáticamente** por el caching del CDN. La Management API **no** los resuelve. ⚠️ En Delivery se resuelven links contra contenido **publicado**; en Preview contra **draft**. Si un enlace no está publicado no aparece en `includes` y se devuelve un `unresolvableLink` en el array `errors`."
+    },
+    {
+        "id":  "contentful-16",
+        "topic":  "Referencias / links y Rich Text",
+        "question":  "¿Cómo se traen los ítems que enlazan *a* una entrada destino?",
+        "options":  [
+                        "Usando únicamente el parámetro include=10",
+                        "Solicitando todas las entries y filtrando en cliente",
+                        "Con el operador order sobre el campo destino",
+                        "Filtrando por content_type y el id del campo link destino"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Para traer items que enlazan a una entrada destino, filtra por `content_type`, un campo link y el id destino: `...?content_type=\u003cct\u003e\u0026fields.restaurantField.sys.id=\u003cid\u003e`."
+    },
+    {
+        "id":  "contentful-17",
+        "topic":  "Referencias / links y Rich Text",
+        "question":  "¿Cómo devuelve Contentful el rich text?",
+        "options":  [
+                        "Como JSON puro en forma de un árbol AST",
+                        "Como HTML listo para renderizar",
+                        "Como una cadena Markdown",
+                        "Como un array de strings con estilos CSS"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Contentful devuelve el rich text como **JSON puro (un AST)**, no HTML. Hay un nodo raíz `nodeType: \"document\"`; los demás nodos son `Block`, `Inline` o `Text` con `nodeType`, `data` y `content`/`value`/`marks`. Los nodos de texto llevan `marks` (bold, italic, underline, code). Ejemplo:",
+        "code":  "{\n  \"nodeType\": \"document\",\n  \"content\": [\n    { \"nodeType\": \"paragraph\", \"content\": [\n      { \"nodeType\": \"text\", \"value\": \"Texto \", \"marks\": [] },\n      { \"nodeType\": \"text\", \"value\": \"importante\", \"marks\": [\"bold\"] }\n    ]}\n  ]\n}"
+    },
+    {
+        "id":  "contentful-18",
+        "topic":  "Referencias / links y Rich Text",
+        "question":  "En el rich text, ¿cómo se devuelven las referencias embebidas como `embedded-entry-block`?",
+        "options":  [
+                        "Con todos los datos del entry incluidos inline",
+                        "Como links sin datos, solo con el id; los datos resueltos van en includes",
+                        "Como HTML renderizado del asset",
+                        "Como un símbolo de texto plano con la URL"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Las entries/assets se pueden **enlazar** (`entry-hyperlink`) o **embeber** (`embedded-entry-inline`, `embedded-entry-block`, `embedded-asset-block`). ⚠️ En RTF las referencias embebidas se devuelven como links **sin datos** (solo el id); los datos resueltos viven en `includes`."
+    },
+    {
+        "id":  "contentful-19",
+        "topic":  "Referencias / links y Rich Text",
+        "question":  "¿Qué restricción tiene el esquema del rich text de Contentful?",
+        "options":  [
+                        "Se pueden añadir node types personalizados libremente",
+                        "Los marks custom son obligatorios para renderizar",
+                        "No se permiten node types ni marks custom, el esquema es restringido",
+                        "El esquema permite solo nodos de imagen"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Usa los renderers oficiales (`@contentful/rich-text-react-renderer` + `@contentful/rich-text-types`). ⚠️ **No se permiten node types/marks custom** (esquema restringido). Es un gran tema de entrevista: *\"Rich text es data, no HTML — tú controlas el render.\"*"
+    },
+    {
+        "id":  "contentful-20",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Qué estado del ciclo de vida de una entry sirve la Delivery API?",
+        "options":  [
+                        "Solo los drafts",
+                        "Publicadas y drafts a la vez",
+                        "Las entradas recién creadas sin guardar",
+                        "Solo las entradas publicadas"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Una entry es una instancia de un content type (una fila de datos estructurados). Su ciclo de vida es **draft / published / unpublished**. La Delivery sirve solo **published**; la Preview sirve **drafts**. El **versionado** se hace vía `sys.version`, que incrementa en cada guardado; hay snapshots (solo en `master`)."
+    },
+    {
+        "id":  "contentful-21",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Cómo se estructuran los campos de una entry cuando hay múltiples locales?",
+        "options":  [
+                        "Agrupados por locale, ej. fields.title[\u0027en-US\u0027]",
+                        "Con un único valor por campo sin diferenciar idiomas",
+                        "Como un array plano de pares clave-valor",
+                        "Incrustados en el sys del entry"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Los campos se agrupan por locale. Ejemplo:",
+        "code":  "{ \"sys\": { \"type\": \"Entry\", \"id\": \"il-doges\" },\n  \"fields\": { \"title\": { \"en-US\": \"Hello, World!\" } } }"
+    },
+    {
+        "id":  "contentful-22",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Qué campos fijos tienen los assets de Contentful?",
+        "options":  [
+                        "title, alt y url",
+                        "name, description y file",
+                        "label, caption y content",
+                        "id, width y height"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Los assets son archivos binarios con tres campos fijos: `name`, `description` y `file`. El campo `file` incluye `url`, `fileName`, `contentType` y `details` (tamaño; y para imágenes width/height)."
+    },
+    {
+        "id":  "contentful-23",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Cuál es el proceso para crear un asset por la Management API?",
+        "options":  [
+                        "Publish directamente en un solo paso",
+                        "Upload, luego Link, luego Publish",
+                        "Create, luego Process, luego Publish",
+                        "Create y Publish en un único request atómico"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Crear un asset por Management API es un proceso de **tres pasos** (gotcha clásico): 1) **Create** el asset, 2) **Process** (Contentful descarga el archivo de la URL y lo procesa), 3) **Publish**."
+    },
+    {
+        "id":  "contentful-24",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Cuál es el tamaño máximo de upload para que una imagen conserve sus funciones de manipulación?",
+        "options":  [
+                        "1GB; no hay límite de manipulación",
+                        "10MB; por encima se rechazan",
+                        "10GB; todas las imágenes se pueden manipular",
+                        "100MB; por encima se tratan como assets planos"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "La **Images API** es una API aparte para manipular imágenes por URL (resize/crop/round). El máximo upload es **100MB**; ⚠️ las imágenes por encima se tratan como assets planos y pierden las funciones de manipulación. Una URL de asset típica es: `https://images.ctfassets.net/oc3u7dt7mty5/23qqdlTciMGm6IYy224euu/8551.../spaceburger.jpg?w=200`."
+    },
+    {
+        "id":  "contentful-25",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿A qué nivel se hace la localización en Contentful?",
+        "options":  [
+                        "Por campo, cada campo puede existir en distintos idiomas",
+                        "Solo a nivel de entry completa",
+                        "A nivel de content type completo",
+                        "A nivel de space, todos los campos en un solo idioma"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Un locale es un par **región-idioma**. La localización es **por campo** — distintos campos pueden existir en distintos idiomas. Solo los locales habilitados en el entorno se pueden usar. La Delivery devuelve solo el valor del locale pedido/default por campo; ⚠️ la **Sync API** devuelve **todos** los locales. La localización es una preocupación de primera clase, a nivel de campo."
+    },
+    {
+        "id":  "contentful-26",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Qué permite hacer el alias \u0027master\u0027 re-apuntable?",
+        "options":  [
+                        "Eliminar el entorno al que apunta definitivamente",
+                        "Releases de cero downtime y rollbacks instantáneos",
+                        "Cambiar el idioma por defecto del space",
+                        "Renombrar el entorno master de forma permanente"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "El espacio empieza con un **master**; se añaden **sandbox** clonando master (u otro sandbox). Los entornos aíslan **modelo + contenido**; trabajar en un sandbox no afecta a otros. El **alias \"master\"** es un puntero estático que se puede **re-apuntar** a otro entorno → **releases de cero downtime y rollbacks instantáneos**."
+    },
+    {
+        "id":  "contentful-27",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Qué limitación tiene el entorno master en Contentful?",
+        "options":  [
+                        "No permite versionado ni snapshots",
+                        "Está fuera de los SLAs y la caché CDN",
+                        "No se puede borrar ni renombrar",
+                        "Requiere un tier Premium para existir"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Los aliases custom (dev/staging) requieren tier Premium; **solo el alias master está cubierto por SLAs y caché CDN**. Se puede usar el alias en lugar del id de entorno: `/spaces/\u003cid\u003e/environments/master/entries` == `/spaces/\u003cid\u003e/entries`. Limitaciones: **master no se puede borrar ni renombrar**; el versionado/snapshots solo existe en master; una API key no habilitada para un entorno devuelve **404** contra él."
+    },
+    {
+        "id":  "contentful-28",
+        "topic":  "Entries, Assets, Locales, Entornos",
+        "question":  "¿Cuál es la mejor práctica para repartir editores y developers entre entornos?",
+        "options":  [
+                        "Editores en sandboxes; developers en master",
+                        "Todos trabajan en un único entorno master",
+                        "Developers no usan entornos, solo producción",
+                        "Editores en master; developers en sandboxes"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Mejor práctica: editores en **master**; developers en sandboxes; entornos/aliases para dev, staging/QA y CI."
+    },
+    {
+        "id":  "contentful-29",
+        "topic":  "Las APIs (lo esencial que hay que dominar)",
+        "question":  "¿Cuál de estas es una de las cinco APIs de Contentful?",
+        "options":  [
+                        "Content Delivery API, que lee contenido publicado por CDN",
+                        "Rendering API, que genera HTML de las páginas",
+                        "Analytics API, que mide el tráfico del space",
+                        "Auth API, que gestiona usuarios de terceros"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Las cinco APIs son: 1) **Content Delivery API (CDA)** — lectura de contenido **publicado**, servida por CDN y cacheada; la vía rápida de lectura en producción (`cdn.contentful.com`). 2) **Content Preview API (CPA)** — lectura de contenido **draft/no publicado** para previsualizar; mismo shape que CDA (`preview.contentful.com`). 3) **Content Management API (CMA)** — **crear/actualizar/borrar** contenido, assets y configuración (`api.contentful.com`); es la API de \"mantenimiento\". 4) **GraphQL Content API** — consulta publicado y no publicado con un esquema generado de tu modelo. 5) **Images API** — sirve y manipula imágenes sin auth."
+    },
+    {
+        "id":  "contentful-30",
+        "topic":  "Las APIs (lo esencial que hay que dominar)",
+        "question":  "¿Cuál es el host base de la Content Delivery API (global)?",
+        "options":  [
+                        "https://api.contentful.com",
+                        "https://cdn.contentful.com",
+                        "https://preview.contentful.com",
+                        "https://graphql.contentful.com"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Hosts por API (global / EU): **CDA** `https://cdn.contentful.com` / `https://cdn.eu.contentful.com`; **CPA** `https://preview.contentful.com` / `https://preview.eu.contentful.com`; **CMA** `https://api.contentful.com` / `https://api.eu.contentful.com`; **Images** `https://images.ctfassets.net` / `https://images.eu.ctfassets.net`; **GraphQL** `https://graphql.contentful.com` / `https://graphql.eu.contentful.com`."
+    },
+    {
+        "id":  "contentful-31",
+        "topic":  "Las APIs (lo esencial que hay que dominar)",
+        "question":  "¿Cómo se envía la autenticación bearer OAuth en Contentful?",
+        "options":  [
+                        "Cabecera X-API-Key con el space id",
+                        "Cookie de sesión firmada por el servidor",
+                        "Cabecera Authorization: Bearer \u003ctoken\u003e o query param access_token",
+                        "Body JSON con campo password y username"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Es un token bearer OAuth: se manda la cabecera `Authorization: Bearer \u003ctoken\u003e` (recomendado) o el query param `access_token=\u003ctoken\u003e`."
+    },
+    {
+        "id":  "contentful-32",
+        "topic":  "Las APIs (lo esencial que hay que dominar)",
+        "question":  "¿Qué acceso otorga un token de la CMA?",
+        "options":  [
+                        "Solo lectura de contenido publicado",
+                        "Acceso únicamente a un entorno master",
+                        "Lectura sin derecho a modificar configuración",
+                        "Los mismos derechos que el dueño de la cuenta"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "**CDA \u0026 CPA**: usan API keys que dan **acceso read-only a uno o más entornos**; un token scoped a `master` **no puede leer** otros entornos. **CMA**: usa personal access token (tu cuenta) u OAuth (integraciones públicas); ⚠️ **un token CMA tiene los mismos derechos que el dueño de la cuenta**."
+    },
+    {
+        "id":  "contentful-33",
+        "topic":  "Las APIs (lo esencial que hay que dominar)",
+        "question":  "¿Qué HTTP status devuelve Contentful cuando un token es válido pero no tiene acceso al recurso?",
+        "options":  [
+                        "404 NotFound",
+                        "401 AccessTokenInvalid",
+                        "403 Forbidden",
+                        "500 Internal Server Error"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "⚠️ Token inválido → 401 `AccessTokenInvalid`; token válido que no accede al recurso → **404 `NotFound`** (no 403) — es un **ocultamiento deliberado de información** para no revelar la existencia de recursos."
+    },
+    {
+        "id":  "contentful-34",
+        "topic":  "Las APIs (lo esencial que hay que dominar)",
+        "question":  "¿Por qué los tokens de producción (CDA) no funcionan en la Preview API?",
+        "options":  [
+                        "Porque Preview usa autenticación por cookie en vez de bearer",
+                        "Cada delivery API key tiene un token Preview aparte para no filtrar contenido no publicado",
+                        "Porque ambos usan el mismo token pero con hosts distintos",
+                        "Porque la Preview API no requiere autenticación"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "⚠️ **Los tokens de producción (CDA) NO funcionan en Preview API.** Cada delivery API key tiene un token Preview aparte — esto evita filtrar contenido no publicado."
+    },
+    {
+        "id":  "contentful-35",
+        "topic":  "Las APIs (lo esencial que hay que dominar)",
+        "question":  "¿Qué path usa la llamada curl básica a la CDA para obtener entries?",
+        "options":  [
+                        "/api/{id}/entries",
+                        "/cdn/{id}/content",
+                        "/spaces/{id}/environments/master/entries",
+                        "/environments/master"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Una llamada curl a CDA para obtener entries del entorno `master` usando el bearer token:",
+        "code":  "curl -H \u0027Authorization: Bearer b4c0n73n7fu1\u0027 \\\n  https://cdn.contentful.com/spaces/cfexampleapi/environments/master/entries"
+    },
+    {
+        "id":  "contentful-36",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Cuál de los siguientes es un endpoint REST de la Content Delivery API?",
+        "options":  [
+                        "POST .../entries",
+                        "DELETE .../assets/{asset_id}",
+                        "PUT .../content_types",
+                        "GET .../entries/{entry_id}"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Los endpoints son:",
+        "code":  "GET https://cdn.contentful.com/spaces/{space_id}/environments/{env}/entries\nGET .../entries/{entry_id}\nGET .../assets\nGET .../assets/{asset_id}\nGET .../content_types\nGET .../content_types/{ct_id}"
+    },
+    {
+        "id":  "contentful-37",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué campos incluye el wrapper de colección de una respuesta de la Delivery API?",
+        "options":  [
+                        "sys, skip, limit, total, items, includes y errors",
+                        "id, status, total, data y message",
+                        "code, count, resources y next",
+                        "version, locale, nodes y links"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "El wrapper de colección incluye `sys`, `skip`, `limit`, `total`, `items`, `includes` y `errors`:",
+        "code":  "{\n  \"sys\": { \"type\": \"Array\" },\n  \"skip\": 0, \"limit\": 100, \"total\": 1256,\n  \"items\": [ /* recursos */ ],\n  \"includes\": { \"Entry\": [], \"Asset\": [] },\n  \"errors\": []\n}"
+    },
+    {
+        "id":  "contentful-38",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Cuándo es obligatorio el parámetro `content_type` en la Delivery API?",
+        "options":  [
+                        "Solo cuando usas la Images API",
+                        "Cuando filtras, ordenas o seleccionas sobre fields.*",
+                        "Nunca, es completamente opcional",
+                        "Únicamente en consultas con locale=*"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "El formato es `field[operator]=value` (el shorthand `[eq]` es solo `field=value`). El parámetro **`content_type`** filtra por content type y es **obligatorio** cuando filtras, ordenas o selecteas sobre `fields.*`. Solo admite un valor a la vez."
+    },
+    {
+        "id":  "contentful-39",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué significa el operador `match` en la búsqueda de Contentful?",
+        "options":  [
+                        "Igualdad exacta entre campo y valor",
+                        "El campo no es igual al valor dado",
+                        "Coincidencia de prefijo: el campo empieza con el valor",
+                        "El campo está definido y no es nulo"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Los operadores son: **`eq`** igualdad (`name[eq]=fred`); **`ne`** no igual (`name[ne]=fred`); **`match`** **empieza con** (prefijo) (`name[match]=fre`); **`in`** en lista (`sys.user.sys.id[in]=abc123,zyx987`); **`nin`** no en lista (`sys.user.sys.id[nin]=abc123,zyx987`); **`exists`** campo definido (`sys.updatedAt[exists]=true`); **`lt`/`lte`/`gt`/`gte`** comparación (`sys.updatedAt[gte]=2013-01-01T00:00:00Z`); **`all`** array contiene todos (`fields.likes[all]=flowers,accessories`); **`near`** proximidad geo (`fields.center[near]=38,-122`); **`within`** caja/círculo geo (`fields.center[within]=40,-124,36,-121`)."
+    },
+    {
+        "id":  "contentful-40",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué operador NO está soportado en los text fields de Contentful?",
+        "options":  [
+                        "match",
+                        "in y nin",
+                        "exists",
+                        "eq y ne"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "⚠️ `eq`/`ne` **no están soportados en text fields**; usa `match`. ⚠️ `exists` es sensible a mayúsculas: `true`/`false` (no `True`). ⚠️ `match`/`in` de text fields tienen un máx de **256 chars**."
+    },
+    {
+        "id":  "contentful-41",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué restricción tiene el parámetro `select` (proyección)?",
+        "options":  [
+                        "Solo funciona sobre colecciones de Entries y Assets",
+                        "Permite anidar profundidades de hasta 10 niveles",
+                        "No requiere especificar content_type con Entries",
+                        "Solo devuelve los campos sys de la entrada"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "`select` (proyección) **solo** funciona sobre colecciones de Entries y Assets; con Entries **debes** dar `content_type`; la máx profundidad de anidamiento es **2**; máx **100** propiedades; se combina con `locale` para un locale concreto."
+    },
+    {
+        "id":  "contentful-42",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Cuál de estos tipos de campo SÍ es ordenable con el parámetro `order`?",
+        "options":  [
+                        "Text",
+                        "Symbol",
+                        "Link",
+                        "Array"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "`order` se usa como `order=sys.createdAt`, con reversa precediendo con `-` y multi-criterio `order=sys.createdAt,sys.id`. **Debes** dar `content_type` al ordenar por `fields.*`. Tipos ordenables: Symbol, Integer, Number, Date, Boolean. ⚠️ **NO** son ordenables: Text, Link, Array, Object. Default: `-sys.updatedAt`, luego `sys.id`."
+    },
+    {
+        "id":  "contentful-43",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué ocurre si superas el límite máximo de 1000 en el parámetro `limit`?",
+        "options":  [
+                        "Ignora el valor y usa el default de 100",
+                        "Trunca silenciosamente los resultados a 1000",
+                        "Devuelve un BadRequestError",
+                        "Divide los resultados en varias páginas automáticamente"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "El default de `limit` es **100**; el máximo es **1000**; ⚠️ más de 1000 devuelve `BadRequestError`. La paginación es por offset (`skip`/`limit`)."
+    },
+    {
+        "id":  "contentful-44",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué hace el parámetro `query` de full-text global?",
+        "options":  [
+                        "Busca solo en un campo concreto con prefijo",
+                        "Filtra por igualdad exacta en un solo campo",
+                        "Ordena los resultados por relevancia de texto",
+                        "Busca en todos los campos text/rich-text y symbol en todos los locales"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "**`query`** (full-text global) busca en **todos** los campos text/rich-text y symbol en **todos** los locales. Los términos son left-anchored; todos deben coincidir, en cualquier orden. La búsqueda de frase se hace con comillas `\"my cat is blue\"`. **`[match]`** es full-text scoped a un campo concreto."
+    },
+    {
+        "id":  "contentful-45",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué parámetro se usa para buscar ítems que enlazan a un asset concreto?",
+        "options":  [
+                        "links_to_asset=\u003cid\u003e",
+                        "links_to_entry=\u003cid\u003e",
+                        "content_type=asset",
+                        "fields.asset.sys.id[in]=\u003cid\u003e"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Se usa `links_to_entry=\u003cid\u003e` / `links_to_asset=\u003cid\u003e`. Para búsqueda en referencias anidadas: `fields.brand.fields.companyName[match]=Lemnos`. ⚠️ Restricciones: **solo campos link de una entrada** (no multi-entry ni asset refs) y **máx 2** búsquedas de referencia por query."
+    },
+    {
+        "id":  "contentful-46",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Cómo se filtran los assets por tipo MIME en la Delivery API?",
+        "options":  [
+                        "Con el operador eq sobre fields.file",
+                        "Con el parámetro mimetype_group=image",
+                        "Con el parámetro type=mime",
+                        "Con order=-sys.createdAt"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Con el parámetro `mimetype_group=image` se filtra por grupo MIME."
+    },
+    {
+        "id":  "contentful-47",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué valor de `locale` devuelve todos los locales de un campo?",
+        "options":  [
+                        "locale=all",
+                        "locale=default",
+                        "locale=*",
+                        "locale=master"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "**`locale=de-AT`** → devuelve ese locale. **`locale=*`** → devuelve todos los locales. Con **fallback locales** se definen cadenas custom (ej. `es-MX` → `es-ES` → `en-US`). ⚠️ El fallback solo actúa si el locale pedido **no tiene ningún valor**; poner `null`/`\"\"` (vía CMA, \"what you set is what you get\") impide el fallback."
+    },
+    {
+        "id":  "contentful-48",
+        "topic":  "Content Delivery API - endpoints y búsqueda",
+        "question":  "¿Qué significa el parámetro `include: 3` en el SDK de JavaScript de Contentful?",
+        "options":  [
+                        "Limita la respuesta a 3 entradas",
+                        "Devuelve solo los 3 primeros campos de cada entry",
+                        "Activa la paginación con cursor en 3 páginas",
+                        "Resuelve los links hasta una profundidad de 3"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Un curl con `content_type`, `limit` y `order`, y el equivalente con el SDK JS: con `include: 3` para resolver links a profundidad.",
+        "code":  "curl \"https://cdn.contentful.com/spaces/\u003cSPACE_ID\u003e/environments/master/entries?access_token=\u003cKEY\u003e\u0026content_type=blogPost\u0026limit=15\u0026order=-sys.createdAt\"\n\nimport * as contentful from \u0027contentful\u0027\nconst client = contentful.createClient({\n  space: \u0027\u003cSPACE_ID\u003e\u0027,\n  accessToken: \u0027\u003cCDA_ACCESS_TOKEN\u003e\u0027,\n  environment: \u0027master\u0027,        // default \u0027master\u0027\n})\n\nconst entries = await client.getEntries({\n  content_type: \u0027blogPost\u0027,\n  \u0027fields.sku\u0027: \u0027B00E82D7I8\u0027,\n  include: 3,                    // profundidad de resolución de links\n  order: \u0027-sys.createdAt\u0027,\n})"
+    },
+    {
+        "id":  "contentful-49",
+        "topic":  "Paginación",
+        "question":  "¿Cómo funciona la offset pagination en Contentful?",
+        "options":  [
+                        "Usa skip/limit y devuelve el total",
+                        "Usa tokens opacos con pages.next y pages.prev",
+                        "No permite conocer el total de resultados",
+                        "Solo está disponible en la CMA"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "La **offset pagination** es el modelo por defecto: usa `skip`/`limit` y devuelve el `total`. Es adecuada para datasets no demasiado grandes."
+    },
+    {
+        "id":  "contentful-50",
+        "topic":  "Paginación",
+        "question":  "¿Qué ocurre al activar la cursor pagination con `cursor=true`?",
+        "options":  [
+                        "La respuesta sigue devolviendo el total",
+                        "La respuesta NO devuelve el total",
+                        "Se bloquean todos los query params incluyendo limit",
+                        "Queda disponible solo en la Preview API"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "La **cursor pagination** es una novedad recomendada para datasets grandes. Se activa con `cursor=true` → la respuesta incluye `pages.next`/`pages.prev` (tokens opacos). ⚠️ **`total` NO se devuelve**. Todos los query params excepto `limit` quedan bloqueados en el token. Está disponible en CDA, CPA y CMA."
+    },
+    {
+        "id":  "contentful-51",
+        "topic":  "Caching, rate limits y CDN",
+        "question":  "¿Qué implicación tienen los cache hits de la CDA en el rate limit?",
+        "options":  [
+                        "Los cache hits cuentan doble contra el rate limit",
+                        "Solo cuentan si provienen de la edge más cercana",
+                        "Los cache hits NO cuentan para el rate limit y no se facturan",
+                        "Los cache hits se descuentan del límite de escritura"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "La CDA se sirve desde un **CDN global**; la edge más cercana atiende. **Los cache hits NO cuentan para el rate limit** — son ilimitados y no facturados."
+    },
+    {
+        "id":  "contentful-52",
+        "topic":  "Caching, rate limits y CDN",
+        "question":  "¿Cuáles son los rate limits por defecto de CDA y CPA?",
+        "options":  [
+                        "CDA 14 requests/s y CPA 55 requests/s",
+                        "Ambos a 100 requests/s",
+                        "CDA 55 y CPA ilimitado",
+                        "CDA 55 requests/s y CPA 14 requests/s"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "**Rate limit CDA: 55 requests/s** (sin cache). **CPA: 14 requests/s** por defecto."
+    },
+    {
+        "id":  "contentful-53",
+        "topic":  "Caching, rate limits y CDN",
+        "question":  "¿Qué devuelve la API al exceder el rate limit?",
+        "options":  [
+                        "HTTP 429 con la cabecera X-Contentful-RateLimit-Reset",
+                        "HTTP 503 con la cabecera Retry-After",
+                        "HTTP 400 con el mensaje TooManyRequests",
+                        "HTTP 200 con una respuesta vacía"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Al exceder el rate limit, la API devuelve HTTP **429** con la cabecera `X-Contentful-RateLimit-Reset` (segundos para reintentar). Las cabeceras de rate limit en toda respuesta son `X-Contentful-RateLimit-Second-Limit` y `X-Contentful-RateLimit-Reset`."
+    },
+    {
+        "id":  "contentful-54",
+        "topic":  "Caching, rate limits y CDN",
+        "question":  "¿Por qué las queries geo con coordenadas exactas son un gotcha de caching?",
+        "options":  [
+                        "Usan caché pero solo en la edge europea",
+                        "No usan caché; conviene redondear las coordenadas",
+                        "Siempre cuentan contra el rate limit aunque haya hit",
+                        "Requieren un tier Premium para cachearse"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "⚠️ Las queries geo con **coordenadas exactas** no usan caché. Redondea las coordenadas (3 decimales ≈ 300 m, 2 ≈ 1 km) para mejorar los cache hits."
+    },
+    {
+        "id":  "contentful-55",
+        "topic":  "Caching, rate limits y CDN",
+        "question":  "¿Qué estrategia avanzada de caching existe en el tier Premium?",
+        "options":  [
+                        "Cache reescrito en cada request sin importar el estado",
+                        "Prefetch de todas las entries al publicar",
+                        "stale-while-revalidate, ~1 min después de publicar",
+                        "Invalidación manual solo por consola"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Las opciones avanzadas (Premium) son **stale-when-rate-limited** y **stale-while-revalidate** (~1 min después de publicar)."
+    },
+    {
+        "id":  "contentful-56",
+        "topic":  "Contentful GraphQL",
+        "question":  "¿Cómo se genera el esquema de la API GraphQL de Contentful?",
+        "options":  [
+                        "Debe escribirse y mantenerse manualmente en el CLI",
+                        "Se genera una única vez al crear el space",
+                        "Es un esquema fijo idéntico para todos los espacios",
+                        "Se auto-genera a partir de tus content types y se regenera al cambiarlos"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "El endpoint es `https://graphql.contentful.com/content/v1/spaces/\u003cSPACE_ID\u003e/environments/master`. El esquema se **auto-genera** a partir de tus content types y se **regenera** al cambiarlos. Usa el mismo bearer token."
+    },
+    {
+        "id":  "contentful-57",
+        "topic":  "Contentful GraphQL",
+        "question":  "¿Cuál es la convención de nombres para la consulta de una colección en GraphQL?",
+        "options":  [
+                        "\u003ccontentType\u003eCollection para la colección y \u003ccontentType\u003e para el single",
+                        "\u003ccontentType\u003eList para la colección y \u003ccontentType\u003eGet para el single",
+                        "collection\u003ccontentType\u003e para ambos casos",
+                        "query\u003ccontentType\u003e y mutation\u003ccontentType\u003e"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "La convención es `\u003ccontentType\u003eCollection` para la colección y `\u003ccontentType\u003e` para el single, más `assetCollection` y `entryCollection`."
+    },
+    {
+        "id":  "contentful-58",
+        "topic":  "Contentful GraphQL",
+        "question":  "¿Qué query se usa en el ejemplo de GraphQL con Apollo Client para listar posts?",
+        "options":  [
+                        "blogPosts(limit: 10) { title slug }",
+                        "blogPostCollection(limit: 10) { items { title slug } }",
+                        "queryPosts { items { fields { title } } }",
+                        "getEntries(content_type: \"blogPost\") { title }"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Ejemplo usando `@apollo/client` con una query `blogPostCollection`:",
+        "code":  "import { ApolloClient, InMemoryCache, gql } from \u0027@apollo/client\u0027\nconst client = new ApolloClient({\n  uri: \u0027https://graphql.contentful.com/content/v1/spaces/\u003cSPACE_ID\u003e/environments/master\u0027,\n  headers: { Authorization: \u0027Bearer \u003cACCESS_TOKEN\u003e\u0027 },\n  cache: new InMemoryCache(),\n})\n\nconst { data } = await client.query({\n  query: gql`\n    query BlogPosts {\n      blogPostCollection(limit: 10) { items { title slug } }\n    }\n  `,\n})"
+    },
+    {
+        "id":  "contentful-59",
+        "topic":  "Contentful GraphQL",
+        "question":  "¿Cómo devuelve el rich text GraphQL y qué gotcha hay con los link maps?",
+        "options":  [
+                        "Devuelve HTML renderizado y resuelto por defecto",
+                        "Devuelve el AST y resuelve los links automáticamente con include",
+                        "Devuelve { json, links } y NO auto-resuelve con include; debes construir los link maps tú mismo",
+                        "Devuelve solo el JSON sin posibilidad de acceder a los links"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "⚠️ El rich text en GraphQL devuelve `{ \"json\": ..., \"links\": ... }` y **no** auto-inclina (`include`); debes construir los link maps tú mismo."
+    },
+    {
+        "id":  "contentful-60",
+        "topic":  "Content Management API (CMA)",
+        "question":  "¿Qué endpoint usa la Content Management API?",
+        "options":  [
+                        "cdn.contentful.com",
+                        "preview.contentful.com",
+                        "graphql.contentful.com",
+                        "api.contentful.com"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "La CMA permite **create/update/delete** de contenido, assets y configuración programáticamente. La web app está construida sobre la CMA. Usa el endpoint `api.contentful.com` y tokens personales (con los mismos derechos que el dueño)."
+    },
+    {
+        "id":  "contentful-61",
+        "topic":  "Content Management API (CMA)",
+        "question":  "¿Qué devuelve la CMA si intentas mutar con una revisión obsoleta?",
+        "options":  [
+                        "409 Conflict",
+                        "404 NotFound",
+                        "403 Forbidden",
+                        "412 Precondition Failed"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "La CMA requiere **mutación versionada / concurrencia optimista**: debes mandar la revisión actual; una revisión obsoleta devuelve **409 Conflict**. `sys.revision` incrementa en cada publish."
+    },
+    {
+        "id":  "contentful-62",
+        "topic":  "Content Management API (CMA)",
+        "question":  "En el SDK de management, ¿cómo se maneja el versionado al actualizar una entry?",
+        "options":  [
+                        "Debes mandar manualmente el número de revisión en cada update",
+                        "El SDK lo maneja automáticamente en el método update()",
+                        "El SDK nunca permite actualizar entries existentes",
+                        "Se desactiva el versionado llamando a update({ force: true })"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Con `contentful-management` se obtiene la space, el entorno, se crea la entry y se publica; el SDK maneja el versionado automáticamente en `update()`:",
+        "code":  "import * as contentful from \u0027contentful-management\u0027\nconst client = contentful.createClient({ accessToken: \u0027\u003cCMA_MANAGEMENT_TOKEN\u003e\u0027 })\n\nconst space = await client.getSpace(\u0027\u003cSPACE_ID\u003e\u0027)\nconst env = await space.getEnvironment(\u0027master\u0027)\n\nconst entry = await env.createEntry(\u0027blogPost\u0027, {\n  fields: { title: { \u0027en-US\u0027: \u0027Hola\u0027 } },\n})\nawait entry.publish()\n\nentry.fields.title[\u0027en-US\u0027] = \u0027Actualizado\u0027\nawait entry.update()   // el SDK maneja el versionado"
+    },
+    {
+        "id":  "contentful-63",
+        "topic":  "Content Management API (CMA)",
+        "question":  "¿Cuáles son los 3 pasos para crear un asset por la CMA?",
+        "options":  [
+                        "Upload, Link y Publish",
+                        "Create, Publish y Archive",
+                        "Create, Process y Publish",
+                        "Process, Publish y Delete"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "El proceso de **3 pasos para assets** (gotcha clásico): 1) Create, 2) Process, 3) Publish."
+    },
+    {
+        "id":  "contentful-64",
+        "topic":  "Contentful CLI y migrations de modelo",
+        "question":  "¿Cómo se autentica el Contentful CLI?",
+        "options":  [
+                        "Con una cookie de sesión guardada en disco",
+                        "Con una API key de la CDA únicamente",
+                        "Con un usuario y contraseña en cada comando",
+                        "Con contentful login o el flag --management-token"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Se instala con `npm i -g contentful-cli`. La autenticación es con `contentful login` (o `--management-token`). Se selecciona el espacio con `contentful space use`."
+    },
+    {
+        "id":  "contentful-65",
+        "topic":  "Contentful CLI y migrations de modelo",
+        "question":  "¿Qué produce el comando `contentful space export`?",
+        "options":  [
+                        "Un JSON con contentTypes, entries, assets, locales, webhooks, roles y editorInterfaces",
+                        "Un archivo ZIP con el HTML de las páginas",
+                        "Un dump SQL de la base de datos",
+                        "Un manifiesto de solo content types sin datos"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "`contentful space export` produce un JSON con `{ contentTypes, entries, assets, locales, webhooks, roles, editorInterfaces }`; `contentful space import` lo restaura. Flags: `--content-model-only`, `--include-drafts`, `--download-assets`, etc."
+    },
+    {
+        "id":  "contentful-66",
+        "topic":  "Contentful CLI y migrations de modelo",
+        "question":  "¿Qué comando del CLI ejecuta migrations?",
+        "options":  [
+                        "contentful space deploy \u003carchivo.js\u003e",
+                        "contentful space migration \u003carchivo.js\u003e",
+                        "contentful migration run \u003carchivo.js\u003e",
+                        "contentful schema migrate \u003carchivo.js\u003e"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "`contentful space migration \u003cmigration-file.js\u003e` ejecuta migrations. El CLI también gestiona entornos, aliases y la generación (codegen) de tipos TypeScript."
+    },
+    {
+        "id":  "contentful-67",
+        "topic":  "Contentful CLI y migrations de modelo",
+        "question":  "¿Cuál es un riesgo de editar el esquema directamente en producción?",
+        "options":  [
+                        "Es la única vía recomendada por Contentful",
+                        "No afecta a las entradas ya publicadas",
+                        "No es repetible entre entornos: dev, QA, staging y prod divergen",
+                        "Es revisable y fácil de hacer rollback automáticamente"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "El content model es el **contrato que consume tu app**. Editar el esquema directamente en producción es peligroso porque: 1) **No es revisable** ni fácil de rollback; 2) **No es repetible** entre entornos (dev/QA/staging/prod divergen); 3) **No maneja datos existentes** (añadir/renombrar un campo rompe entradas publicadas). Scriptear migrations los hace **revisables, testeables y reproducibles** (\"tu CMS como código\" / infraestructura-as-código, \"forward-only migration\")."
+    },
+    {
+        "id":  "contentful-68",
+        "topic":  "Contentful CLI y migrations de modelo",
+        "question":  "En una migration, ¿qué método añade un campo a un content type?",
+        "options":  [
+                        "migration.addField(\u0027category\u0027)",
+                        "migration.insertField({ id: \u0027category\u0027 })",
+                        "migration.defineField(\u0027category\u0027, { type: \u0027Symbol\u0027 })",
+                        "migration.editContentType(...).createField(\u0027category\u0027)"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Un archivo de migration exporta una función que recibe `migration` y edita el content type:",
+        "code":  "// migrations/01-add-category-field.js\nmodule.exports = function (migration) {\n  const blogPost = migration.editContentType(\u0027blogPost\u0027)\n  blogPost.createField(\u0027category\u0027).name(\u0027Category\u0027).type(\u0027Symbol\u0027)\n}\n// run: contentful space migration --environment-id dev migrations/01-add-category-field.js"
+    },
+    {
+        "id":  "contentful-69",
+        "topic":  "Contentful CLI y migrations de modelo",
+        "question":  "¿Qué función crea entries nuevas desde las existentes y las enlaza durante una migration?",
+        "options":  [
+                        "deriveLinkedEntries",
+                        "transformEntries",
+                        "createLinkedEntry",
+                        "attachEntries"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "**`transformEntries`** deriva valores nuevos de valores existentes. **`deriveLinkedEntries`** crea entries nuevas desde las existentes y las enlaza (ej. un `category` Symbol → una `category` Entry enlazada). Para deprecar un campo con seguridad usa `.editField(\u0027old\u0027).disabled(true)` en vez de borrarlo, y crea los campos bajo IDs temporales para renombrarlos después."
+    },
+    {
+        "id":  "contentful-70",
+        "topic":  "Contentful CLI y migrations de modelo",
+        "question":  "¿Cómo se hace un deploy de cero downtime con alias y entornos?",
+        "options":  [
+                        "Editar el esquema de master directamente en producción",
+                        "Migrar en un entorno release y apuntar el alias master al entorno testeado",
+                        "Publicar todas las entries de una vez sin entornos intermedios",
+                        "Borrar el entorno master y crear uno nuevo"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Flujo de deploy (cero downtime): clonar un entorno → crear un entorno `release` → correr la migration → testear → **apuntar el alias `master` al entorno testeado** (switch ~\u003c250ms). # Rollback = re-apuntar el alias al entorno antiguo."
+    },
+    {
+        "id":  "contentful-71",
+        "topic":  "Images API",
+        "question":  "¿Cómo es la URL de asset que devuelve `asset.fields.file.url`?",
+        "options":  [
+                        "Una URL completa que ya incluye el protocolo https",
+                        "Un id de asset que requiere una segunda petición",
+                        "Una ruta protocol-relative que hay que prefijar con https:",
+                        "Una ruta local del servidor de origen"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "La Images API vive en `images.ctfassets.net`. Las URLs de assets vienen de `asset.fields.file.url` — una ruta **protocol-relative** `//images.ctfassets.net/\u003cspaceId\u003e/\u003cassetId\u003e/\u003cresizedId\u003e/\u003cfilename\u003e`. Hay que prefijar `https:` para una URL completa y añadir query params. Todo se sirve por CDN con caché.",
+        "code":  "const base = \u0027https:\u0027 + asset.fields.file.url   // URL completa\nconst sized = base + \u0027?w=200\u0027                    // redimensiona a 200px"
+    },
+    {
+        "id":  "contentful-72",
+        "topic":  "Images API",
+        "question":  "¿Cuál es el ancho/altura máximo en píxeles para los parámetros `w`/`h` de la Images API?",
+        "options":  [
+                        "1000 px",
+                        "100 px",
+                        "Sin límite",
+                        "4000 px"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Los parámetros son: **`w`/`h`** width/height px — **máx 4000**; ambos mantienen aspecto salvo `fit`; nunca 0. **`fit`** resize/crop: `pad`, `fill`, `scale`, `crop`, `thumb`. **`fm`** formato salida: `jpg`, `png`, `webp`, `gif`, `avif`, `tiff`. **`fl`** flags formato: `progressive`, `png8`, `lossy`/`lossless`. **`q`** calidad: 1–100; se ignora en PNG de 8-bit. **`f`** área de enfoque: `center`,`top`,`face`,`faces` o ratio; solo con `pad`,`fill`,`crop`,`thumb`. **`r`** esquinas redondeadas / círculo: radio px o `max`. **`bg`** color de fondo: `rgb:RRGGBB`."
+    },
+    {
+        "id":  "contentful-73",
+        "topic":  "Images API",
+        "question":  "¿Qué query params usas para un avatar circular enfocado a la cara?",
+        "options":  [
+                        "fit=thumb\u0026f=face\u0026h=200\u0026w=200\u0026r=180",
+                        "fit=scale\u0026w=200\u0026h=200",
+                        "fm=webp\u0026q=75\u0026w=1200",
+                        "f=center\u0026bg=rgb:000000"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Para un avatar circular enfocado a la cara usa `fit=thumb\u0026f=face\u0026h=200\u0026w=200\u0026r=180`; para un hero webp con calidad 75 usa `w=1200\u0026fm=webp\u0026q=75`.",
+        "code":  "// Avatar circular enfocado a la cara\n\u0027?fit=thumb\u0026f=face\u0026h=200\u0026w=200\u0026r=180\u0027\n// Hero webp con calidad 75\n\u0027?w=1200\u0026fm=webp\u0026q=75\u0027"
+    },
+    {
+        "id":  "contentful-74",
+        "topic":  "Images API",
+        "question":  "¿Cuál es una best practice de optimización de imágenes en Contentful?",
+        "options":  [
+                        "Sube siempre la imagen ya redimensionada y nunca uses params",
+                        "Pide la imagen a la resolución que realmente renderizas",
+                        "Entrega siempre el archivo original de 4000px para cualquier uso",
+                        "Usa únicamente formatos sin pérdida como PNG para fotos"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Sube **originales de alta calidad** y entrega exactamente lo que la UI necesita (dimensiones, formato) por query params — la CDN cachea datos por variante. Usa formatos modernos (`fm=webp`, `fm=avif`); `lossy` para fotos. Pide la imagen a la resolución que renderizas (no mandes un archivo 4000px a un avatar 200px)."
+    },
+    {
+        "id":  "contentful-75",
+        "topic":  "Images API",
+        "question":  "¿Qué límite de megapíxeles tiene el source AVIF en la Images API?",
+        "options":  [
+                        "50 megapíxeles",
+                        "1 megapíxel",
+                        "9 megapíxeles",
+                        "Sin límite de megapíxeles"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "⚠️ **Límites**: el source AVIF tiene máx de 9 megapíxeles; las imágenes \u003e100MB no tienen manipulación."
+    },
+    {
+        "id":  "contentful-76",
+        "topic":  "Sync API",
+        "question":  "¿Para qué sirve la Sync API de Contentful?",
+        "options":  [
+                        "Servir contenido publicado por CDN de forma global",
+                        "Manipular imágenes mediante query params",
+                        "Generar el esquema GraphQL de tu modelo",
+                        "Mantener una copia local en sync vía delta updates"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "La Sync API mantiene una copia local (móvil/offline) en sync vía **delta updates** (solo contenido cambiado)."
+    },
+    {
+        "id":  "contentful-77",
+        "topic":  "Sync API",
+        "question":  "¿Cómo se continúa una sync después de la llamada inicial?",
+        "options":  [
+                        "Con nextSyncUrl, que lleva un sync token para los deltas siguientes",
+                        "Repitiendo la llamada inicial con initial=true cada vez",
+                        "Con el parámetro page=2 en la misma URL",
+                        "Volviendo a descargar todo el contenido desde cero"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "La llamada inicial usa `initial=true`; las respuestas pagan con `nextPageUrl`, y luego `nextSyncUrl` lleva un **sync token** para los deltas siguientes. Los ítems pueden ser `Entry`, `Asset`, `DeletedEntry` y `DeletedAsset`."
+    },
+    {
+        "id":  "contentful-78",
+        "topic":  "Sync API",
+        "question":  "¿Qué gotcha tiene la Sync API respecto a la Preview API?",
+        "options":  [
+                        "La CPA es la única que implementa la Sync API",
+                        "La CPA NO implementa la Sync API",
+                        "La Sync API solo funciona en la Preview",
+                        "La Sync API no devuelve localizaciones"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "La Sync API devuelve **todas** las localizaciones. El tamaño de página máx es 1000. ⚠️ **La CPA NO implementa la Sync API.**"
+    },
+    {
+        "id":  "contentful-79",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Qué contenido sirve la Content Preview API (CPA)?",
+        "options":  [
+                        "Solo contenido publicado para usuarios finales",
+                        "Todos los locales mezclados en una sola respuesta",
+                        "Drafts o contenido no publicado para previsualización editorial",
+                        "Únicamente assets y no entries"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "La Delivery sirve solo contenido **publicado** a usuarios finales por CDN; la Preview sirve **drafts** para previsualización editorial. ⚠️ Los tokens de producción no funcionan en Preview (token aparte) para no filtrar lo no publicado."
+    },
+    {
+        "id":  "contentful-80",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Qué status devuelve un token válido que no tiene acceso a un recurso?",
+        "options":  [
+                        "403 Forbidden",
+                        "401 AccessTokenInvalid",
+                        "429 Too Many Requests",
+                        "404, por ocultamiento deliberado de información"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Son bearer OAuth en cabecera (`Authorization: Bearer`) o query param. Son read-only y scoped a entornos. Token inválido → 401; token válido sin acceso → **404** (ocultamiento deliberado)."
+    },
+    {
+        "id":  "contentful-81",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Cómo consultas entradas relacionadas a una en una sola petición?",
+        "options":  [
+                        "Con include=N, que resuelve los links server-side y cacheado",
+                        "Haciendo una petición por cada entry enlazada",
+                        "Con links_to_entry seguido de varias llamadas",
+                        "Con el operador order sobre los campos enlazados"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Con `include=N` se resuelven los links en una petición (server-side, cacheado). Para encontrar las que apuntan a un target: `fields.\u003cref\u003e.sys.id=\u003cid\u003e` o `links_to_entry=\u003cid\u003e`. Para filtrado anidado: `fields.brand.fields.companyName[match]=...`."
+    },
+    {
+        "id":  "contentful-82",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Por qué falla \u0027necesito filtrar por campo\u0027 en la Delivery API?",
+        "options":  [
+                        "Porque los nombres de campo siempre son únicos globalmente",
+                        "Porque los filtros de campo requieren content_type, ya que los nombres de campo no son únicos entre content types",
+                        "Porque los filtros solo funcionan en la Management API",
+                        "Porque los campos no admiten filtros de ningún tipo"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Los filtros de campo **requieren `content_type`** — los nombres de campo no son únicos entre content types."
+    },
+    {
+        "id":  "contentful-83",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Cuál es el límite máximo del parámetro `include`?",
+        "options":  [
+                        "1000",
+                        "100",
+                        "10",
+                        "50"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "`limit` max 1000 (default 100); `include` max 10 (default 1); `select` profundidad 2 y máx 100 props; máx 2 búsquedas de referencia; field con `content_type`; text no ordenable."
+    },
+    {
+        "id":  "contentful-84",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Cuál es el rate limit de la CDA?",
+        "options":  [
+                        "14 requests/s",
+                        "1000 requests/s",
+                        "Ilimitado en todos los casos",
+                        "55 requests/s sin cache"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "CDA 55/s, CPA 14/s; cache hits gratis e ilimitados; redondea las coordenadas geo; maneja el 429 con `X-Contentful-RateLimit-Reset`."
+    },
+    {
+        "id":  "contentful-85",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Qué significan los timestamps `createdAt`/`updatedAt` en la CDA?",
+        "options":  [
+                        "El primer publish y el último publish de la entrada",
+                        "El momento de creación y edición del draft",
+                        "La creación y actualización interna de la cuenta",
+                        "El inicio y fin de la ventana de caché CDN"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "CMA usa `firstPublishedAt`/`publishedAt`; CDA usa `createdAt`/`updatedAt` que significan primer publish / último publish; CPA usa los tiempos internos de creación/update."
+    },
+    {
+        "id":  "contentful-86",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Cómo se publica un cambio de esquema en producción sin downtime?",
+        "options":  [
+                        "Editando el esquema directamente sobre master",
+                        "Migrando en un sandbox y re-apuntando el alias master al entorno testeado",
+                        "Borrando y recreando el content type afectado",
+                        "Publicando una única migration sobre producción sin testear"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "No es revisable ni repetible ni maneja datos existentes. Se scriptean **migrations** versionadas y se publica re-apuntando el alias `master` (cero downtime, rollback inmediato)."
+    },
+    {
+        "id":  "contentful-87",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Qué ventaja tienen los SDKs frente a usar HTTPS crudo?",
+        "options":  [
+                        "Evitan por completo la necesidad de autenticación",
+                        "No necesitan el space id ni el access token",
+                        "Manejan la resolución de links (include), la paginación y los rate limits",
+                        "Devuelven directamente HTML renderizado de las entries"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Los SDKs envuelven las APIs: auth, encoding, resolución de links (include), paginación, rate limits. Con `fetch` crudo debes construir la resolución de `includes` y el paginado tú mismo."
+    },
+    {
+        "id":  "contentful-88",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Por qué un campo `Text` no se puede ordenar?",
+        "options":  [
+                        "Porque su contenido siempre es numérico",
+                        "Porque no admite el operador order en ningún caso",
+                        "Porque los text fields están limitados a 10 caracteres",
+                        "Está diseñado para full-text search, no para igualdad u orden"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Text/rich text están diseñados para full-text search, no para igualdad/orden. Usa `Symbol` para valores cortos ordenables."
+    },
+    {
+        "id":  "contentful-89",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Cómo se renderiza el rich text en el frontend?",
+        "options":  [
+                        "Con un renderer que mapea nodos JSON a componentes, ya que es un AST, no HTML",
+                        "Incrustando el HTML que devuelve el CMS directamente",
+                        "Convirtiéndolo a Markdown y renderizando con dangerouslySetInnerHTML",
+                        "Usando el CSS embebido que incluye el propio campo"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Es un JSON/AST, no HTML. Usa un renderer (`@contentful/rich-text-react-renderer`) para mapear nodos → componentes. Tú controlas el HTML."
+    },
+    {
+        "id":  "contentful-90",
+        "topic":  "Banco de preguntas frecuentes",
+        "question":  "¿Qué haces para publicar sin downtime cuando hay un cambio de esquema?",
+        "options":  [
+                        "Editar master directamente y publicar al momento",
+                        "Migrar en un sandbox y apuntar el alias master al entorno testeado",
+                        "Crear un nuevo space y redirigir el DNS",
+                        "Deshabilitar el content type antiguo sin migrar datos"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Migrate en un sandbox y apunta el alias `master` al entorno testeado. Rollback = re-apuntar el alias al entorno antiguo."
+    },
+    {
+        "id":  "contentful-91",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Cuál es el tradeoff principal de un CMS headless?",
+        "options":  [
+                        "No permite entregar contenido por API",
+                        "El HTML final lo genera siempre el CMS",
+                        "Tú construyes el frontend y renderizas el contenido",
+                        "Es imposible usarlo con móviles"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Un CMS headless entrega contenido por API sin capa de presentación; el **tradeoff** es que **tú construyes el frontend**."
+    },
+    {
+        "id":  "contentful-92",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Cuál es la jerarquía de Contentful?",
+        "options":  [
+                        "space → user → org → environment",
+                        "org → space → user → environment",
+                        "environment → space → org → user",
+                        "user → org → space → environment"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "La jerarquía es user → org → space → environment."
+    },
+    {
+        "id":  "contentful-93",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Cuáles son los bloques de construcción básicos de Contentful?",
+        "options":  [
+                        "Content types, entries, assets, fields, locales y links",
+                        "Solo content types y entries",
+                        "Spaces, organizations y users únicamente",
+                        "Templates, widgets, plugins y themes"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Content types, entries, assets, fields, locales y links."
+    },
+    {
+        "id":  "contentful-94",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "En el ciclo de vida draft/publish, ¿qué sirve la CMA?",
+        "options":  [
+                        "Sirve solo el contenido publicado",
+                        "Escribe y administra el contenido",
+                        "Sirve los drafts para previsualizar",
+                        "Manipula las imágenes por URL"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Ciclo de vida **draft/published/unpublished**: la Delivery sirve solo publicado, la Preview sirve drafts, y la CMA escribe/administra."
+    },
+    {
+        "id":  "contentful-95",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Cuántas APIs tiene Contentful?",
+        "options":  [
+                        "3: Delivery, Preview y Management",
+                        "2: REST y GraphQL",
+                        "5: CDA, CPA, CMA, GraphQL e Images",
+                        "4: CDA, CPA, CMA y Sync"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Las 5 APIs son CDA, CPA, CMA, GraphQL e Images; cada una tiene su host (global y EU) y sus endpoints asociados."
+    },
+    {
+        "id":  "contentful-96",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Qué devuelve un token válido que no puede acceder a un recurso?",
+        "options":  [
+                        "403 Forbidden",
+                        "401 AccessTokenInvalid",
+                        "200 con datos vacíos",
+                        "404, no 403"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Autenticación bearer; tokens scoped a entornos; ⚠️ un token válido sin acceso al recurso devuelve **404** (no 403)."
+    },
+    {
+        "id":  "contentful-97",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Cuál de estos es un query param clave de la Delivery API?",
+        "options":  [
+                        "content_type, obligatorio al filtrar por campos",
+                        "password, para autenticación por POST",
+                        "template, para seleccionar la presentación",
+                        "domain, para elegir la región"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "`content_type` obligatorio, operadores, `select`, `order`, `limit`/`skip`, `query`, `include`."
+    },
+    {
+        "id":  "contentful-98",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Dónde se colocan los recursos enlazados al resolver links con `include`?",
+        "options":  [
+                        "Dentro del array items, mezclados con las entries principales",
+                        "En el objeto includes de la respuesta",
+                        "En un endpoint separado /links",
+                        "En el campo data de cada entry enlazada"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "La resolución de links se hace con `include` (max depth 10) y los recursos van en el objeto `includes`."
+    },
+    {
+        "id":  "contentful-99",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Qué es el rich text de Contentful?",
+        "options":  [
+                        "HTML listo para insertar en la página",
+                        "Una cadena Markdown con estilos",
+                        "Un JSON/AST que se renderiza con renderers oficiales",
+                        "Un objeto con URLs de imágenes"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Rich text = JSON/AST; se renderiza con renderers oficiales."
+    },
+    {
+        "id":  "contentful-100",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Cuál es el ciclo de un asset por la CMA?",
+        "options":  [
+                        "Upload → publish directamente",
+                        "Process → create → publish",
+                        "Publish → create → process",
+                        "Create → process → publish"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Assets: create → process → publish; y la Images API con sus URL params de manipulación."
+    },
+    {
+        "id":  "contentful-101",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Qué permiten los entornos y aliases en Contentful?",
+        "options":  [
+                        "Releases de cero downtime y rollbacks re-apuntando el alias master",
+                        "Eliminar la necesidad de paginar resultados",
+                        "Cambiar el idioma por defecto del space",
+                        "Publicar sin necesidad de content types"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "Environments y aliases permiten releases de cero downtime y rollbacks re-apuntando el alias `master`."
+    },
+    {
+        "id":  "contentful-102",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Qué diferencia la paginación cursor de la offset?",
+        "options":  [
+                        "Cursor usa skip/limit y offset usa tokens opacos",
+                        "Cursor usa tokens opacos con pages.next/pages.prev; offset usa skip/limit y total",
+                        "Ambas devuelven el total de resultados",
+                        "Cursor solo funciona en la Management API"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "Offset usa `skip`/`limit` + `total`; cursor usa tokens opacos con `pages.next`/`pages.prev` (recomendada para datasets grandes)."
+    },
+    {
+        "id":  "contentful-103",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Qué ventaja tienen los cache hits en la CDA?",
+        "options":  [
+                        "Cuentan doble contra el rate limit",
+                        "Solo están disponibles en tier Premium",
+                        "Son gratis e ilimitados, no cuentan para el rate limit",
+                        "Expiran al instante de publicar"
+                    ],
+        "correctIndex":  2,
+        "answerMarkdown":  "Rate limits: 55/s CDA; los cache hits son gratis e ilimitados."
+    },
+    {
+        "id":  "contentful-104",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Qué papel juegan las migrations de Contentful?",
+        "options":  [
+                        "Solo sirven para exportar entradas",
+                        "Reemplazan por completo a la Management API",
+                        "Generan automáticamente el frontend",
+                        "Tratan el modelo como código: revisable, testeable y reproducible"
+                    ],
+        "correctIndex":  3,
+        "answerMarkdown":  "Migrations (CLI + `contentful-migration`) tratan el modelo como código: revisable, testable y reproducible."
+    },
+    {
+        "id":  "contentful-105",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿En qué API NO está implementada la Sync API?",
+        "options":  [
+                        "En la Preview API (CPA)",
+                        "En la Content Delivery API",
+                        "En la Content Management API",
+                        "En la GraphQL API"
+                    ],
+        "correctIndex":  0,
+        "answerMarkdown":  "La Sync API hace delta updates para copias locales; ⚠️ **no está implementada en Preview (CPA)**."
+    },
+    {
+        "id":  "contentful-106",
+        "topic":  "Checklist rápido antes de la entrevista",
+        "question":  "¿Cómo se genera el esquema de GraphQL en Contentful?",
+        "options":  [
+                        "Escrito a mano y subido al space",
+                        "Auto-generado a partir de los content types, con convención \u003cType\u003eCollection",
+                        "Fijo e idéntico para todos los espacios",
+                        "Derivado del tema visual elegido"
+                    ],
+        "correctIndex":  1,
+        "answerMarkdown":  "GraphQL: esquema auto-generado y convención `\u003cType\u003eCollection`."
+    }
+]

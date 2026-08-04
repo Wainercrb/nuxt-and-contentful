@@ -1,0 +1,2222 @@
+[
+  {
+    "id": "nuxt-1",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Qué es Nuxt y qué problema resuelve?",
+    "options": [
+      "Un framework open source basado en Vue.js para apps/sitios fullstack con SSR, code-splitting, auto-imports, TypeScript y el servidor Nitro, sin vendor lock-in.",
+      "Un compilador que convierte plantillas Vue en JS puro sin runtime",
+      "Un estado global siguiendo el patrón de Pinia para Vue",
+      "Una librería de componentes UI que se instala sobre cualquier app Vue"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Es un framework **open source** basado en **Vue.js** para crear aplicaciones y sitios web **fullstack**, \"type-safe, performantes y de grado de producción\". Nuxt resuelve la \"plomería\" por ti: routing, SSR, code-splitting, auto-imports, TypeScript y un motor de servidor (**Nitro**) listos para usar. Sin **vendor lock-in**: el output se despliega en casi cualquier runtime (Node.js, serverless, edge o estático)."
+  },
+  {
+    "id": "nuxt-2",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Qué convenciones y automatizaciones clave incluye Nuxt por defecto?",
+    "options": [
+      "Solo ofrece componentes preconstruidos para interfaces",
+      "Requiere configurar manualmente vue-router y el bundler",
+      "File-based routing, code splitting, SSR out of the box, auto-imports, data-fetching SSR-safe, TypeScript zero-config y Vite por defecto.",
+      "Únicamente proporciona estilos y utilidades CSS"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **File-based routing** — rutas desde la estructura de `app/pages/`, sin config manual.\n- **Code splitting** — chunks más pequeños, carga inicial reducida.\n- **SSR out of the box** — no necesitas montar tu propio servidor.\n- **Auto-imports** — composables/componentes usados sin import explícito (tree-shaken).\n- **Data-fetching utilities** — composables compatibles con SSR.\n- **TypeScript zero-config** — tipos autogenerados + `tsconfig.json`.\n- **Vite por defecto** — HMR en dev y bundling de producción integrado."
+  },
+  {
+    "id": "nuxt-3",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Cuál es la diferencia entre una SPA Vue simple y Nuxt?",
+    "options": [
+      "En rendering (SPA solo CSR vs SSR/SSG/híbrido de Nuxt), file-based routing, el servidor Nitro y data-fetching con useFetch/useAsyncData SSR-safe.",
+      "No hay diferencia: ambas usan createApp + mount y vue-router configurado a mano",
+      "Difieren solo en el nombre del CLI para crear el proyecto",
+      "La SPA tiene el motor Nitro integrado, Nuxt no"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "En **rendering**: una SPA Vue solo hace CSR (`createApp` + mount), mientras que Nuxt es **Universal/SSR por defecto**, más CSR/SSG/híbrido. En **routing**: SPA usa config manual de `vue-router`, Nuxt usa file-based desde `app/pages/`. En **servidor**: SPA no tiene ninguno, Nuxt tiene el motor Nitro (APIs, middleware, SSR). En **data fetching**: SPA usa `onMounted` + fetch, Nuxt usa `useFetch`/`useAsyncData` SSR-safe. Nuxt maneja los **imports** automáticamente y maneja el `main.js` internamente; la SPA lo escribes tú."
+  },
+  {
+    "id": "nuxt-4",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Cuál es la arquitectura de paquetes núcleo de Nuxt?",
+    "options": [
+      "Motor: vue-cli. Bundler: webpack. Server: express",
+      "Motor: nuxt. Bundlers: @nuxt/vite-builder, @nuxt/rspack-builder, @nuxt/webpack-builder. CLI: @nuxt/cli. Server: nitro. Dev kit: @nuxt/kit.",
+      "Motor: nuxt-server. CLI: nuxi-only. Server: koa",
+      "Motor: next. Bundler: next-bundler. Server: node-http"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Motor: `nuxt`. Bundlers: `@nuxt/vite-builder`, `@nuxt/rspack-builder`, `@nuxt/webpack-builder`. CLI: `@nuxt/cli`. Motor de servidor: `nitro`. Dev kit: `@nuxt/kit`."
+  },
+  {
+    "id": "nuxt-5",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Cuál es el modo de rendering por defecto de Nuxt?",
+    "options": [
+      "SPA/CSR por defecto, y activas SSR manualmente",
+      "Solo SSG estático, sin SSR disponible",
+      "Depende del host de despliegue, no de Nuxt",
+      "Universal (SSR) — sales de él con ssr:false, no entras."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "⚠️ El default de Nuxt **no es SPA: es Universal (SSR)**. Sales de él con `ssr: false`, no entras a él."
+  },
+  {
+    "id": "nuxt-6",
+    "topic": "Fundamentos y visión general",
+    "question": "¿Cómo están divididos los docs de Nuxt en v4?",
+    "options": [
+      "Solo una sección única llamada \"Guide\"",
+      "Divididos entre \"Key Concepts\" y \"Going Further\".",
+      "Divididos entre \"Beginner\" y \"Advanced\" por lenguaje",
+      "No hay división, todo está en el changelog"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ En v4 los docs están divididos entre **\"Key Concepts\"** y **\"Going Further\"** — mencionarlo muestra que leíste la documentación actual."
+  },
+  {
+    "id": "nuxt-7",
+    "topic": "Instalación y el CLI nuxi",
+    "question": "¿Cuáles son los prerrequisitos de Node.js para Nuxt v4?",
+    "options": [
+      "Node.js 22.x o superior (LTS activa recomendada, versión par).",
+      "Node.js 14.x o 16.x son suficientes",
+      "Cualquier versión de Node.js funciona igual",
+      "Se requiere Node.js 20.x o inferior"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Requiere **Node.js 22.x o superior** (se recomienda una LTS activa, versión par)."
+  },
+  {
+    "id": "nuxt-8",
+    "topic": "Instalación y el CLI nuxi",
+    "question": "¿Cómo se crea un proyecto Nuxt con los distintos package managers?",
+    "options": [
+      "Solo existe npx create-nuxt-app para todos los gestores",
+      "Con el comando create nuxt: npm create nuxt@latest, yarn create nuxt, pnpm create nuxt, bun create nuxt y deno -A npm:create-nuxt.",
+      "Debes clonar un template de GitHub manualmente",
+      "Cada versión de Nuxt usa un comando distinto no estándar"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Con el comando `create nuxt` para cada gestor:",
+    "code": "npm create nuxt@latest <project-name>\nyarn create nuxt <project-name>\npnpm create nuxt@latest <project-name>\nbun create nuxt@latest <project-name>\ndeno -A npm:create-nuxt@latest <project-name>"
+  },
+  {
+    "id": "nuxt-9",
+    "topic": "Instalación y el CLI nuxi",
+    "question": "¿Cómo se arranca el dev server y qué recomendación hay en Windows?",
+    "options": [
+      "Con `npm run start` y luego abrir manualmente localhost",
+      "Con el comando `nuxt preview` que compila estático",
+      "Con `nuxt generate` seguido de un servidor externo",
+      "Con `npm run dev -- -o` (HMR + abre localhost:3000). En Windows: usa WSL para HMR lento y 127.0.0.1:3000 en vez de localhost."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Con `npm run dev -- -o` se obtiene HMR y se abre el navegador en `http://localhost:3000`. ⚠️ En **Windows**: usa **WSL** si ves HMR lento; usa **`127.0.0.1:3000`** en lugar de `localhost` para cargas mucho más rápidas.",
+    "code": "npm run dev -- -o     # HMR + abre el navegador en http://localhost:3000"
+  },
+  {
+    "id": "nuxt-10",
+    "topic": "Instalación y el CLI nuxi",
+    "question": "¿Cuáles son los comandos clave del CLI `nuxi`?",
+    "options": [
+      "nuxt start, nuxt serve, nuxt scaffold y nuxt run",
+      "nuxt compile, nuxt watch, nuxt publish y nuxt lint",
+      "nuxt dev, build, build --prerender/generate, preview, prepare, typecheck, test, upgrade/info/analyze/add/module.",
+      "nuxt launch, nuxt pack, nuxt ship y nuxt clean"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- `nuxt dev` — dev server con HMR\n- `nuxt build` — build de producción (server + client) → `.output`\n- `nuxt build --prerender` / `nuxt generate` — prerender a HTML estático (sin server en output)\n- `nuxt preview` — previsualizar el build de producción localmente\n- `nuxt prepare` — generar tipos / `.nuxt`\n- `nuxt typecheck` — ejecutar TS / vue-tsc\n- `nuxt test` — ejecutar tests\n- `nuxt upgrade` / `info` / `analyze` / `add` / `module` — utilidades varias"
+  },
+  {
+    "id": "nuxt-11",
+    "topic": "Instalación y el CLI nuxi",
+    "question": "¿Cuál es el flujo canónico actual de creación de proyecto?",
+    "options": [
+      "Es `nuxi init`; create nuxt está en desuso",
+      "Es `vue create my-nuxt` desde la CLI de Vue",
+      "Es `npm create nuxt`; el antiguo `nuxi init` solo aparece en la página de comandos.",
+      "No hay flujo canónico, cada tutorial usa uno distinto"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "⚠️ El flujo canónico actual es **`npm create nuxt`**; el antiguo `nuxi init` aparece solo en la página de comandos."
+  },
+  {
+    "id": "nuxt-12",
+    "topic": "Estructura de directorios y srcDir (clave en v4)",
+    "question": "¿Qué directorios clave tiene la estructura de Nuxt v4 y para qué sirve cada uno?",
+    "options": [
+      "Solo pages/ y components/ en la raíz, sin server/",
+      "Toda la app vive en una carpeta src/ central única",
+      "assets/, public/ y pages/ son todo; no hay server/",
+      "nuxt.config.ts (root), app/ (srcDir), public/, server/, shared/, content/, modules/, layers/, y los ocultos .nuxt y .output."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "- `nuxt.config.ts` define el **root directory**.\n- **`app/`** — es el **source directory** (`srcDir`, por defecto `\"app\"` en v4). Contiene: `assets/`, `components/`, `composables/`, `layouts/`, `middleware/`, `pages/`, `plugins/`, `utils/`, `app.config.ts`, `app.vue`, `error.vue`.\n- **`public/`** — se sirve en la raíz, **sin modificar** por el build (favicon, `robots.txt`).\n- **`server/`** — código server: `api/`, `routes/`, `middleware/`, `plugins/`, `utils/`.\n- **`shared/`** — código usable por la app Vue **y** el server Nitro.\n- **`content/`** — CMS basado en archivos (módulo Nuxt Content).\n- **`modules/`** — módulos locales. **`layers/`** — capas auto-registradas.\n- Directorios ocultos del build: **`.nuxt`** (dev/tipos generados) y **`.output`** (build de producción)."
+  },
+  {
+    "id": "nuxt-13",
+    "topic": "Estructura de directorios y srcDir (clave en v4)",
+    "question": "¿Cómo se configura el `srcDir` en nuxt.config?",
+    "options": [
+      "Con la key srcDir en nuxt.config (ej. srcDir: 'app/').",
+      "Con la key rootDir y añadiendo /app al path",
+      "Con la variable de entorno NUXT_SRC",
+      "Con la key directories.src en nuxt.config"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Se define con la key `srcDir`.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  srcDir: 'app/',\n})"
+  },
+  {
+    "id": "nuxt-14",
+    "topic": "Estructura de directorios y srcDir (clave en v4)",
+    "question": "¿Cuáles son los aliases por defecto y a dónde apuntan relativos al rootDir?",
+    "options": [
+      "~ → raíz, @ → app, y no existen #shared ni #server",
+      "~ y @ → <rootDir>/app; ~~ y @@ → <rootDir>; #shared, #server, assets, public y #build.",
+      "Todos los aliases apuntan a la raíz del proyecto",
+      "Solo existe @ que apunta a node_modules"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- `~` / `@` → `<rootDir>/app`\n- `~~` / `@@` → `<rootDir>`\n- `#shared`, `#server`, `assets`, `public`, `#build`"
+  },
+  {
+    "id": "nuxt-15",
+    "topic": "Estructura de directorios y srcDir (clave en v4)",
+    "question": "¿A dónde apuntan `~`/`@` en v4?",
+    "options": [
+      "Siguen apuntando a la raíz como en Nuxt 2",
+      "Apuntan a la carpeta src/ por configuración",
+      "Apuntan a public/ siempre",
+      "En v4 ~/@ apuntan a app/, no a la raíz; los archivos deben vivir bajo app/."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "⚠️ En v4, **`~`/`@` apuntan a `app/`, no a la raíz**. Guías antiguas que usaban `~/components` desde una raíz `components/` cambian de significado: los archivos deben vivir bajo `app/`."
+  },
+  {
+    "id": "nuxt-16",
+    "topic": "Estructura de directorios y srcDir (clave en v4)",
+    "question": "¿Qué pasa si no existe `app/pages/`?",
+    "options": [
+      "Nuxt falla con error de build si no existe app/pages/",
+      "Nuxt no incluye vue-router (ideal para landing pages); las rutas solo se generan si existe app/pages/.",
+      "Se crea un index.vue por defecto automáticamente",
+      "El router se genera igualmente en mode hash"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ Si **no existe `app/pages/`**, Nuxt **no** incluye `vue-router` (ideal para landing pages simples). Las rutas solo se generan cuando existe `app/pages/`."
+  },
+  {
+    "id": "nuxt-17",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Cómo funciona el Rendering Universal (por defecto) de Nuxt?",
+    "options": [
+      "Todo el render ocurre en el navegador, el servidor solo sirve estáticos",
+      "El servidor envía solo el bundle JS y nunca HTML",
+      "El servidor ejecuta la app y devuelve HTML renderizado; el navegador ejecuta el mismo JS para hydration.",
+      "El browser y el server renderizan código totalmente distinto"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "\"Similar al SSR tradicional de PHP o Ruby.\" El servidor ejecuta la app Vue y devuelve HTML totalmente renderizado; el navegador ejecuta el **mismo JS de nuevo** para la interactividad (**hydration**). Beneficios: percepción de carga rápida, SEO, accesibilidad, caché de servidor. Coste: necesitas un servidor (mitigado con edge rendering)."
+  },
+  {
+    "id": "nuxt-18",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Qué corre en el server y qué en el client durante el rendering universal?",
+    "options": [
+      "Middleware y pages corren en server y client durante hydration; plugins pueden ser server/client/ambos; composables/utils según contexto.",
+      "Todo el código corre solo en el servidor",
+      "Todo el código corre solo en el navegador",
+      "Los componentes nunca corren en el servidor"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Regla: middleware y pages corren en server y client durante el hydration; los plugins pueden ser server/client/ambos; los componentes pueden forzarse client-only; los composables/utils corren según el contexto de uso. Se ilustra con un contador:",
+    "code": "<!-- app/app.vue -->\n<script setup lang=\"ts\">\n  const counter = ref(0)                 // server Y client (durante render/hydrate)\n  const handleClick = () => { counter.value++ }  // client SOLO\n</script>\n<template>\n  <div>\n    <p>Count: {{ counter }}</p>\n    <button @click=\"handleClick\">Increment</button>\n  </div>\n</template>"
+  },
+  {
+    "id": "nuxt-19",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Cómo configuro el Client-side rendering (CSR)?",
+    "options": [
+      "Con ssr: true y un plugin de cliente",
+      "Con ssr: false; opcionalmente un ~/spa-loading-template.html como HTML de carga.",
+      "Activando la opción spa: true en nuxt.config",
+      "Con el preset generate y site-mode"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Con `ssr: false`. ⚠️ Con `ssr: false`, coloca un `~/spa-loading-template.html` (o `app/spa-loading-template.html`) con HTML de carga hasta el hydration.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({ ssr: false })"
+  },
+  {
+    "id": "nuxt-20",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "Para una SPA pura estática, ¿cómo desactivo el prerender de rutas?",
+    "options": [
+      "Borrando la carpeta .output tras el build",
+      "Añadiendo prerender: false a cada página",
+      "Desactiva el prerender de rutas limpiándolas en el hook prerender:routes (`prerender:routes`) con ssr:false.",
+      "Usando nuxt preview en vez de dev"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Para un host estático tipo SPA pura normalmente solo quieres un shell HTML + fallbacks. Puedes desactivar el prerender de rutas limpiando las rutas en el hook.",
+    "code": "export default defineNuxtConfig({\n  ssr: false,\n  hooks: {\n    'prerender:routes' ({ routes }) { routes.clear() },\n  },\n})"
+  },
+  {
+    "id": "nuxt-21",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Por qué prerender implica que no hay endpoints de servidor?",
+    "options": [
+      "Prerender no genera endpoints de servidor: si necesitas API routes usa nuxt build, no generate.",
+      "Prerender sí crea API routes en el output final",
+      "Puedes usar API routes igual con generate hibridizando",
+      "El prerender conserva middleware de servidor"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ **Prerender = no hay endpoints de servidor**: si necesitas API routes, usa `nuxt build`, no `nuxt generate`."
+  },
+  {
+    "id": "nuxt-22",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Cómo funciona el Hybrid rendering con `routeRules`?",
+    "options": [
+      "Son solo redirects manuales por archivo",
+      "routeRules define reglas de caching por ruta que auto-registran middleware y envuelven rutas con la caché de Nitro.",
+      "Definen reglas CSS por ruta",
+      "Reemplazan el file-based routing completo"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Reglas de caching por ruta. Las reglas auto-registran middleware y envuelven las rutas con la capa de caché de Nitro. Ejemplo canónico:",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  routeRules: {\n    '/':            { prerender: true },   // homepage construida en build (SSG)\n    '/products':    { swr: true },         // on-demand, revalidada en background\n    '/products/**': { swr: 3600 },         // caché 1 hora, revalida en background\n    '/blog':        { isr: 3600 },         // on-demand, caché CDN 1 hora\n    '/blog/**':     { isr: true },         // caché CDN hasta el próximo deploy\n    '/admin/**':    { ssr: false },        // CSR\n    '/api/**':      { cors: true },        // headers CORS\n    '/old-page':    { redirect: '/new-page' }, // redirect de servidor\n  },\n})"
+  },
+  {
+    "id": "nuxt-23",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Qué propiedades tiene `routeRules` y qué significan?",
+    "options": [
+      "Solo tiene redirect y ssr; resto no existe",
+      "Incluye funciones de base de datos",
+      "Son lo mismo que los routes de vue-router",
+      "redirect, ssr, cors, headers, swr (caché server), isr (añade caché CDN), prerender, noScripts y appMiddleware."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "- `redirect: string` — redirects de servidor\n- `ssr: boolean` — desactiva SSR para partes (`ssr: false`)\n- `cors: boolean` — headers CORS automáticos\n- `headers: object` — headers específicos\n- `swr: number | boolean` — caché server/reverse-proxy con TTL (stale-while-revalidate). El preset `node-server` cachea la respuesta completa.\n- `isr: number | boolean` — igual que `swr` pero añade caché al **CDN** en plataformas soportadas (Netlify o Vercel); `true` = persiste hasta el próximo deploy.\n- `prerender: boolean` — prerender a estático en build (SSG).\n- `noScripts: boolean` — desactiva scripts/hints de recursos.\n- `appMiddleware` — define qué app middleware corre para paths de páginas Vue."
+  },
+  {
+    "id": "nuxt-24",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Cómo funciona la extracción de payload con `isr`/`swr`?",
+    "options": [
+      "Las rutas isr/swr generan _payload.json junto al HTML; la navegación client-side carga esos payloads cacheados.",
+      "Se descarga todo el HTML en cada navegación",
+      "Genera un SW (service worker) que cachea páginas",
+      "No se genera ningún payload; siempre re-fetchea"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Las rutas con `isr`/`swr` generan `_payload.json` junto al HTML; la navegación client-side carga esos payloads cacheados en vez de re-fetchear."
+  },
+  {
+    "id": "nuxt-25",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Qué es el Edge-side rendering (ESR)?",
+    "options": [
+      "Es un modo de rendering dentro de nuxt.config",
+      "Requiere desactivar Nitro por completo",
+      "Rendering llevado al edge del CDN (target de deploy, no un modo), impulsado por Nitro.",
+      "Solo soporta hosts Node.js tradicionales"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Rendering llevado al edge del CDN (target de deploy, no un modo). Powered por Nitro. Plataformas: Cloudflare Pages (zero config), Vercel (`NITRO_PRESET=vercel-edge`), Netlify (`NITRO_PRESET=netlify-edge`). **Hybrid rendering funciona con ESR.**"
+  },
+  {
+    "id": "nuxt-26",
+    "topic": "Modos de rendering (Universal, CSR, SSG, híbrido/ISR)",
+    "question": "¿Qué gotchas existen sobre hybrid rendering y routeRules?",
+    "options": [
+      "Hybrid funciona igual con generate y build",
+      "Hybrid rendering NO está disponible con nuxt generate; usa nuxt build. Las route rules se aplican a reglas nativas de la plataforma cuando es posible.",
+      "Las route rules nunca tocan la plataforma",
+      "Debes escribir el archivo vercel.json a mano siempre"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ **Hybrid rendering NO está disponible con `nuxt generate`.** Usa `nuxt build` para hybrid. ⚠️ \"Cuando es posible, las route rules se aplican automáticamente a las reglas nativas de la plataforma (Netlify y Vercel actualmente soportados)\"."
+  },
+  {
+    "id": "nuxt-27",
+    "topic": "app.vue, vistas (pages & layouts)",
+    "question": "¿Qué es `app.vue` y dónde está el `main.js`?",
+    "options": [
+      "app.vue es opcional y nada lo renderiza por defecto",
+      "main.js se define manualmente en src/main.js",
+      "app.vue sustituye al router config",
+      "app.vue se renderiza para cada ruta; el main.js lo maneja Nuxt por detrás; usa <NuxtPage/> con routing."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Se renderiza para cada ruta. Si alguien pregunta dónde está el `main.js`: **\"Nuxt lo maneja por detrás\"**. Con routing usa `<NuxtPage />`.",
+    "code": "<!-- app/app.vue -->\n<template>\n  <header>Header content</header>\n  <NuxtPage />\n  <footer>Footer content</footer>\n</template>"
+  },
+  {
+    "id": "nuxt-28",
+    "topic": "app.vue, vistas (pages & layouts)",
+    "question": "¿Qué hace `<NuxtPage />` y es obligatorio `app.vue`?",
+    "options": [
+      "NuxtPage es obligatorio solo si defines pages/",
+      "NuxtPage muestra la página actual y su CSS es global; app.vue es opcional si existe app/pages/ (Nuxt incluye uno por defecto).",
+      "app.vue es obligatorio siempre y no puede omitirse",
+      "NuxtPage solo funciona con route groups"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`<NuxtPage />` muestra la página actual. El JS/CSS de `app.vue` es **global** en todas las páginas. ⚠️ `app/app.vue` es **opcional** si existe `app/pages/` — Nuxt incluye uno por defecto que puedes sobrescribir."
+  },
+  {
+    "id": "nuxt-29",
+    "topic": "app.vue, vistas (pages & layouts)",
+    "question": "¿Cómo mapean las pages a las rutas?",
+    "options": [
+      "index.vue → / y about.vue → /about, cada archivo de pages/ es una ruta.",
+      "about.vue → /about/index y index.vue → /home",
+      "El mapeo requiere config manual en nuxt.config",
+      "about.vue → / and index.vue → /about"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Las pages son la vista de ruta: `app/pages/index.vue` → `/`, `app/pages/about.vue` → `/about`."
+  },
+  {
+    "id": "nuxt-30",
+    "topic": "app.vue, vistas (pages & layouts)",
+    "question": "¿Cómo funcionan los layouts en Nuxt?",
+    "options": [
+      "Los layouts solo se usan para API routes",
+      "default.vue se aplica solo si lo importas manualmente",
+      "Envuelven páginas con UI compartida usando <slot/>; default.vue es el layout por defecto; se setean con definePageMeta/setPageLayout.",
+      "Los layouts no pueden renderizar <slot/>"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Envuelven páginas con UI compartida (header/footer) usando `<slot />`. `app/layouts/default.vue` es el usado por defecto; los layouts custom se setean por metadata de página (`definePageMeta`/`setPageLayout`). Ejemplo de wrapper:",
+    "code": "<!-- app/app.vue -->\n<template>\n  <NuxtLayout><NuxtPage /></NuxtLayout>\n</template>"
+  },
+  {
+    "id": "nuxt-31",
+    "topic": "app.vue, vistas (pages & layouts)",
+    "question": "¿Cuándo evitar un archivo de layout dedicado?",
+    "options": [
+      "Siempre crea un archivo layouts/default.vue aunque sea único",
+      "Un layout único debe ir en pages/index.vue",
+      "Los layouts únicos no se soportan",
+      "Si solo tienes un layout, ponlo en app.vue con <NuxtPage/> en vez de un archivo de layout dedicado."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "⚠️ Si solo tienes UN layout, prefiere ponerlo directamente en `app.vue` con `<NuxtPage />` en vez de un archivo de layout dedicado."
+  },
+  {
+    "id": "nuxt-32",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cómo se define el `nuxt.config` y qué dispara full restart?",
+    "options": [
+      "defineNuxtConfig debe importarse de vue siempre",
+      "defineNuxtConfig está disponible globalmente (o de nuxt/config). Cambios en config, .env, .nuxtignore o .nuxtrc disparan full restart.",
+      "Solo el nuxt.config dispara restart, no .env",
+      "Los cambios requieren reiniciar a mano el proceso"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`defineNuxtConfig` está disponible globalmente (o importable desde `nuxt/config`). Nuxt hace **full restart** al detectar cambios en el config principal, `.env`, `.nuxtignore` o `.nuxtrc`.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({ /* ... */ })"
+  },
+  {
+    "id": "nuxt-33",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cuáles son las keys notables de nuxt.config?",
+    "options": [
+      "ssr, srcDir (app en v4), routeRules, app, devServer (3000), builder (vite), nitro, runtimeConfig, modules, css, hooks, typescript, compatibilityDate.",
+      "Solo tiene server y client como keys",
+      "Incluye una key database para el ORM",
+      "Las keys se definen en un archivo YAML externo"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`ssr`, `srcDir` (default `\"app\"` en v4), `routeRules`, `app` (`baseURL`, `head`, `buildAssetsDir`, `cdnURL`), `devServer` (puerto 3000), `builder` (vite default), `nitro`, `runtimeConfig`, `modules`, `css`, `hooks`, `typescript`, `compatibilityDate`."
+  },
+  {
+    "id": "nuxt-34",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cómo distinguir secretos vs público en `runtimeConfig`?",
+    "options": [
+      "Todo se expone al client por igual",
+      "Solo lo de server queda en el client",
+      "Todo fuera de public es privado (solo server); lo de public queda expuesto al client.",
+      "No hay distinción; todas son públicas"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Todo lo que esté fuera de `public` es privado (solo server); lo de `public` queda expuesto al client.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  runtimeConfig: {\n    apiSecret: '123',           // privado — solo server\n    public: { apiBase: '/api' }, // público — expuesto al client\n  },\n})"
+  },
+  {
+    "id": "nuxt-35",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cómo se accede al runtimeConfig en Vue y qué se serializa?",
+    "options": [
+      "useConfig() devuelve todas las keys al client",
+      "Se accede con useRuntimeConfig() (config.apiSecret, config.public.apiBase) y $config.public en templates; lo serializable no admite funciones/Sets/Maps.",
+      "Se importa desde vue vincular runtime",
+      "Puedes serializar funciones con normalized JSON"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Todo en `public`/`app` se serializa en cada page payload y es usable en server y client. **Acceso en Vue:** `useRuntimeConfig()` → `config.apiSecret`, `config.public.apiBase`. En templates: `$config.public`. **Serialización:** el config se serializa antes de pasar a Nitro — **sin funciones, Sets, Maps, etc.** Lleva ese código a plugins/middleware."
+  },
+  {
+    "id": "nuxt-36",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cómo sobrescribir el runtimeConfig desde server routes con env?",
+    "options": [
+      "useRuntimeConfig() nunca acepta un event",
+      "En server usa process.env directamente siempre",
+      "El event se ignora; solo vale en client",
+      "En server routes pasa el event a useRuntimeConfig(event) para sobrescribir con env vars."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "En server routes pasa el `event` para sobrescribir con env vars.",
+    "code": "// server/api/test.ts\nexport default defineEventHandler(async (event) => {\n  const { apiSecret } = useRuntimeConfig(event)\n  return await $fetch('https://my.api.com/test', {\n    headers: { Authorization: `Bearer ${apiSecret}` },\n  })\n})"
+  },
+  {
+    "id": "nuxt-37",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cómo lee Nuxt las variables de entorno y cuáles son las dos reglas?",
+    "options": [
+      "El servidor construido sí lee .env en runtime",
+      "Cualquier env var se filtra al código de la app",
+      "Nuxt lee .env en dev/build/generate, pero un server construido no lo lee. Reglas: definir en nuxt.config y sobrescribir solo con NUXT_ + MAYÚSCULAS.",
+      "Las env vars de runtime se ignoran siempre"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "El CLI de Nuxt lee `.env` en `dev`/`build`/`generate`, pero **un server ya construido NO lee `.env`** — los valores de runtime config son reemplazados por env vars correspondientes en runtime. **Dos reglas:** 1) Las variables deben estar definidas en `nuxt.config` (evita que env vars arbitrarias se filtren al código de la app). 2) Solo sobrescriben las vars con nombre especial: **mayúsculas, prefijo `NUXT_`**, `_` separa keys y cambia mayúsculas.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  runtimeConfig: {\n    apiSecret: '',                    // <- NUXT_API_SECRET\n    public: { apiBase: '' },          // <- NUXT_PUBLIC_API_BASE\n  },\n})"
+  },
+  {
+    "id": "nuxt-38",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cómo se nombran las env vars en el `.env` y cómo se castean?",
+    "options": [
+      "Los valores siempre se mantienen como string",
+      "Se nombran en mayúsculas y se auto-castean con destr; para forzar string se envuelve entre comillas.",
+      "Los valores siempre se convierten a número",
+      "No se puede castear; todo queda igual"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Los valores se auto-castean con `destr` (`NUXT_MY_VAR=4848e0` → número `4848`). Para forzar string: `NUXT_MY_VAR='\"4848e0\"'`.",
+    "code": "# .env\nNUXT_API_SECRET=api_secret_token\nNUXT_PUBLIC_API_BASE=https://nuxtjs.org"
+  },
+  {
+    "id": "nuxt-39",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Es una buena práctica poner un default de runtimeConfig a una env var con nombre distinto?",
+    "options": [
+      "No: defaultear a una env var de otro nombre funciona en build pero se rompe en runtime. Usa env vars que coincidan con la estructura.",
+      "Sí es buena práctica y es estable en runtime",
+      "Funciona igual en build y runtime sin riesgos",
+      "Solo falla en desarrollo, no en producción"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ **No** defaults un runtimeConfig a una env var con nombre distinto (`myVar: process.env.OTHER_VARIABLE`): funciona en build pero **se rompe en runtime**. Usa env vars que coincidan con la estructura del config."
+  },
+  {
+    "id": "nuxt-40",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Qué expone el runtimeConfig al client vs server (seguridad)?",
+    "options": [
+      "Client ve todo el config incluyendo secretos",
+      "Client: solo keys public + app, escribible/reactivo. Server: todo el config, solo lectura. No expongas keys server-only ni las pases a useState.",
+      "Server es escribible y el client solo lectura",
+      "Todo el config es público en ambos lados"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **Client-side:** solo keys `public` + `app`; objeto escribible y reactivo.\n- **Server-side:** todo el config disponible pero **solo lectura**.\n- ⚠️ No expongas keys server-only ni las pases a `useState` — eso filtra secretos al cliente."
+  },
+  {
+    "id": "nuxt-41",
+    "topic": "nuxt.config y runtimeConfig",
+    "question": "¿Cómo se tipa el runtime config por defecto?",
+    "options": [
+      "Creando un enum global en types.ts",
+      "Usando la key runtimeConfigTypes en config",
+      "Declarando el módulo nuxt/schema extendiendo RuntimeConfig y PublicRuntimeConfig.",
+      "No se puede tipar; es any siempre"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Se declara el módulo `nuxt/schema` extendiendo `RuntimeConfig` y `PublicRuntimeConfig`.",
+    "code": "// index.d.ts\ndeclare module 'nuxt/schema' {\n  interface RuntimeConfig { apiSecret: string }\n  interface PublicRuntimeConfig { apiBase: string }\n}\nexport {}"
+  },
+  {
+    "id": "nuxt-42",
+    "topic": "Routing (file-based)",
+    "question": "¿Cómo genera Nuxt las rutas a partir de `app/pages/`?",
+    "options": [
+      "Un único archivo por ruta en un router.ts manual",
+      "Todas las páginas se cargan en un solo bundle",
+      "Las rutas se generan en tiempo de ejecución",
+      "Nuxt genera una ruta por cada archivo en app/pages/ sobre vue-router, cargadas por imports dinámicos (code-splitting)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Nuxt genera una ruta por cada archivo en `app/pages/` sobre **vue-router**. Cada página se carga por **imports dinámicos** → code-splitting por defecto.",
+    "code": "pages/\n├── index.vue          → /\n├── about.vue          → /about\n└── posts/\n    └── [id].vue       → /posts/:id"
+  },
+  {
+    "id": "nuxt-43",
+    "topic": "Routing (file-based)",
+    "question": "¿Cómo se definen rutas estáticas, dinámicas, opcionales y con múltiples params?",
+    "options": [
+      "[id].vue crea una ruta estática fija",
+      "[[slug]].vue solo matchea /test",
+      "[id].vue → /posts/:id, [[slug]].vue → / y /test (doble corchete), multiples params con users-[group]/[id].vue.",
+      "Los params múltiples no están soportados"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- `pages/posts/[id].vue` → `/posts/:id`\n- Opcional/parcial: `[[slug]].vue` matchea `/` y `/test` (doble corchete).\n- Múltiples params y segmentos mixtos: `pages/users-[group]/[id].vue` → `/users-admins/123`."
+  },
+  {
+    "id": "nuxt-44",
+    "topic": "Routing (file-based)",
+    "question": "¿Qué gotcha de prioridad existe entre rutas padre nombradas y rutas hijas anidadas?",
+    "options": [
+      "Una ruta padre nombrada (foo.vue) gana sobre una hija anidada (foo/[slug].vue); usa foo/index.vue + foo/[slug].vue para rutas distintas.",
+      "La ruta hija anidada siempre gana sobre la padre",
+      "Ambas sintaxis son idénticas y sin conflicto",
+      "Nuxt lanza un error y no construye las rutas"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ **Gotcha de prioridad:** una ruta padre nombrada gana sobre una ruta hija anidada. Para que `/foo` y `/foo/hello` sean páginas *distintas*, usa `pages/foo/index.vue` **y** `pages/foo/[slug].vue`. Un `foo.vue` simple sombrearía `foo/[slug].vue`."
+  },
+  {
+    "id": "nuxt-45",
+    "topic": "Routing (file-based)",
+    "question": "¿Cómo se leen los params de una ruta dinámica?",
+    "options": [
+      "Con useParams() auto-importado",
+      "Con this.$route en el setup",
+      "Con router.current.value.data",
+      "Con useRoute() y accediendo a route.params (p.ej. route.params.id)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Con `useRoute()` y accediendo a `route.params`.",
+    "code": "<script setup lang=\"ts\">\nconst route = useRoute()\nconsole.log(route.params.id) // desde /posts/123 → \"123\"\nconsole.log(route.name)      // e.g. \"posts-id\"\n</script>"
+  },
+  {
+    "id": "nuxt-46",
+    "topic": "Routing (file-based)",
+    "question": "¿Cómo funcionan las rutas anidadas?",
+    "options": [
+      "child.vue se muestra automáticamente sin NuxtPage",
+      "parent.vue debe renderizar <NuxtPage/> para que se muestre child.vue (rutas parent y parent-child).",
+      "Las rutas anidadas no se soportan en file-based",
+      "Se deben registrar en vue-router a mano"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`parent.vue` debe renderizar `<NuxtPage />` para que se muestre `child.vue` (nombres de ruta: `parent` y `parent-child`).",
+    "code": "pages/\n├── parent.vue\n└── parent/\n    └── child.vue"
+  },
+  {
+    "id": "nuxt-47",
+    "topic": "Routing (file-based)",
+    "question": "¿Cómo funciona el catch-all (ruta comodín)?",
+    "options": [
+      "Solo captura un segmento y lo devuelve como string",
+      "Se usa [slug].vue con comodín implícito",
+      "[...slug].vue captura todos los segmentos restantes; /hello/world → [\"hello\",\"world\"].",
+      "No existe tal ruta en file-based routing"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Con `[...slug].vue`, que captura todos los segmentos restantes. `/hello/world` → `[\"hello\", \"world\"]`.",
+    "code": "<!-- pages/[...slug].vue -->\n<template><p>{{ $route.params.slug }}</p></template>"
+  },
+  {
+    "id": "nuxt-48",
+    "topic": "Routing (file-based)",
+    "question": "¿Qué son los route groups `(name)` y cómo afectan la URL?",
+    "options": [
+      "pages/(marketing)/about.vue → URL /about; los paréntesis se ignoran en el path.",
+      "La URL incluye /marketing/about",
+      "Los paréntesis se muestran literalmente en la URL",
+      "Solo sirven para crear params de grupo"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`pages/(marketing)/about.vue` → URL `/about` (los paréntesis son ignorados en el path)."
+  },
+  {
+    "id": "nuxt-49",
+    "topic": "Routing (file-based)",
+    "question": "¿Qué es `definePageMeta` y qué limitaciones tiene?",
+    "options": [
+      "Puede leer cualquier ref del componente",
+      "DefinePageMeta es una macro de compilador: no puede referenciar state/refs, sí bindings importados y funciones puras. Meta: alias, keepalive, layout, middleware, name, path, props, validate, transitions.",
+      "Solo permite definir title y description",
+      "Se ejecuta en runtime como una función normal"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`definePageMeta({ ... })` es una **macro de compilador** → no puede referenciar state/refs del componente; sí bindings importados y funciones puras. La meta especial incluye: `alias`, `keepalive`, `layout`, `middleware`, `name`, `path`, `props`, `validate`, transitions."
+  },
+  {
+    "id": "nuxt-50",
+    "topic": "Routing (file-based)",
+    "question": "¿Qué gotcha hay con el elemento raíz de cada página?",
+    "options": [
+      "Las páginas deben tener un único elemento raíz (los comentarios cuentan) o las transiciones fallan y la ruta no renderiza.",
+      "Múltiples raíces siempre funcionan bien",
+      "Los comentarios no afectan al renderizado",
+      "Solo aplica a rutas anidadas, no a las simples"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ Las páginas **deben tener un único elemento raíz** (los comentarios cuentan como elementos) o las transiciones client-side fallan y la ruta no renderiza."
+  },
+  {
+    "id": "nuxt-51",
+    "topic": "Navegación",
+    "question": "¿Cómo funciona `<NuxtLink>`?",
+    "options": [
+      "Solo renderiza un <div> sin navegación",
+      "Hace full page reload en cada click",
+      "Renderiza un <a>, precarga componentes y payloads al entrar en viewport, y permite transiciones sin recarga completa.",
+      "No precarga payloads en ningún caso"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Renderiza un `<a>`, precarga componentes **y payloads** al entrar en viewport, y permite transiciones animadas sin recarga completa."
+  },
+  {
+    "id": "nuxt-52",
+    "topic": "Navegación",
+    "question": "¿Cómo se hace navegación programática con `navigateTo`?",
+    "options": [
+      "Se llama sin return y funciona igual",
+      "Siempre await o return navigateTo (debe encadenarse), especialmente en middleware.",
+      "Debe usarse con window.location siempre",
+      "Solo se puede usar en el cliente"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "**Siempre `await` o `return`** (debe encadenarse), especialmente en middleware.",
+    "code": "<script setup lang=\"ts\">\nfunction go() {\n  return navigateTo({ path: '/search', query: { name: name.value, type: type.value } })\n}\n</script>"
+  },
+  {
+    "id": "nuxt-53",
+    "topic": "Navegación",
+    "question": "¿Qué tipos de route middleware existen?",
+    "options": [
+      "Named (app/middleware/auth.ts con definePageMeta), Global (.global.ts corre en cada cambio de ruta) y anónimo/inline en la página.",
+      "Solo existen los global middleware",
+      "Named y global son exactamente lo mismo",
+      "Los inline no están soportados en Nuxt"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **Named:** `app/middleware/auth.ts`, registrado por página con `definePageMeta({ middleware: 'auth' })`. El nombre es kebab-case.\n- **Global:** `app/middleware/auth.global.ts` — corre en cada cambio de ruta.\n- **Anónimo/inline:** definido directamente en la página.",
+    "code": "export default defineNuxtRouteMiddleware((to, from) => {\n  if (!isAuthenticated()) return navigateTo('/login')\n})"
+  },
+  {
+    "id": "nuxt-54",
+    "topic": "Navegación",
+    "question": "¿Route middleware es lo mismo que server middleware?",
+    "options": [
+      "Son idénticos y corren en las mismas rutas",
+      "No son lo mismo; el route middleware no corre para /api/* ni requests de servidor.",
+      "El route middleware solo corre en /api/*",
+      "El server middleware corre solo en el client"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ Route middleware ≠ server middleware. El route middleware **no** corre para `/api/*` ni requests de servidor."
+  },
+  {
+    "id": "nuxt-55",
+    "topic": "Navegación",
+    "question": "¿Cómo valido rutas con `definePageMeta`?",
+    "options": [
+      "Con una función redirect global",
+      "Con el hook beforeEach de vue-router",
+      "Con una key guards en nuxt.config",
+      "Con el callback validate en definePageMeta: false → 404, o {status, statusText} para customizar."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Se usa el `validate` callback. Return `false` → 404; o `{ status, statusText }` para customizar.",
+    "code": "<script setup lang=\"ts\">\ndefinePageMeta({\n  validate(route) {\n    return typeof route.params.id === 'string' && /^\\d+$/.test(route.params.id)\n  },\n})\n</script>"
+  },
+  {
+    "id": "nuxt-56",
+    "topic": "Data fetching",
+    "question": "¿Cuáles son las tres herramientas de data fetching y sus diferencias?",
+    "options": [
+      "Los tres son exactamente iguales con distinto nombre",
+      "useFetch es para POST y $fetch para GET",
+      "$fetch (ofetch, sin dedup ni SSR-safe), useFetch (wrapper useAsyncData+$fetch para URLs), useAsyncData (envuelve cualquier lógica async con caché SSR-safe).",
+      "useAsyncData solo sirve para cargar imágenes"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Tres herramientas, en poder/control creciente:\n- `$fetch` — `ofetch` de Nuxt, auto-importado. Llamadas client-side/event-driven (submit, POST). **Sin deduplicación, sin handoff SSR.**\n- `useFetch` — Wrapper de `useAsyncData` + `$fetch`. Fetching SSR-safe de URLs en setup.\n- `useAsyncData` — Envuelve **cualquier** lógica async con caché. Al llamar `$fetch` + procesar, o wrapping de capas CMS/third-party.\n\n`useFetch(url)` ≈ `useAsyncData(url, () => event.$fetch(url))`."
+  },
+  {
+    "id": "nuxt-57",
+    "topic": "Data fetching",
+    "question": "¿Por qué `useFetch`/`useAsyncData` son SSR-safe y `$fetch` en setup no?",
+    "options": [
+      "Un $fetch crudo en setup corre dos veces (server+client) → problemas de hydration; useFetch/useAsyncData forwardean datos en el payload.",
+      "$fetch crudo solo corre una vez en el server",
+      "useFetch en realidad corre siempre dos veces",
+      "No hay diferencia en el número de ejecuciones"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Un `$fetch` crudo en setup corre dos veces (server para renderizar HTML + client en hydration) → problemas de hydration y mayor TTI. `useFetch`/`useAsyncData` lo resuelven haciendo forwarding de los datos del server en el **payload**, así el client no re-fetchea en hydration."
+  },
+  {
+    "id": "nuxt-58",
+    "topic": "Data fetching",
+    "question": "¿Cuándo NO usar `useAsyncData`?",
+    "options": [
+      "Sí es ideal para acciones de Pinia",
+      "No uses useAsyncData para efectos secundarios (como acciones de Pinia) por repeticiones con valores nullish; usa callOnce.",
+      "Debe usarse para escribir en la base de datos",
+      "Se usa siempre para mutar el router"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ No uses `useAsyncData` para efectos secundarios (p.ej. acciones de Pinia) — ejecuciones repetidas con valores nullish. Usa `callOnce`."
+  },
+  {
+    "id": "nuxt-59",
+    "topic": "Data fetching",
+    "question": "¿Qué son las versiones `lazy` de los composables de fetch?",
+    "options": [
+      "useLazyFetch ≡ useFetch(url, {lazy:true}) y useLazyAsyncData ≡ useAsyncData(..., {lazy:true}): no bloquean; tú manejas status.",
+      "Las lazy versiones bloquean aún más el SSR",
+      "No exponen el status al componente",
+      "Solo existen para el fetching de imágenes"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- `useLazyFetch` ≡ `useFetch(url, { lazy: true })`\n- `useLazyAsyncData` ≡ `useAsyncData(..., { lazy: true })` — no bloquea; tú manejas `status`."
+  },
+  {
+    "id": "nuxt-60",
+    "topic": "Data fetching",
+    "question": "¿Qué gotcha hay al hacer `await` en llamadas lazy?",
+    "options": [
+      "await en lazy nunca bloquea nada",
+      "Las lazy no se pueden await nunca",
+      "await en lazy bloquea el cliente pero no el server",
+      "await en una llamada lazy aún bloquea SSR, pero en navegación client-side resuelve inmediatamente sin esperar datos; para bloquear, quita lazy."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "⚠️ `await` en una llamada `lazy` aún bloquea SSR, pero en navegación client-side resuelve **inmediatamente** sin esperar datos. Para bloquear en datos reales, quita `lazy`."
+  },
+  {
+    "id": "nuxt-61",
+    "topic": "Data fetching",
+    "question": "¿Cuáles son los valores de retorno compartidos de `useFetch`/`useAsyncData`?",
+    "options": [
+      "Solo devuelven data sin control de estado",
+      "status puede ser failed|done|loading",
+      "data, refresh/execute, clear, error y status; status ∈ idle|pending|success|error; data/error/status son refs Vue.",
+      "Los valores devueltos no son reactivos"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`data`, `refresh`/`execute`, `clear`, `error`, `status`. `status` ∈ `\"idle\" | \"pending\" | \"success\" | \"error\"`. `data`, `error`, `status` son refs Vue (`.value`)."
+  },
+  {
+    "id": "nuxt-62",
+    "topic": "Data fetching",
+    "question": "¿Qué opciones clave tiene `useFetch` (pick, transform, immediate)?",
+    "options": [
+      "pick conserva solo ciertos campos, transform mapea el resultado, immediate:false + execute dispara el fetch manualmente.",
+      "pick elimina el fetch inicial",
+      "transform solo afecta al payload, no los datos",
+      "immediate:false hace que sea server-only"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`pick` solo conserva ciertos campos en el payload; `transform` mapea el resultado completo; `immediate: false` + `execute` para disparar el fetch manualmente.",
+    "code": "<script setup lang=\"ts\">\n// pick: solo conserva estos campos en el payload\nconst { data: mountain } = await useFetch('/api/mountains/everest', {\n  pick: ['title', 'description'],\n})\n\n// transform: mapea el resultado completo\nconst { data: posts } = await useFetch('/api/posts', {\n  transform: (posts) => posts.map(p => ({ id: p.id, title: p.title })),\n})\n\n// immediate:false + execute\nconst { status, execute } = useLazyFetch('/api/comments', { immediate: false })\n</script>"
+  },
+  {
+    "id": "nuxt-63",
+    "topic": "Data fetching",
+    "question": "¿Qué hace la opción `key`, `server`, `immediate`, `watch` y `transform`/`pick`?",
+    "options": [
+      "key no se usa para caché en absoluto",
+      "key (caché), server:false (client-only, data undefined hasta hydration), immediate:false (fetch con execute), watch (re-fetch reactivo), transform/pick.",
+      "server:false corre pre-hydration",
+      "watch no existe como opción en useFetch"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **`key`** — string de caché; usada por `useNuxtData(key)` / `refreshNuxtData(key)`.\n- **`server: false`** — fetch client-only; no corre pre-hydration → `data` es `undefined` hasta hydration.\n- **`immediate: false`** — no fetchea hasta llamar `execute()`.\n- **`watch`** — re-fetchea cuando cambian valores reactivos.\n- **`transform` / `pick`** — forman/achican el resultado; evitan que datos no deseados entren al **payload**, pero **no** evitan el fetch inicial."
+  },
+  {
+    "id": "nuxt-64",
+    "topic": "Data fetching",
+    "question": "¿Qué gotcha hay con `watch` y URLs construidas por template literal?",
+    "options": [
+      "watch sí reconstruye las URLs de template literal",
+      "Solo se puede usar watch con URLs estáticas fijas",
+      "watch no reconstruye URLs por template literal; usa un getter computed o query reactivo.",
+      "El problema solo ocurre con URLs cifradas"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "⚠️ **Gotcha de watch:** observar un valor reactivo **no** reconstruye la URL construida por template literal. Usa un **getter de URL computed** (`useFetch(() => `/api/users/${id.value}`)`) o `query` reactivo."
+  },
+  {
+    "id": "nuxt-65",
+    "topic": "Caché, deduplicación y el payload",
+    "question": "¿Cómo se determina la key de `useFetch` y cómo comparto datos entre componentes?",
+    "options": [
+      "La key es URL + opciones + ubicación. Dos URLs idénticas en componentes distintos tienen keys distintas; comparte pasando la misma key explícita.",
+      "Dos URLs iguales siempre comparten caché",
+      "La key depende solo de la URL",
+      "La key se genera en runtime aleatoriamente"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "**Key de `useFetch`** = URL + opciones de fetch + ubicación en el código fuente. Dos URLs idénticas en *componentes distintos* tienen keys distintas → cada uno fetchea. Para **compartir**, pasa la misma `key` explícita."
+  },
+  {
+    "id": "nuxt-66",
+    "topic": "Caché, deduplicación y el payload",
+    "question": "¿Cómo se genera la key de `useAsyncData` y qué son las keys reactivas?",
+    "options": [
+      "El primer argumento siempre se ignora",
+      "Las keys reactivas no existen en v4",
+      "Solo acepta keys numéricas",
+      "useAsyncData usa su primer argumento string como key; si no, genera una única por ubicación. Keys reactivas: getter computed para re-fetch y limpiar."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "**`useAsyncData`** usa su primer argumento como key (si es string); si no, genera una key única por ubicación. **Keys reactivas** (v4): pasa un getter `computed(...)` — al cambiar, re-fetchea y limpia datos antiguos."
+  },
+  {
+    "id": "nuxt-67",
+    "topic": "Caché, deduplicación y el payload",
+    "question": "¿Qué es el payload y con qué formato se serializa?",
+    "options": [
+      "Se serializa con JSON.stringify y pierde Dates",
+      "El payload se serializa con devalue (Date, Map, Set, RegExp, ref, NuxtError) y se forwardea server→client.",
+      "El payload solo corre en el cliente",
+      "devalue no soporta Set ni Map"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`useNuxtApp().payload` — los datos se serializan con **devalue** (soporta `Date`, `Map`, `Set`, `RegExp`, `ref`, `NuxtError`...), forwardeados server→client."
+  },
+  {
+    "id": "nuxt-68",
+    "topic": "Caché, deduplicación y el payload",
+    "question": "¿Cómo se serializan las respuestas de API routes?",
+    "options": [
+      "Se serializan con devalue como el payload",
+      "Un Date se mantiene como objeto Date",
+      "Las respuestas de API routes se serializan con JSON.stringify (Date → string); sobrescribe con toJSON() o re-parsea en transform.",
+      "JSON.stringify conserva las funciones"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Se serializan con `JSON.stringify` (solo primitivas; un `Date` retornado se vuelve string). Sobrescribe typing/formato con un método `toJSON()`, o devuelve un string serializado y re-parsea en `transform`."
+  },
+  {
+    "id": "nuxt-69",
+    "topic": "State management con useState()",
+    "question": "¿Qué es `useState` y por qué es SSR-friendly?",
+    "options": [
+      "useState es un ref SSR-friendly que sobrevive hydration y se comparte entre componentes con la misma key.",
+      "useState solo sirve en el cliente",
+      "Su valor se resetea en cada hydration",
+      "No es reactivo en absoluto"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`useState<T>(key, init)` es un **`ref` SSR-friendly** — su valor sobrevive al hydration SSR→client y se comparte entre todos los componentes con la misma key.",
+    "code": "// composable auto-importado → estado global, type-safe\nexport const useColor = () => useState<string>('color', () => 'pink')"
+  },
+  {
+    "id": "nuxt-70",
+    "topic": "State management con useState()",
+    "question": "¿Cómo funciona `useState` entre client y server?",
+    "options": [
+      "Se re-ejecuta la función init en cada cliente",
+      "El valor es parte del payload, así el estado del server hidrata en el client sin re-ejecutar los datos de la función init.",
+      "El estado nunca viaja del server al client",
+      "Solo se puede usar con valores primitivos"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "El valor es parte del payload, así que el estado inicializado en el server hidrata en el client **sin re-ejecutar los datos fetcheados por la función init**. Ejemplo:",
+    "code": "<script setup lang=\"ts\">\nconst counter = useState('counter', () => Math.round(Math.random() * 1000))\n</script>"
+  },
+  {
+    "id": "nuxt-71",
+    "topic": "State management con useState()",
+    "question": "¿Por qué nunca debes usar `ref()` a nivel de módulo en el server?",
+    "options": [
+      "ref() a nivel de módulo es seguro en el server",
+      "El estado no se comparte entre requests",
+      "Solo afecta al rendimiento, no a los datos",
+      "ref() a nivel de módulo en server se comparte entre todos los requests → memory leaks/datos entre usuarios; envuélvelo en un composable useX()."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "⚠️ **Regla crítica:** NUNCA `const state = ref()` fuera de `<script setup>`/`setup()` (p.ej. `export const myState = ref({})` a nivel de módulo). En el server ese estado se comparte entre **todos los requests** → memory leaks / datos entre usuarios. Envuélvelo en un composable `useX()`."
+  },
+  {
+    "id": "nuxt-72",
+    "topic": "State management con useState()",
+    "question": "¿Qué limitaciones de serialización tiene el estado de `useState`?",
+    "options": [
+      "Los datos de useState se JSON-serializan: sin clases, funciones ni symbols dentro.",
+      "Se serializan con devalue y soportan clases",
+      "Puedes guardar funciones sin problema",
+      "Los symbols se conservan intactos"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ Los datos de `useState` se **JSON-serializan** — sin clases, funciones ni symbols dentro."
+  },
+  {
+    "id": "nuxt-73",
+    "topic": "State management con useState()",
+    "question": "¿Cómo hago un init async con `callOnce` y `useState`?",
+    "options": [
+      "callOnce es lo mismo que useState",
+      "No puedes inicializar useState async",
+      "Combina useState con callOnce para un init async sin repetir la llamada.",
+      "Se usa fetch en lugar de callOnce"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Combina `useState` con `callOnce` para inicializar de forma async sin repetir la llamada.",
+    "code": "<script setup lang=\"ts\">\nconst config = useState('config')\nawait callOnce(async () => {\n  config.value = await $fetch('https://my-cms.com/api/website-config')\n})\n</script>"
+  },
+  {
+    "id": "nuxt-74",
+    "topic": "State management con useState()",
+    "question": "¿`useState` vs Pinia, cuándo usar cada uno?",
+    "options": [
+      "useState para estado compartido liviano; Pinia para store estructurado con acciones, devtools y ecosistema (npx nuxt module add pinia).",
+      "Pinia se usa solo para un par de refs sueltos",
+      "useState es lo mismo que Pinia con otro nombre",
+      "Pinia no soporta stores ni acciones"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- `useState`: liviano, refs reactivos compartidos; suficiente para estado simple compartido.\n- **Pinia**: la recomendación oficial de Vue para estado real de app — stores, actions, devtools, plugins. Instala con `npx nuxt module add pinia`.\n- Regla: `useState` para unos pocos valores compartidos; **Pinia cuando necesitas un store estructurado con acciones/colecciones/ecosistema**."
+  },
+  {
+    "id": "nuxt-75",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Qué es el server de Nuxt y cómo se estructura el directorio `server/`?",
+    "options": [
+      "El server es Express montado manualmente",
+      "El server es Nitro (sobre h3). server/api (prefijo /api), server/routes (sin prefijo), middleware/, plugins/, utils/ — auto-registrados con HMR y auto-imports.",
+      "Solo hay una carpeta server/api",
+      "No hay auto-imports ni HMR en server/"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "El server de Nuxt es **Nitro** (construido sobre **h3**). Los archivos se auto-registran con HMR y auto-imports.",
+    "code": "server/\n├── api/       → prefijo /api   (api/hello.ts → /api/hello)\n├── routes/    → sin prefijo    (routes/hello.ts → /hello)\n├── middleware/→ corre en cada request antes de las rutas (no debe responder; inspecciona/amplía)\n├── plugins/   → plugins del ciclo de vida de Nitro\n└── utils/     → helpers de servidor auto-importados (alias #server, v4.3+)"
+  },
+  {
+    "id": "nuxt-76",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Cómo defino un handler de API y lo llamo desde la app?",
+    "options": [
+      "Con una función exportada y fetch en el template",
+      "Con registerApiRoute y window.fetch",
+      "Con defineEventHandler y se consume desde la app con useFetch.",
+      "Definiendo rutas en nuxt.config"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Con `defineEventHandler`, luego se consume con `useFetch`.",
+    "code": "// server/api/hello.ts\nexport default defineEventHandler((event) => ({ hello: 'world' }))"
+  },
+  {
+    "id": "nuxt-77",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Se puede mezclar código Vue y código server?",
+    "options": [
+      "Sí es recomendable mezclar ambos",
+      "Solo se prohíbe importar en server",
+      "Puedes importar todo sin restricciones",
+      "No: no importes código Vue en server routes ni server-only en la app (tsconfig server/ separado)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "⚠️ No importes código de la app Vue en server routes, ni código server-only en la app (Nuxt genera tsconfig `server/` separado).",
+    "code": "<script setup lang=\"ts\">\nconst { data } = await useFetch('/api/hello')\n</script>"
+  },
+  {
+    "id": "nuxt-78",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Cómo leo route params en un handler Nitro?",
+    "options": [
+      "Con getRouterParam(event, 'name') para rutas como server/api/hello/[name].ts.",
+      "Con event.params nunca",
+      "Con useRoute() en el handler",
+      "Con buscar en event.url manual"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Con `getRouterParam(event, 'name')` para rutas como `server/api/hello/[name].ts`."
+  },
+  {
+    "id": "nuxt-79",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Cómo funcionan los sufijos de método HTTP en server routes?",
+    "options": [
+      "Los sufijos de método se ignoran",
+      "Sufijos de método test.get.ts/test.post.ts devuelven 405 para otros; catch-all [...].ts → params._, [...slug].ts → params.slug.",
+      "Cualquier método se acepta en todos los archivos",
+      "Catch-all devuelve always 404"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Con sufixo de método: `test.get.ts`, `test.post.ts`, `index.get.ts` — otros métodos devuelven 405. Los catch-all `api/foo/[...].ts` → `event.context.params._`; `[...slug].ts` → `event.context.params.slug`."
+  },
+  {
+    "id": "nuxt-80",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Cuáles son las utilities h3 para body, query, status y errores?",
+    "options": [
+      "readBody(event) (405 en GET), getQuery(event), setResponseStatus/throw createError, useRuntimeConfig(event), parseCookies(event).",
+      "readBody acepta GET sin lanzar error",
+      "getQuery solo funciona con POST",
+      "Los errores se lanzan con throw new Error simple"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **Body:** `await readBody(event)` (lanza 405 en GET). **Query:** `getQuery(event)`.\n- **Status codes:** `setResponseStatus(event, 202)`, o `throw createError({ status: 400, statusText: '...' })`.\n- **Runtime config:** `useRuntimeConfig(event)`.\n- **Cookies:** `parseCookies(event)`."
+  },
+  {
+    "id": "nuxt-81",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Cómo hago llamadas server-to-server y trabajo en background?",
+    "options": [
+      "$fetch plano forwardea el contexto igual",
+      "No hay forma de correr código en background",
+      "event.$fetch forwardea contexto/headers; event.waitUntil para background; useStorage para server storage (drivers unstorage).",
+      "El storage de server no existe en Nitro"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **Forwarding de contexto/headers en llamadas server-to-server:** `event.$fetch('/api/forwarded')` (no el `$fetch` plano).\n- **Background work:** `event.waitUntil(promise)` — corre async después de la respuesta.\n- **Server storage:** `useStorage('redis').setItem(...)` / `getKeys()`; configurado con `nitro.storage` (drivers unstorage)."
+  },
+  {
+    "id": "nuxt-82",
+    "topic": "Server routes con Nitro (server/)",
+    "question": "¿Qué debe hacer (y no hacer) el middleware de servidor?",
+    "options": [
+      "Corre antes de todas las rutas; no debe responder ni cerrar la request, solo inspeccionar/ampliar contexto o lanzar error.",
+      "Puede responder y cerrar la request normalmente",
+      "Se ejecuta después de las rutas",
+      "Solo funciona en el cliente"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Corre antes de todas las rutas. **No debe responder ni cerrar la request** — solo inspeccionar/ampliar contexto o lanzar error.",
+    "code": "// server/middleware/auth.ts\nexport default defineEventHandler((event) => {\n  event.context.auth = { user: 123 }\n})"
+  },
+  {
+    "id": "nuxt-83",
+    "topic": "Errores",
+    "question": "¿Cuáles son las fuentes de error posibles en Nuxt?",
+    "options": [
+      "Solo existen errores de red del browser",
+      "Los chunks JS nunca fallan",
+      "Los plugins no pueden lanzar errores",
+      "Ciclo de render de Vue (SSR+CSR), arranque de app (plugins, montaje), ciclo de vida de Nitro y fallos de carga de chunks JS (auto-hard-reload configurable)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Ciclo de render de Vue (SSR+CSR), arranque de app (plugins, hooks de montaje), ciclo de vida de Nitro, y fallos de carga de chunks JS (Nuxt auto-hard-reload en error de chunk; configurable con `experimental.emitRouteChunkError`)."
+  },
+  {
+    "id": "nuxt-84",
+    "topic": "Errores",
+    "question": "¿Cuáles son las utilities clave de manejo de errores?",
+    "options": [
+      "Solo existe useError para todo",
+      "useError() (error global), createError(err) (para lanzarse), showError (página fullscreen, prefiere throw createError) y clearError({redirect?}).",
+      "createError sirve para mostrar toast",
+      "clearError nunca redirige"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **`useError()`** → `Ref<Error | { url, status, statusText, message, description, data }>` — el error global manejado.\n- **`createError(err)`** → retorna un Error con metadata, pensado para **lanzarse**. Usable en Vue y Server.\n- **`showError(err)`** → dispara una página de error fullscreen (prefiere `throw createError()`).\n- **`clearError({ redirect? })`** → limpia el error, opcionalmente redirigiendo."
+  },
+  {
+    "id": "nuxt-85",
+    "topic": "Errores",
+    "question": "¿Cuál es el comportamiento de `throw createError({...})` en server y client?",
+    "options": [
+      "Siempre es fatal en client",
+      "En server es no-fatal siempre",
+      "En server dispara página fullscreen; en client es no-fatal por defecto, con fatal:true dispara la página fullscreen.",
+      "fatal no existe como opción"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **Server-side:** dispara **página de error fullscreen** (se limpia con `clearError`).\n- **Client-side:** no fatal por defecto (lo manejas tú); con `fatal: true` dispara la página fullscreen. Ejemplo:",
+    "code": "<!-- pages/movies/[slug].vue -->\n<script setup lang=\"ts\">\nconst route = useRoute()\nconst { data } = await useFetch(`/api/movies/${route.params.slug}`)\nif (!data.value) {\n  throw createError({ status: 404, statusText: 'Page Not Found' })\n}\n</script>"
+  },
+  {
+    "id": "nuxt-86",
+    "topic": "Errores",
+    "question": "¿Qué restricciones tiene `statusText`?",
+    "options": [
+      "statusText debe ser corto HTTP-compliant (ASCII, sin saltos de línea); usa message para descripciones detalladas.",
+      "statusText puede tener saltos de línea",
+      "Puede contener cualquier carácter Unicode",
+      "statusText se usa para descripciones largas"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ `statusText` debe ser un status text corto HTTP-compliant (ASCII, sin saltos de línea). Usa `message` para descripciones detalladas/multi-línea/no-ASCII."
+  },
+  {
+    "id": "nuxt-87",
+    "topic": "Errores",
+    "question": "¿Cómo creo una página de error custom `error.vue`?",
+    "options": [
+      "error.vue lee el error del router",
+      "error.vue recibe el error como prop de tipo NuxtError y usa clearError.",
+      "Recibe el error como un string",
+      "No puede limpiar el error"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Recibe el error como prop de tipo `NuxtError` y usa `clearError`.",
+    "code": "<script setup lang=\"ts\">\nimport type { NuxtError } from '#app'\nconst props = defineProps({ error: Object as () => NuxtError })\nconst handleError = () => clearError({ redirect: '/' })\n</script>\n<template>\n  <div><h2>{{ error?.status }}</h2><button @click=\"handleError\">Clear errors</button></div>\n</template>"
+  },
+  {
+    "id": "nuxt-88",
+    "topic": "Errores",
+    "question": "¿Qué gotchas hay sobre la página de error custom?",
+    "options": [
+      "La página de error es un page load separado (el middleware corre de nuevo); si un plugin lanzó, useRouter puede fallar hasta clearError; con Accept:application/json devuelve JSON.",
+      "La página de error reutiliza el mismo page load",
+      "El middleware no vuelve a correr nunca",
+      "Nunca devuelve JSON aunque se pida"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ La página de error es un **page load separado** — el middleware corre de nuevo. Si un plugin lanzó, `$route`/`useRouter` pueden no funcionar hasta limpiar el error. Un error fatal retorna **JSON** si la request lleva `Accept: application/json`."
+  },
+  {
+    "id": "nuxt-89",
+    "topic": "Errores",
+    "question": "¿Cómo capturo errores globales de Vue y manejo errores locales?",
+    "options": [
+      "No se pueden capturar errores globales de Vue",
+      "NuxtErrorBoundary reemplaza toda la página",
+      "Global con vueApp.config.errorHandler o el hook vue:error; local client-side sin reemplazar la página con <NuxtErrorBoundary>.",
+      "Solo existe el hook vue:error, no errorHandler"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Para captura global se usa `vueApp.config.errorHandler` o el hook `vue:error`. Para errores locales client-side sin reemplazar toda la página, usa `<NuxtErrorBoundary>`.",
+    "code": "// plugins/error-handler.ts\nexport default defineNuxtPlugin((nuxtApp) => {\n  nuxtApp.vueApp.config.errorHandler = (error, instance, info) => { /* report */ }\n  nuxtApp.hook('vue:error', (error, instance, info) => { /* report */ })\n})"
+  },
+  {
+    "id": "nuxt-90",
+    "topic": "Errores",
+    "question": "¿Cómo se usa `<NuxtErrorBoundary>`?",
+    "options": [
+      "Siempre reemplaza toda la página",
+      "Maneja errores client localmente sin reemplazar la página, vía su slot #error con {error, clearError}.",
+      "Solo captura errores del servidor",
+      "No expone ningún slot"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Permite manejar errores client **localmente** sin reemplazar toda la página, con su slot `#error`.",
+    "code": "<NuxtErrorBoundary @error=\"logError\">\n  <template #error=\"{ error, clearError }\">\n    {{ error }} <button @click=\"clearError\">Clear</button>\n  </template>\n</NuxtErrorBoundary>"
+  },
+  {
+    "id": "nuxt-91",
+    "topic": "Auto-imports, composables, plugins, components (DX)",
+    "question": "¿Cómo funcionan los auto-imports en Nuxt?",
+    "options": [
+      "Requiere imports explícitos siempre",
+      "Solo auto-importa componentes, no composables",
+      "No hay tree-shaking en los auto-imports",
+      "Auto-importa componentes, composables (prefijo use*), APIs Vue y utils desde sus directorios, sin imports explícitos y tree-shaken; debe seguirse la convención de nombres."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Nuxt auto-importa componentes, composables (prefijo `use*`), APIs de Vue (`ref`, `computed`, `watch`) y funciones utilidad desde sus directorios — sin imports explícitos, y tree-shaken. Es tu responsabilidad seguir las **convenciones de nombres** para que el auto-import resuelva."
+  },
+  {
+    "id": "nuxt-92",
+    "topic": "Auto-imports, composables, plugins, components (DX)",
+    "question": "¿Cómo se registran y nombran los componentes?",
+    "options": [
+      "Desde components/ (bajo app/ en v4.3+), registro automático, nombrado PascalCase con prefijo por ruta: foo/Bar.vue → <FooBar/>.",
+      "Los componentes se registran manualmente en main.js",
+      "El nombrado es kebab-case siempre",
+      "Solo se reconocen componentes en la raíz"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Desde el directorio `components/` (bajo `app/` en v4.3+): **registro automático**. Nombrado **PascalCase** con prefijo por ruta: `app/components/foo/Bar.vue` → `<FooBar />`."
+  },
+  {
+    "id": "nuxt-93",
+    "topic": "Auto-imports, composables, plugins, components (DX)",
+    "question": "¿Cómo creo mis propios composables?",
+    "options": [
+      "Los composables van en utils/ sin convención",
+      "Crea tus composables en composables/ con la convención de nombre use* para auto-importación.",
+      "Debes importarlos manualmente siempre",
+      "Se definen en nuxt.config"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Crea tus composables en `composables/` con la convención de nombre `use*` para que se auto-importen."
+  },
+  {
+    "id": "nuxt-94",
+    "topic": "Auto-imports, composables, plugins, components (DX)",
+    "question": "¿Cómo funcionan los plugins y cómo se ordenan?",
+    "options": [
+      "Solo corren en el server",
+      "plugins/ corre en client, server o ambos según sufijo (.client/.server); usa useNuxtApp().provide y nuxtApp.hook; se ordena con array order o prefijo 01.xxx.",
+      "Los sufijos .client/.server no existen",
+      "El orden está fijado y no se puede cambiar"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "El directorio `plugins/` corre en client, server o ambos según el sufijo (`.client`, `.server`). Usa `useNuxtApp().provide`, `nuxtApp.hook(...)`. Orden: array `order` o prefijo de nombre (`01.xxx`).",
+    "code": "// app/plugins/test.ts\nexport default defineNuxtPlugin((nuxtApp) => {\n  nuxtApp.hook('page:start', () => { /* ... */ })\n})"
+  },
+  {
+    "id": "nuxt-95",
+    "topic": "Auto-imports, composables, plugins, components (DX)",
+    "question": "¿Cómo se definen los middleware de rutas en este contexto?",
+    "options": [
+      "Con defineEventHandler y return",
+      "Solo con sufijos .client",
+      "Con defineNuxtRouteMiddleware, sufijo .global para global, devolviendo navigateTo o abortNavigation.",
+      "Los middleware no pueden navegar"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Con `defineNuxtRouteMiddleware`, sufijo `.global` para global, devuelve `navigateTo` o `abortNavigation`. (Ver sección 8.)"
+  },
+  {
+    "id": "nuxt-96",
+    "topic": "Auto-imports, composables, plugins, components (DX)",
+    "question": "¿Cómo se usan los layouts?",
+    "options": [
+      "Los layouts se definen en pages/",
+      "Los layouts no usan <slot/>",
+      "Se setean solo con la prop layout en app.vue",
+      "Desde layouts/, con definePageMeta({layout}) y <NuxtLayout> + <slot/>."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Desde el directorio `layouts/`, con `definePageMeta({ layout: 'name' })`, `<NuxtLayout>` + `<slot />`. (Ver sección 5.)"
+  },
+  {
+    "id": "nuxt-97",
+    "topic": "Módulos",
+    "question": "¿Qué son los módulos de Nuxt?",
+    "options": [
+      "Extienden el núcleo y simplifican integraciones (@nuxt/content, @nuxt/ui, @pinia/nuxt...). Publicados (npm) o locales (inline en modules o directorio modules/).",
+      "Son solo plugins de CSS",
+      "Solo existen módulos publicados, no locales",
+      "Se instalan como theme en nuxt.config"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "El sistema de módulos extiende el núcleo de Nuxt y simplifica integraciones (`@nuxt/content`, `@nuxt/image`, `@nuxt/ui`, `@pinia/nuxt`, Tailwind). El ecosistema vive en `nuxt.com/modules`. Hay dos tipos: publicados (npm) y **locales** — inline en el array `modules` del nuxt.config o en el directorio `modules/`."
+  },
+  {
+    "id": "nuxt-98",
+    "topic": "Módulos",
+    "question": "¿Cómo se instalan y configuran módulos?",
+    "options": [
+      "Se instalan con vue add alias",
+      "En el array modules del nuxt.config, con strings o arrays [nombre, opciones].",
+      "Se registran en el package.json con un array",
+      "Solo pueden ser strings sin opciones"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "En el array `modules` del nuxt.config, con strings o arrays `[nombre, opciones]`.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  modules: [\n    '@nuxt/content',\n    '@pinia/nuxt',\n    ['@nuxtjs/sitemap', { hostname: 'https://example.com' }],\n  ],\n})"
+  },
+  {
+    "id": "nuxt-99",
+    "topic": "Módulos",
+    "question": "¿Cómo se crea un módulo con `defineNuxtModule`?",
+    "options": [
+      "La función plana es la recomendada",
+      "No se necesita ningún wrapper para módulos locales",
+      "DefineNuxtModule de @nuxt/kit (con meta, defaults, hooks, setup); se desaconseja la función plana de bajo nivel.",
+      "defineNuxtModule no acepta meta"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Lo bajo-nivel es una función `(inlineOptions, nuxt) => {}` — pero los docs **desaconsejan** esto y recomiendan `defineNuxtModule` de `@nuxt/kit`.",
+    "code": "import { defineNuxtModule } from '@nuxt/kit'\n\nexport default defineNuxtModule({\n  meta: {\n    name: '@nuxtjs/example',    // nombre del paquete npm\n    configKey: 'sample',        // key de opciones en nuxt.config\n    compatibility: { nuxt: '>=3.0.0' },\n  },\n  defaults: {},                 // opciones por defecto\n  hooks: {},                    // shorthand: registra hooks de Nuxt\n  setup (moduleOptions, nuxt) {\n    // tu lógica de módulo\n  },\n})"
+  },
+  {
+    "id": "nuxt-100",
+    "topic": "Módulos",
+    "question": "¿Qué hace `defineNuxtModule` por ti?",
+    "options": [
+      "Merge de defaults + opciones de meta.configKey, type hints, instala el módulo una sola vez, auto-registra hooks y comprueba compatibilidad.",
+      "Instala el módulo cada vez que se renderiza",
+      "No hace merge de defaults",
+      "Ignora la compatibilidad de versiones"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Merge de `defaults` + opciones de `meta.configKey`, type hints, **instala el módulo una sola vez**, auto-registra hooks, comprueba compatibilidad."
+  },
+  {
+    "id": "nuxt-101",
+    "topic": "Módulos",
+    "question": "¿Qué es el código runtime (`src/runtime/`) de un módulo?",
+    "options": [
+      "Los módulos corren en el runtime de la app",
+      "El código runtime va en la raíz del módulo",
+      "Los módulos no pueden inyectar runtime",
+      "Los módulos corren en build time; para inyectar runtime usan un directorio runtime/ (componentes/composables/plugins para Vue y para Nitro, estilos, imágenes)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Los módulos corren en build time y no son parte del runtime de la app. Para inyectar código runtime, los módulos usan un directorio `runtime/`: para la app Vue (componentes, composables, plugins Nuxt), para Nitro (API routes, middleware, Nitro plugins), y otros (estilos, imágenes)."
+  },
+  {
+    "id": "nuxt-102",
+    "topic": "Módulos",
+    "question": "¿Qué gotchas hay con los módulos publicados?",
+    "options": [
+      "Pueden usar auto-imports libremente",
+      "Los módulos publicados no pueden usar auto-imports para runtime assets (deben importar de #imports); moduleDependencies ajusta config pero no garantiza orden.",
+      "moduleDependencies garantiza el orden de ejecución",
+      "Los módulos publicados son idénticos a los locales"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ Los módulos publicados **no pueden usar auto-imports** para runtime assets — los imports dentro de `node_modules` están deshabilitados; el código runtime debe importar explícitamente de `#imports` o similar. ⚠️ `moduleDependencies` ajusta la *configuración* de otros módulos pero no garantiza orden de ejecución."
+  },
+  {
+    "id": "nuxt-103",
+    "topic": "Nitro como motor de servidor",
+    "question": "¿Qué es Nitro como motor de servidor?",
+    "options": [
+      "Nitro es un framework de frontend",
+      "Nitro usa wundergraph http",
+      "Nitro es el motor de server que impulsa Nuxt (proyecto agnóstico, nitro.build); usa h3 como framework HTTP y unstorage como capa de storage.",
+      "Nitro no es parte de Nuxt"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Nitro es el motor de server que impulsa Nuxt. Proyecto agnóstico de framework (`nitro.build`) que Nuxt incluye. Todo lo server-side — SSR, server routes/API, middleware, edge — fluye por Nitro. Usa **h3** como framework HTTP y **unstorage** como capa de storage."
+  },
+  {
+    "id": "nuxt-104",
+    "topic": "Nitro como motor de servidor",
+    "question": "¿Cuáles son las características clave de Nitro?",
+    "options": [
+      "Cross-platform, serverless out-of-the-box, API routes vía h3, code-splitting automático, modo híbrido, typed API routes y server standalone (.output/ independiente).",
+      "Requiere Node.js obligatoriamente",
+      "No soporta serverless ni edge",
+      "El .output depende de node_modules"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "- **Cross-platform:** Node.js, browsers, service workers, Deno, Cloudflare Workers, Netlify Edge, etc.\n- **Serverless out-of-the-box:** genera artefacto desplegable para runtimes serverless/edge sin config extra.\n- **API routes** vía h3.\n- **Code-splitting automático** y chunks async (solo los necesarios por request — importante para cold-start).\n- **Modo híbrido** — mezcla rutas estáticas + serverless en una app.\n- **Typed API routes:** cuando un handler retorna un valor, Nitro genera tipos TS → `$fetch()`/`useFetch()` con autocompletado.\n- **Servidor standalone:** el output `.output/` es independiente de `node_modules` (a diferencia de Nuxt 2, que requería `nuxt start` con núcleo presente)."
+  },
+  {
+    "id": "nuxt-105",
+    "topic": "Nitro como motor de servidor",
+    "question": "¿Cómo se comporta `$fetch` en browser vs server?",
+    "options": [
+      "En el server hace también un HTTP extra",
+      "En el browser llama al handler directo",
+      "No parsea JSON automáticamente",
+      "En el browser hace HTTP real; en el server llama al handler directamente saltando el round-trip; basado en ofetch."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "`$fetch` es global. En el **browser** hace un HTTP real al server; en el **server** llama al handler **directamente, saltando un round-trip HTTP extra**. Basado en `ofetch` (parseo JSON automático, `Content-Type` correcto)."
+  },
+  {
+    "id": "nuxt-106",
+    "topic": "Nitro como motor de servidor",
+    "question": "¿Cuáles son las recetas h3 comunes?",
+    "options": [
+      "No existen helpers h3, todo manual",
+      "getRouterParam, readBody/readValidatedBody, getQuery/getValidatedQuery, parseCookies, throw createError, setResponseStatus, sendRedirect, useRuntimeConfig, event.$fetch, event.waitUntil, fromNodeMiddleware.",
+      "readBody solo para GET",
+      "Las cookies se leen con getCookieName"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "| Concern | Helper |\n|---|---|\n| Route params `[name]` | `getRouterParam(event, 'name')` |\n| Body | `readBody(event)` / `readValidatedBody` (Zod) |\n| Query | `getQuery(event)` / `getValidatedQuery` |\n| Cookies | `parseCookies(event)` |\n| Errores | `throw createError({ status, statusText })` |\n| Status | `setResponseStatus(event, 202)` |\n| Redirect | `await sendRedirect(event, '/to', 302)` |\n| Runtime config | `useRuntimeConfig(event)` |\n| Forward headers+ctx | `event.$fetch('/api/...')` |\n| Background tasks | `event.waitUntil(promise)` |\n| Middleware Node legacy | `fromNodeMiddleware((req,res,next) => ...)` |"
+  },
+  {
+    "id": "nuxt-107",
+    "topic": "Nitro como motor de servidor",
+    "question": "¿Qué gotchas hay al mezclar código Vue y Nitro?",
+    "options": [
+      "Nunca mezcles código Vue y Nitro; usa shared/ para código común; #server solo funciona dentro de server/; sufijos de método devuelven 405 y readBody en GET lanza 405.",
+      "Es seguro importar componentes Vue en server/",
+      "#server funciona desde el cliente",
+      "readBody en GET no lanza error"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ **Nunca mezcles código Vue y Nitro.** No importes componentes/composables/utils de la app en `server/`, ni código server-only en la app. Usa `shared/` para código que corre en ambos. ⚠️ El alias **`#server`** (v4.3+) funciona **solo dentro de** `server/`. Importarlo desde client da error. ⚠️ Los archivos con sufijo de método (`test.get.ts`) devuelven 405 para otros métodos; `readBody` en GET lanza 405."
+  },
+  {
+    "id": "nuxt-108",
+    "topic": "Despliegue",
+    "question": "¿Cuál es la diferencia entre `nuxt build` y `nuxt generate`?",
+    "options": [
+      "Generate incluye el server en el output",
+      "nuxt build → server Nitro + client (con preset Node da server ejecutable); nuxt generate (=build --prerender) → HTML estático sin server, sin endpoints.",
+      "Build siempre genera solo estático",
+      "Ambos son idénticos"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Nuxt se despliega a un **server Node.js**, **hosting estático** (prerender) o **serverless/edge (CDN)**. `nuxt build` → construye el server Nitro + client; con preset Node da un server ejecutable. `nuxt generate` (= `nuxt build --prerender`) → prerender de cada ruta como HTML estático (SSG). **Sin server incluido** → no puedes usar server endpoints después."
+  },
+  {
+    "id": "nuxt-109",
+    "topic": "Despliegue",
+    "question": "¿Cómo se lanza el server Node.js con el preset por defecto `node-server`?",
+    "options": [
+      "Con node .output/server/index.mjs; env: NITRO_PORT/PORT (3000), NITRO_HOST (0.0.0.0); NITRO_PRESET=node_cluster para multi-proceso.",
+      "Con npm start en la raíz",
+      "El preset default es static",
+      "No puedes configurar el puerto"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Con `node .output/server/index.mjs`. Env vars: `NITRO_PORT`/`PORT` (default 3000), `NITRO_HOST`/`HOST` (default `0.0.0.0`), opcional `NITRO_SSL_CERT`/`NITRO_SSL_KEY` (normalmente usa un reverse proxy). **Cluster mode:** `NITRO_PRESET=node_cluster` para multi-proceso vía el módulo cluster de Node.",
+    "code": "NODE_ENV=production node .output/server/index.mjs"
+  },
+  {
+    "id": "nuxt-110",
+    "topic": "Despliegue",
+    "question": "¿Qué gotcha hay con `NODE_ENV` y los warnings de Vue Router?",
+    "options": [
+      "NODE_ENV debe quedar vacío",
+      "Los warnings de dev son solo de render",
+      "Pon NODE_ENV=production, si no los warnings dev de Vue Router inundan los logs.",
+      "NODE_ENV no afecta a los logs"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "⚠️ Pon `NODE_ENV=production` — de lo contrario los mensajes de warning dev de Vue Router inundan los logs."
+  },
+  {
+    "id": "nuxt-111",
+    "topic": "Despliegue",
+    "question": "¿Cómo funciona el hosting estático (preset `static`) y sus fallbacks?",
+    "options": [
+      "generate genera endpoints de API",
+      "SSG con ssr:true (default para generate) genera fallbacks /200.html y /404.html; ssr:false estático SPA es index.html + bundles y pierde SEO.",
+      "Los fallbacks 200/404 no se generan nunca",
+      "ssr:false estático conserva todo el SEO"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "- **SSG con `ssr: true`** (default para `nuxt generate`): prerender en build; también genera fallbacks `/200.html` y `/404.html`.\n- **`ssr: false` estático tipo SPA:** un único `index.html` + bundles JS. Pierde casi todo el SEO.\n- `200.html` = sirve paths sin match cuando el router del client debe manejar la URL; `404.html` = status 404 pero aún carga la app."
+  },
+  {
+    "id": "nuxt-112",
+    "topic": "Despliegue",
+    "question": "¿Cómo añado el fallback explícito si uso route rules con `nuxt build`?",
+    "options": [
+      "Si usas route rules para prerender con nuxt build, añade el fallback explícito (ej. '/200.html': {prerender:true}); un build plano sin prerender no los emite.",
+      "El build plano siempre emite los fallbacks",
+      "No puedes prerender el fallback con route rules",
+      "Los fallbacks no son necesarios nunca"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Si usas route rules para prerender rutas seleccionadas con `nuxt build`, añade el fallback explícitamente. ⚠️ Un `nuxt build` plano sin prerender **no** emite los fallbacks.",
+    "code": "export default defineNuxtConfig({\n  routeRules: { '/200.html': { prerender: true } },\n})"
+  },
+  {
+    "id": "nuxt-113",
+    "topic": "Despliegue",
+    "question": "¿Cómo se configuran los presets serverless & edge?",
+    "options": [
+      "Los presets se guardan en package.json",
+      "Con nitro.preset en nuxt.config o la env var NITRO_PRESET en build (netlify, vercel, cloudflare/cloudflare-pages, node-server, node_cluster, static...).",
+      "NITRO_PRESET solo se lee en runtime",
+      "No existe preset static ni edge"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Se setea con `nuxt.config` `nitro.preset` o env var en build. Presets: `netlify`, `vercel`, `vercel-edge`, `cloudflare`/`cloudflare-pages`, `netlify-edge`, `node-server`, `node_cluster`, `static`.",
+    "code": "NITRO_PRESET=netlify nuxt build"
+  },
+  {
+    "id": "nuxt-114",
+    "topic": "Despliegue",
+    "question": "¿Qué contiene el directorio `.output/`?",
+    "options": [
+      "Solo contiene un README y node_modules",
+      "No hay ningún entrypoint en el output",
+      "server/index.mjs (entry runtime Nitro) y public/ (assets estáticos, HTML, JS, prerendered y _payload.json).",
+      "public/ contiene el código del server"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- `server/index.mjs` — el entry runtime de Nitro (preset Node).\n- `public/` — assets estáticos (HTML, bundles JS, images, páginas prerendered, `_payload.json`)."
+  },
+  {
+    "id": "nuxt-115",
+    "topic": "Despliegue",
+    "question": "¿Qué gotchas hay al desplegar detrás de Cloudflare?",
+    "options": [
+      "Desactiva Rocket Loader (Speed) y Email Address Obfuscation (Security) en Cloudflare para evitar errores de hydration.",
+      "Activa estas opciones para mejor rendimiento",
+      "No afectan al renderizado",
+      "Solo afecta a la CDN, no a Nuxt"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "⚠️ Desactiva **\"Rocket Loader\"** (Speed) y **\"Email Address Obfuscation\"** (Security) — la inyección/modificación de scripts puede causar re-renders o errores de hydration."
+  },
+  {
+    "id": "nuxt-116",
+    "topic": "Testing",
+    "question": "¿Cómo se instala el stack de testing de Nuxt?",
+    "options": [
+      "Usa jest por defecto sin instalar nada",
+      "No se necesitan peers para el DOM",
+      "Se usa mocha exclusivamente",
+      "Instala @nuxt/test-utils (peer deps: happy-dom o jsdom, y vitest/cucumber/jest/playwright como runner)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Tests E2E + unit de primera clase vía **`@nuxt/test-utils`**. Peer deps opcionales: `happy-dom` **o** `jsdom` para el DOM de runtime; `vitest`/`cucumber`/`jest`/`playwright` como runner E2E.",
+    "code": "npm i -D @nuxt/test-utils vitest @vue/test-utils happy-dom playwright-core"
+  },
+  {
+    "id": "nuxt-117",
+    "topic": "Testing",
+    "question": "¿Cómo se configura el setup de unit tests?",
+    "options": [
+      "defineVitestProject es para E2E node",
+      "Se añade el módulo @nuxt/test-utils/module y defineVitestProject (solo para el entorno nuxt); los E2E usan un proyecto node normal.",
+      "El módulo se instala en el client",
+      "Los unit tests usan py test"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Se añade el módulo de test-utils y se define un proyecto Vitest con el helper `defineVitestProject` (solo para el entorno **`nuxt`**). Los tests E2E usan un proyecto `node` normal.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({\n  modules: ['@nuxt/test-utils/module'],\n})"
+  },
+  {
+    "id": "nuxt-118",
+    "topic": "Testing",
+    "question": "¿Cómo se configura `vitest.config.ts` con proyectos unit, e2e y nuxt?",
+    "options": [
+      "Se usa para todos los proyectos igual",
+      "El entorno nuxt no necesita vitest",
+      "defineVitestProject solo para el entorno nuxt; unit y e2e usan proyectos node normales.",
+      "Todos los tests corren en nuxt"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Se usa `defineVitestProject` solo para el entorno `nuxt`. Los tests E2E usan un proyecto `node` normal.",
+    "code": "// vitest.config.ts\nimport { defineConfig } from 'vitest/config'\nimport { defineVitestProject } from '@nuxt/test-utils/config'\n\nexport default defineConfig({\n  test: {\n    projects: [\n      { test: { name: 'unit', include: ['test/unit/*.{test,spec}.ts'], environment: 'node' } },\n      { test: { name: 'e2e',  include: ['test/e2e/*.{test,spec}.ts'],  environment: 'node' } },\n      await defineVitestProject({\n        test: { name: 'nuxt', include: ['test/nuxt/*.{test,spec}.ts'], environment: 'nuxt' },\n      }),\n    ],\n  },\n})"
+  },
+  {
+    "id": "nuxt-119",
+    "topic": "Testing",
+    "question": "¿Qué gotcha hay con `mockNuxtImport`?",
+    "options": [
+      "Crea múltiples mocks por import automáticamente",
+      "mockNuxtImport es una macro hoisted (vi.mock): un mock por import por archivo; usa vi.hoisted para variar entre tests.",
+      "No es una macro y se puede llamar en runtime",
+      "Vi.hoisted no existe"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ `mockNuxtImport` es una macro hoisted (`vi.mock`) → un mock por import por archivo. Usa `vi.hoisted` para variar implementaciones entre tests."
+  },
+  {
+    "id": "nuxt-120",
+    "topic": "Testing",
+    "question": "¿Cuáles son los helpers de `@nuxt/test-utils/runtime`?",
+    "options": [
+      "Solo existe mountSuspended",
+      "No hay forma de mockear endpoints",
+      "mountSuspended (wrap de mount), renderSuspended (testing-library), mockNuxtImport, mockComponent y registerEndpoint para mockear endpoints Nitro.",
+      "mountSuspended no acepta componentes"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "- **`mountSuspended`** — monta cualquier componente en el entorno Nuxt (async setup + injects de plugins). Envuelve `mount` de `@vue/test-utils`.\n- **`renderSuspended`** — igual pero con `@testing-library/vue` (`screen`, `fireEvent`).\n- **`mockNuxtImport`** — mock de un auto-import Nuxt (p.ej. `useState`).\n- **`mockComponent`** — mock por nombre PascalCase, ruta relativa o alias.\n- **`registerEndpoint(url, { method, handler, once })`** — mock de endpoints Nitro."
+  },
+  {
+    "id": "nuxt-121",
+    "topic": "Testing",
+    "question": "¿Cómo uso `mountSuspended`?",
+    "options": [
+      "Monta un componente en el entorno Nuxt importándolo desde #components.",
+      "Solo importa desde código plano",
+      "Se usa con render() de Vue",
+      "No permite async setup"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Monta un componente en el entorno Nuxt importándolo desde `#components`.",
+    "code": "import { mountSuspended } from '@nuxt/test-utils/runtime'\nimport { SomeComponent } from '#components'\n\nit('can mount some component', async () => {\n  const component = await mountSuspended(SomeComponent)\n  expect(component.text()).toContain('This is an auto-imported component')\n})"
+  },
+  {
+    "id": "nuxt-122",
+    "topic": "Testing",
+    "question": "¿Pueden coexistir `@nuxt/test-utils/runtime` y `/e2e` en el mismo archivo?",
+    "options": [
+      "Pueden mezclarse libremente en un archivo",
+      "@nuxt/test-utils/runtime y /e2e no pueden coexistir en el mismo archivo; separa en archivos distintos.",
+      "Solo /e2e importa de #components",
+      "Se deben combinar siempre juntos"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "⚠️ `@nuxt/test-utils/runtime` y `/e2e` **no pueden coexistir en el mismo archivo** — separa en archivos distintos."
+  },
+  {
+    "id": "nuxt-123",
+    "topic": "Testing",
+    "question": "¿Cuándo usar `@vue/test-utils` standalone?",
+    "options": [
+      "Si los componentes no dependen de composables/auto-imports de Nuxt, usa @vue/test-utils con vitest + happy-dom + @vitejs/plugin-vue.",
+      "Siempre debes usar @nuxt/test-utils",
+      "No se puede usar @vue/test-utils",
+      "Requiere playwright para unit"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Si los componentes no dependen de composables/auto-imports de Nuxt, usa `@vue/test-utils` con `vitest` + `happy-dom` + `@vitejs/plugin-vue`.",
+    "code": "import { describe, expect, it } from 'vitest'\nimport { mount } from '@vue/test-utils'\nimport HelloWorld from './HelloWorld.vue'\n\ndescribe('HelloWorld', () => {\n  it('renders properly', () => {\n    const wrapper = mount(HelloWorld)\n    expect(wrapper.text()).toContain('Hello world')\n  })\n})"
+  },
+  {
+    "id": "nuxt-124",
+    "topic": "Testing",
+    "question": "¿Cómo se escriben tests E2E con `@nuxt/test-utils/e2e`?",
+    "options": [
+      "Usa mount de vue-test-utils",
+      "Usa setup para arrancar el entorno y $fetch para atacar el server.",
+      "No hay helper setup en /e2e",
+      "Se ataca el server con axios"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Usa `setup` para arrancar el entorno y `$fetch` para atacar el server.",
+    "code": "import { describe, test } from 'vitest'\nimport { $fetch, setup } from '@nuxt/test-utils/e2e'\n\ndescribe('My test', async () => {\n  await setup({ setupTimeout: 10000 })\n  test('my test', () => { /* ... */ })\n})"
+  },
+  {
+    "id": "nuxt-125",
+    "topic": "Testing",
+    "question": "¿Qué opciones soporta `setup` de E2E?",
+    "options": [
+      "rootDir, configFile, setupTimeout, build (true), server, port, host, browser (Playwright), runner. La app global se inicializa una vez — no mutes estado global entre tests.",
+      "La app se reinicia en cada test",
+      "No puedes apuntar a un server ya desplegado",
+      "La opción host no existe"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`rootDir`, `configFile`, `setupTimeout`, `build` (default true), `server`, `port`, `host` (apunta a un server ya desplegado), `browser` (Playwright), `runner`. ⚠️ La app global de Nuxt se inicializa una vez antes de los tests — no mutes estado global entre tests (o resétenlo)."
+  },
+  {
+    "id": "nuxt-126",
+    "topic": "Hooks y ciclo de vida",
+    "question": "¿Qué son los hooks y en qué familias se dividen?",
+    "options": [
+      "Solo hay hooks de build",
+      "Los hooks corren solo en el cliente",
+      "Tres familias powered por hookable: Nuxt hooks (build time), App hooks (runtime, desde plugins) y Server hooks (runtime, desde Nitro plugins).",
+      "No hay forma de extender el runtime"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Los hooks permiten extender casi todos los aspectos de Nuxt. Powered por `unjs/hookable`. Tres familias: **Nuxt hooks (build time)** — para módulos y contexto de build; **App hooks (runtime)** — sobre todo desde plugins para el ciclo de render; **Server hooks (runtime)** — desde Nitro plugins para el runtime de Nitro."
+  },
+  {
+    "id": "nuxt-127",
+    "topic": "Hooks y ciclo de vida",
+    "question": "¿Cómo se usa un Nuxt hook (build time)?",
+    "options": [
+      "Se definen en app.vue",
+      "Se definen en el nuxt.config (ej. hooks: { close: () => {} }).",
+      "Solo en plugins con nuxtApp.hook",
+      "En un archivo hooks/ separado"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Se definen en el `nuxt.config`.",
+    "code": "// nuxt.config.ts\nexport default defineNuxtConfig({ hooks: { close: () => {} } })"
+  },
+  {
+    "id": "nuxt-128",
+    "topic": "Hooks y ciclo de vida",
+    "question": "¿Cómo se usa un App hook (runtime)?",
+    "options": [
+      "Desde plugins con nuxtApp.hook (ej. nuxtApp.hook('page:start', ...)).",
+      "Desde nuxt.config siempre",
+      "Con nitrApp.hooks.hook",
+      "Con defineNuxtModule"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Desde plugins, con `nuxtApp.hook`.",
+    "code": "// app/plugins/test.ts\nexport default defineNuxtPlugin((nuxtApp) => {\n  nuxtApp.hook('page:start', () => { /* ... */ })\n})"
+  },
+  {
+    "id": "nuxt-129",
+    "topic": "Hooks y ciclo de vida",
+    "question": "¿Cómo se usa un Server hook desde un Nitro plugin?",
+    "options": [
+      "Con nuxtApp.hook desde plugins Vue",
+      "Con defineNuxtRouteMiddleware",
+      "Desde el nuxt.config con inyector",
+      "Con defineNitroPlugin y nitroApp.hooks.hook."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Con `defineNitroPlugin` y `nitroApp.hooks.hook`.",
+    "code": "// server/plugins/test.ts\nexport default defineNitroPlugin((nitroApp) => {\n  nitroApp.hooks.hook('render:html', (html, { event }) => {\n    html.bodyAppend.push('<hr>Appended by custom plugin')\n  })\n})"
+  },
+  {
+    "id": "nuxt-130",
+    "topic": "Hooks y ciclo de vida",
+    "question": "¿Cuál es el modelo de las tres familias de hooks?",
+    "options": [
+      "Nuxt hooks son solo runtime",
+      "Nuxt hooks = build-time (módulos/config); App hooks = runtime en la app Vue; Server hooks = runtime en Nitro.",
+      "App hooks son build-time y Nitro client-side",
+      "Los tres corren en build time"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Nuxt hooks = build-time (módulos/config); App hooks = runtime en la app Vue; Server hooks = runtime en Nitro."
+  },
+  {
+    "id": "nuxt-131",
+    "topic": "Nuxt DevTools & DX",
+    "question": "¿Qué ofrece Nuxt DevTools?",
+    "options": [
+      "Overlay en-app para inspeccionar componentes, páginas, composables, módulos, runtime config y SEO; integra Vitest y un inspector de rutas Nitro.",
+      "Solo muestra la consola de red",
+      "No inspecciona composables",
+      "Es una extensión de browser externa"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Es un overlay en-app para inspeccionar componentes, páginas, composables, lista de módulos, runtime config, SEO. Integra Vitest (vía `@nuxt/test-utils/module`) y un inspector de rutas Nitro."
+  },
+  {
+    "id": "nuxt-132",
+    "topic": "Nuxt DevTools & DX",
+    "question": "¿Qué señales de DX fuerte debe mencionar en una entrevista?",
+    "options": [
+      "No hay routing tipado",
+      "Auto-imports, routing tipado + API routes tipadas, estructura app/server/shared, HMR nativo y aliases #imports, ~, @, #server.",
+      "Los aliases no existen",
+      "Todo se debe importar manualmente"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "**Auto-imports** (componentes/composables/utils/APIs Vue), **routing tipado** + **API routes tipadas**, estructura `app/` + `server/` + `shared/`, HMR nativo, y aliases `#imports`, `~/`, `@/`, `#server`."
+  },
+  {
+    "id": "nuxt-133",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué es Nuxt (respuesta corta)?",
+    "options": [
+      "Es un framework de testing",
+      "Es una librería de componentes UI",
+      "Framework fullstack open source basado en Vue que resuelve la plomería: file-based routing, SSR/SSG, auto-imports, TypeScript y el servidor Nitro.",
+      "Es un bundler tipo esbuild"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Framework fullstack open source basado en Vue que resuelve la plomería: file-based routing, SSR/SSG, auto-imports, TypeScript y el servidor Nitro."
+  },
+  {
+    "id": "nuxt-134",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Cuál es el rendering por defecto de Nuxt?",
+    "options": [
+      "Universal (SSR). Sales con ssr:false, no entras.",
+      "SPA/CSR por defecto",
+      "Solo SSG estático",
+      "Depende del presupuesto del host"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "**Universal (SSR)**. Sales con `ssr: false`, no entras."
+  },
+  {
+    "id": "nuxt-135",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué es el `srcDir` en v4?",
+    "options": [
+      "Es el directorio de build de producción",
+      "Siempre es la raíz en cualquier versión",
+      "Es la carpeta de módulos",
+      "El directorio fuente de la app Vue; en v4 por defecto es app/ (en Nuxt 3 era la raíz \".\")."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "El directorio fuente de la app Vue; en v4 por defecto es `app/`. En Nuxt 3/`compatibilityMode: 3` era `\".\"` (raíz)."
+  },
+  {
+    "id": "nuxt-136",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿A dónde apuntan `~`/`@` en v4?",
+    "options": [
+      "A la raíz del proyecto",
+      "A node_modules",
+      "A <rootDir>/app, no a la raíz.",
+      "A public/"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "A `<rootDir>/app`, no a la raíz."
+  },
+  {
+    "id": "nuxt-137",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Diferencia entre `$fetch`, `useFetch` y `useAsyncData`?",
+    "options": [
+      "Los tres son idénticos",
+      "$fetch es ofetch plano (sin SSR-safe); useFetch envuelve useAsyncData+$fetch para URLs; useAsyncData envuelve cualquier lógica async con caché SSR-safe.",
+      "$fetch es SSR-safe y useAsyncData no",
+      "useFetch solo sirve como store"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`$fetch` es ofetch plano (sin SSR-safe). `useFetch` envuelve `useAsyncData`+`$fetch` para URLs. `useAsyncData` envuelve cualquier lógica async con caché SSR-safe."
+  },
+  {
+    "id": "nuxt-138",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué es el payload?",
+    "options": [
+      "Datos del client enviados al server",
+      "Código JS compilado en bruto",
+      "Datos serializados (con devalue) forwardeados de server→client para no re-fetchear en hydration.",
+      "Variables de entorno inyectadas"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "Datos serializados (con `devalue`) forwardeados de server→client para no re-fetchear en hydration."
+  },
+  {
+    "id": "nuxt-139",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Cómo compartir datos entre componentes con `useFetch`?",
+    "options": [
+      "Pasando la misma key explícita a ambos useFetch.",
+      "Usando useState con la misma key",
+      "Importando el resultado con import",
+      "Nunca se puede compartir"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Pasando la **misma `key` explícita** a ambos."
+  },
+  {
+    "id": "nuxt-140",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Por qué no usar `ref()` a nivel de módulo en server?",
+    "options": [
+      "Es seguro para datos globales",
+      "Se re-inicializa por request",
+      "Solo afecta a la caché del CDN",
+      "El estado se comparte entre todos los requests → memory leaks/fuga de datos; envuélvelo en un composable useX()."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "El estado se comparte entre todos los requests → memory leaks / fuga de datos entre usuarios. Envuélvelo en un composable `useX()`."
+  },
+  {
+    "id": "nuxt-141",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿`useState` vs Pinia?",
+    "options": [
+      "useState para estado compartido liviano; Pinia para store estructurado con acciones y ecosistema.",
+      "Pinia para refs sueltos",
+      "useState para store con acciones",
+      "Son exactamente lo mismo"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "`useState` para estado compartido liviano; Pinia para store estructurado con acciones/ecosistema."
+  },
+  {
+    "id": "nuxt-142",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué es Nitro?",
+    "options": [
+      "Es un paquete de testing",
+      "El motor de server de Nuxt (h3 + unstorage), cross-platform y serverless-ready; genera el server y las API routes de server/.",
+      "Es el dev server de desarrollo",
+      "Es el cliente HTTP del browser"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "El motor de server de Nuxt (h3 + unstorage), cross-platform y serverless-ready. Genera el server y las API routes de `server/`."
+  },
+  {
+    "id": "nuxt-143",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Route middleware vs server middleware?",
+    "options": [
+      "Ambos son exactamente lo mismo",
+      "El de server solo corre en el client",
+      "El de rutas corre en navegación client-side y NO aplica a /api/*; el de server corre en cada request antes de las API routes.",
+      "El de rutas aplica a /api/*"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "El de rutas corre en navegación client-side y NO aplica a `/api/*`. El de server corre en cada request antes de las API routes."
+  },
+  {
+    "id": "nuxt-144",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué hace `throw createError({ status: 404, statusText: '...' })`?",
+    "options": [
+      "En server dispara página de error fullscreen; en client es no-fatal salvo con fatal:true.",
+      "En server es no-fatal siempre",
+      "En client siempre es fullscreen",
+      "Nunca dispara página de error"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "En server dispara página de error fullscreen; en client es no-fatal salvo que pongas `fatal: true`."
+  },
+  {
+    "id": "nuxt-145",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Cómo manejar datos client-only en fetch?",
+    "options": [
+      "server:false hace que corra solo en server",
+      "useFetch(url, { server: false }) para no correr pre-hydration; combina con lazy si es no-crítico.",
+      "Se usa server:true para client-only",
+      "Lazy es obligatorio con server:false"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "`useFetch(url, { server: false })` para no correr pre-hydration; combina con `lazy` si es no-crítico."
+  },
+  {
+    "id": "nuxt-146",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué es `routeRules`?",
+    "options": [
+      "Reglas de rendering/caché por ruta (prerender, swr, isr, ssr:false, redirect). Requiere nuxt build (no generate) para hybrid.",
+      "Funciona con nuxt generate",
+      "Solo sirve para redirects",
+      "No afecta al caching"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Reglas de rendering/caché por ruta (prerender, swr, isr, ssr:false, redirect). Requiere `nuxt build`, no `nuxt generate`, para hybrid."
+  },
+  {
+    "id": "nuxt-147",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Cómo se sobrescribe el runtime config con env?",
+    "options": [
+      "En minúsculas sin prefijo",
+      "Con prefijo VUE_APP_",
+      "Solo se setean en el browser",
+      "Env vars en mayúsculas con prefijo NUXT_ y estructura que coincida con el runtimeConfig (ej. NUXT_PUBLIC_API_BASE)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "Env vars en mayúsculas con prefijo `NUXT_`, con estructura que coincida con el runtimeConfig. Ej: `NUXT_PUBLIC_API_BASE`."
+  },
+  {
+    "id": "nuxt-148",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué es un módulo Nuxt?",
+    "options": [
+      "Se crea con definePageMeta",
+      "Extensión del núcleo vía defineNuxtModule de @nuxt/kit. Publicados (npm) o locales (modules/).",
+      "Es un archivo .vue especial",
+      "Solo existen locales, no npm"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "Extensión del núcleo vía `defineNuxtModule` de `@nuxt/kit`. Publicados (npm) o locales (`modules/`)."
+  },
+  {
+    "id": "nuxt-149",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Cómo desplegar estático?",
+    "options": [
+      "Incluye API routes en estático",
+      "Usa el preset vercel-edge",
+      "nuxt generate / nuxt build --prerender. No incluye server → no hay API routes.",
+      "Requiere node-server siempre"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "`nuxt generate` / `nuxt build --prerender`. No incluye server → no hay API routes."
+  },
+  {
+    "id": "nuxt-150",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Cómo testear componentes que usan composables Nuxt?",
+    "options": [
+      "mount simple de vue-test-utils",
+      "Playwright para unit",
+      "Se usa nuxt generate",
+      "mountSuspended / renderSuspended de @nuxt/test-utils/runtime."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "`mountSuspended`/`renderSuspended` de `@nuxt/test-utils/runtime`."
+  },
+  {
+    "id": "nuxt-151",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Qué hace `event.$fetch` en server routes?",
+    "options": [
+      "Forwarding de contexto/headers para llamadas server-to-server (evita el round-trip del $fetch plano).",
+      "Hace un HTTP real al server",
+      "Solo funciona en el browser",
+      "Ignora el contexto del request"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "Forwarding de contexto/headers para llamadas server-to-server (evita el round-trip extra del `$fetch` plano)."
+  },
+  {
+    "id": "nuxt-152",
+    "topic": "Banco de preguntas frecuentes (respuestas cortas)",
+    "question": "¿Dónde poner código que corre en Vue Y server?",
+    "options": [
+      "En server/utils",
+      "En composables/",
+      "En el directorio shared/.",
+      "En public/"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "En el directorio `shared/`."
+  },
+  {
+    "id": "nuxt-153",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Puedo explicar la diferencia entre una SPA Vue y Nuxt?",
+    "options": [
+      "Sí, debo poder explicar la diferencia entre SPA Vue y Nuxt (SSR/SSG/híbrido).",
+      "No necesito conocerla para la entrevista",
+      "Son exactamente lo mismo",
+      "Solo importa el CSS"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "✅ Check: debo poder explicar la diferencia entre una SPA Vue y Nuxt (SSR/SSG/híbrido)."
+  },
+  {
+    "id": "nuxt-154",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Conozco los modos de rendering y cómo configurarlos?",
+    "options": [
+      "Basta con conocer solo SSR",
+      "Sí, conozco los modos de rendering y cómo configurar cada uno (ssr:false, routeRules).",
+      "No hay modos de rendering",
+      "Se configuran solo con CSS"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "✅ Check: conozco los modos de rendering y cómo configurar cada uno (`ssr: false`, `routeRules`)."
+  },
+  {
+    "id": "nuxt-155",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Sé qué es el `srcDir` de v4 y a dónde apuntan los aliases?",
+    "options": [
+      "srcDir es el build de producción",
+      "Los aliases no existen",
+      "Sí, sé qué es el srcDir de v4 y a dónde apuntan los aliases.",
+      "srcDir es la carpeta de módulos"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "✅ Check: sé qué es el `srcDir` de v4 y a dónde apuntan los aliases."
+  },
+  {
+    "id": "nuxt-156",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Distingo `$fetch`, `useFetch`, `useAsyncData` y sus usos?",
+    "options": [
+      "Sí, distingo $fetch, useFetch, useAsyncData y sus usos.",
+      "Los tres hacen exactamente lo mismo",
+      "No necesito diferenciarlos",
+      "Son lo mismo que useState"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "✅ Check: distingo `$fetch`, `useFetch`, `useAsyncData` y sus usos."
+  },
+  {
+    "id": "nuxt-157",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Entiendo el payload y la deduplicación de peticiones?",
+    "options": [
+      "El payload es solo CSS",
+      "Sí, entiendo el payload y la deduplicación de peticiones.",
+      "La deduplicación no existe",
+      "Basta con no mencionarlo"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "✅ Check: entiendo el payload y la deduplicación de peticiones."
+  },
+  {
+    "id": "nuxt-158",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Puedo explicar por qué no usar `ref()` a nivel de módulo en SSR?",
+    "options": [
+      "Es seguro usarlo a nivel de módulo",
+      "El estado nunca se comparte",
+      "Sí, puedo explicar por qué no usar ref() a nivel de módulo en SSR.",
+      "Solo es un tema de estilo"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "✅ Check: puedo explicar por qué no usar `ref()` a nivel de módulo en SSR."
+  },
+  {
+    "id": "nuxt-159",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Conozco file-based routing, params dinámicos, nested routes y catch-all?",
+    "options": [
+      "Solo conozco el routing estático",
+      "No existe nested routing",
+      "Se configura en main.js",
+      "Sí, conozco file-based routing, params dinámicos, nested routes y catch-all."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "✅ Check: conozco file-based routing, params dinámicos, nested routes y catch-all."
+  },
+  {
+    "id": "nuxt-160",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Sé manejar errores con `createError`, `useError`, `clearError` y `error.vue`?",
+    "options": [
+      "Sí, sé manejar errores con createError, useError, clearError y error.vue.",
+      "Solo uso console.error",
+      "error.vue no existe",
+      "clearError no redirige nunca"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "✅ Check: sé manejar errores con `createError`, `useError`, `clearError` y `error.vue`."
+  },
+  {
+    "id": "nuxt-161",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Distingo route middleware de server middleware?",
+    "options": [
+      "Son exactamente lo mismo",
+      "Sí, distingo route middleware de server middleware.",
+      "El de server corre en el client",
+      "El de rutas aplica a /api/*"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "✅ Check: distingo route middleware de server middleware."
+  },
+  {
+    "id": "nuxt-162",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Puedo explicar Nitro, su estructura `server/` y las utilities h3?",
+    "options": [
+      "Nitro es un framework de frontend",
+      "No hay utilities h3",
+      "Sí, puedo explicar Nitro, la estructura server/ y las utilities h3.",
+      "server/ es solo estático"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "✅ Check: puedo explicar Nitro, su estructura `server/` y las utilities h3."
+  },
+  {
+    "id": "nuxt-163",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Sé configurar y crear módulos con `defineNuxtModule`?",
+    "options": [
+      "Los módulos se crean con definePageMeta",
+      "Solo se configuran en CSS",
+      "defineNuxtModule no existe",
+      "Sí, sé configurar y crear módulos con defineNuxtModule."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "✅ Check: sé configurar y crear módulos con `defineNuxtModule`."
+  },
+  {
+    "id": "nuxt-164",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Entiendo el runtime config y las reglas de env vars (`NUXT_`)?",
+    "options": [
+      "Sí, entiendo el runtime config y las reglas de env vars (NUXT_).",
+      "Solo existen env vars sin prefijo",
+      "El runtime config es estático",
+      "runtimeConfig solo guarda CSS"
+    ],
+    "correctIndex": 0,
+    "answerMarkdown": "✅ Check: entiendo el runtime config y las reglas de env vars (`NUXT_`)."
+  },
+  {
+    "id": "nuxt-165",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Conozco los presets de deploy y la diferencia `nuxt build` vs `nuxt generate`?",
+    "options": [
+      "Build y generate son iguales",
+      "Sí, conozco los presets de deploy y la diferencia build vs generate.",
+      "Solo existe un preset",
+      "No hay presets de deploy"
+    ],
+    "correctIndex": 1,
+    "answerMarkdown": "✅ Check: conozco los presets de deploy y la diferencia `nuxt build` vs `nuxt generate`."
+  },
+  {
+    "id": "nuxt-166",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Sé testear con `@nuxt/test-utils` (unit + E2E)?",
+    "options": [
+      "El testing no se soporta",
+      "Solo existe testing manual",
+      "Sí, sé testear con @nuxt/test-utils (unit + E2E).",
+      "Se testea con py test"
+    ],
+    "correctIndex": 2,
+    "answerMarkdown": "✅ Check: sé testear con `@nuxt/test-utils` (unit + E2E)."
+  },
+  {
+    "id": "nuxt-167",
+    "topic": "Checklist rápido antes de la entrevista",
+    "question": "¿Puedo mencionar los hooks (build / app / server)?",
+    "options": [
+      "Solo existe un tipo de hook",
+      "Los hooks no se pueden usar",
+      "Los hooks solo son de CSS",
+      "Sí, puedo mencionar los hooks (build / app / server)."
+    ],
+    "correctIndex": 3,
+    "answerMarkdown": "✅ Check: puedo mencionar los hooks (build / app / server)."
+  }
+]
