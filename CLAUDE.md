@@ -298,6 +298,42 @@ export function useFetch<T>(url: string) {
 }
 ```
 
+### SEO & Meta Tags (usePageSeo Composable)
+- All SEO implementations must be **fully typed** with TypeScript
+- Use `usePageSeo` composable from `app/composables/usePageSeo.ts` for all page meta tags
+- Interface `PageSeoInput` defines required/optional fields — follow it strictly
+- All page titles, descriptions, and schema data must be typed
+- JSON-LD schema generation must use typed helpers from `app/utils/seoSchema.ts`
+- Verify TypeScript compatibility with **`npm run build`** before committing SEO changes
+- Example: When setting meta tags, always type the input object
+
+```typescript
+// ✅ Good: fully typed SEO implementation
+const seoData: PageSeoInput = {
+  title: 'My Page',
+  description: 'Page description',
+  image: post?.heroImage?.url,
+  author: post?.author ? { name: post.author.name } : undefined,
+  publishDate: post?.publishDate,
+  type: 'article',
+}
+
+usePageSeo(seoData)
+
+// ❌ Bad: untyped, may cause build errors
+usePageSeo({
+  title: 'My Page',
+  foo: 'bar',  // ← not in interface, TypeScript error
+})
+```
+
+**TypeScript Verification Checklist for SEO Changes**:
+- [ ] Build passes: `npm run build` completes with no TypeScript errors
+- [ ] All composable parameters match `PageSeoInput` interface
+- [ ] Schema generators return properly typed objects
+- [ ] No `any` types used in SEO utilities or page components
+- [ ] Dynamic data (from Contentful) properly typed before passing to `usePageSeo`
+
 ---
 
 ## Tailwind CSS
